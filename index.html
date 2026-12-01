@@ -1748,7 +1748,9 @@ document.addEventListener("dblclick", ev => { const svg = ev.target.closest && e
 
 /* ================= PROGRAM 60 HARI · LOGIKA ================= */
 const E2_CREDIT = {};  /* diisi otomatis oleh build (kredit foto kota baru) */
-function E2(){ if (!S.e2) S.e2 = {}; const e = S.e2;
+function E2(){ if (!S.e2) S.e2 = {};
+  if (S.e2.r1201 !== 1) { const o = S.e2; if (o.done || o.cards) S.e2old1201 = JSON.parse(JSON.stringify(o)); S.e2 = {start:o.start, time:o.time, newPerDay:o.newPerDay, awl:o.awl, misc:{s1201:1}, r1201:1}; } /* reset progress & flashcard 2026-12-01 (permintaan Nadia); cadangan di S.e2old1201 */
+  const e = S.e2;
   ["done","steps","notes","rd","lmin","cards","newDone","rev","busy","sc","wr","sp","refl","seen","misc"].forEach(k => { if (!e[k] || typeof e[k] !== "object") e[k] = {}; });
   if (!e.start) e.start = E2_START_DEFAULT; if (!e.misc.s1201) { if (e.start === "2026-11-28" && !Object.keys(e.done).length) e.start = "2026-12-01"; e.misc.s1201 = 1; } if (e.newPerDay == null) e.newPerDay = 10; if (e.awl == null) e.awl = true; if (e.awlIdx == null) e.awlIdx = 0; if (!e.time) e.time = (S.eng && S.eng.time) || "19:30";
   return e; }
