@@ -458,6 +458,18 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
 .e2-task .t span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
 .e2-weeks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .e2-wk{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;background:rgba(255,255,255,.9);min-width:0}
+/* Lagu hari ini */
+.e2-song{background:linear-gradient(135deg,#FFF1F7,#F1EDFF);border:1.5px solid #F4C9DD}
+.e2-song.ok{border-color:#9EDFC9}
+.e2-song .e2-play{white-space:nowrap}
+.e2-song-steps{margin:0;padding-left:20px;display:grid;gap:2px}
+.e2-song-v summary{cursor:pointer;padding:6px 0}
+.e2-sgw{background:rgba(255,255,255,.85);border-radius:12px;padding:10px 12px;margin-top:8px;display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.e2-pl{display:grid;gap:4px;margin-top:8px;max-height:320px;overflow:auto}
+.e2-pli{display:flex;gap:8px;align-items:baseline;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;cursor:pointer;color:inherit}
+.e2-pli span{min-width:30px;font-weight:700;color:var(--muted)}
+.e2-pli.ok span{color:#1F9E78}
+.e2-pli.sel{border-color:#B79CFF;background:#F6F2FF}
 .e2-wk.on{border-color:var(--pop);box-shadow:0 0 0 3px var(--pop-soft)}
 .e2-dots{display:flex;gap:5px;flex-wrap:wrap}
 .e2-dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:.74rem;font-weight:700;color:var(--muted);cursor:pointer;padding:0}
@@ -1887,6 +1899,7 @@ function e2Home(){
     D.blocks.map((B, b) => e2BlockRow(d, b)).join("")+
     (d === cur && !e2DayDone(d) ? '<div class="row"><button class="btn tiny ghost" data-act="e2busy">'+(e.busy[todayISO()] ? '✓ Hari padat aktif' : 'Hari padat? (minimal Flashcard + 1 blok input)')+'</button></div>' : '')+
   '</div>'+
+  e2SongCard(d)+
   (late.length ? '<details class="more card"><summary>'+late.length+' hari belum selesai (boleh dikejar, maks 2 hari sekaligus)</summary><div class="row" style="margin-top:10px">'+late.map(x => '<button class="btn tiny" data-act="e2day" data-d="'+x+'">Day '+x+' · '+esc(e2P(E2_PLAN[x-1].place).nm.split(",")[0])+'</button>').join("")+'</div></details>' : '')+
   '<div class="grid2">'+
     '<div class="card stack"><div><span class="eyebrow">Spaced repetition</span><h3>Flashcard</h3></div><p class="small muted">'+due+' kartu jatuh tempo + '+newL+' kartu baru hari ini. Total '+e2Cards().length+' kartu, '+e2Mature()+' sudah “dewasa” (interval ≥21 hari).</p><div class="row"><button class="btn tiny solid" data-act="e2srs">Mulai review</button><button class="btn tiny" data-act="e2deck">Lihat & tambah kata</button></div></div>'+
@@ -2320,6 +2333,396 @@ function checkEngReminder(){
     try { if (window.Notification && Notification.permission === "granted") new Notification("Waktunya English, Nadia", {body:"Day "+n+": "+what}); } catch(err){}
   }
 }
+
+/* ===== Lagu hari ini (Song of the Day) · Ruang Belajar Nadia =====
+   Urutan penyanyi berputar per hari; Day d -> E2_SONG_ART[(d-1)%8], lagu ke-floor((d-1)/8).
+   Tiap kata: [kata, cara baca gampang, IPA, arti, konteks di lagu (parafrase, bukan kutipan lirik), contoh, arti contoh] */
+const E2_SONG_ART = ["Westlife","Lana Del Rey","Michael Learns to Rock","The Weeknd","Backstreet Boys","Adele","Celine Dion","Noah Kahan"];
+const E2_SONGS = {
+"Westlife":[
+ ["Swear It Again","Janji setia yang diulang-ulang. Lagu debut Westlife, vokalnya lembut, enak buat pemanasan.",[
+  ["swear","SWÉƏ","/sweə/","bersumpah, berjanji sungguh-sungguh","Judul lagu. Dia berjanji lagi dan lagi bahwa cintanya tetap ada.","I swear I'll finish this chapter tonight.","Aku janji bakal selesaikan bab ini malam ini."],
+  ["let go (of)","let GOU","/let ɡəʊ/","melepaskan, merelakan","Ada yang bilang dia mau melepas si cewek, dan dia bilang itu bohong.","It's hard to let go of old habits.","Susah melepaskan kebiasaan lama."],
+  ["joy","JOI","/dʒɔɪ/","kebahagiaan, sukacita","Si cewek disebut satu-satunya kebahagiaan yang pernah dia kenal.","Passing the exam brought me so much joy.","Lulus ujian bikin aku bahagia banget."],
+  ["remain","ri-MÉIN","/rɪˈmeɪn/","tetap (ada), bertahan","Dia bersumpah cintanya akan tetap bertahan.","Please remain seated until the bus stops.","Tolong tetap duduk sampai bus berhenti."],
+  ["lie / lying","LAI / LAI-ing","/laɪ/","berbohong","Orang-orang yang bilang dia mau pergi itu disebut sedang bohong.","He was lying about his score.","Dia bohong soal nilainya."]]],
+ ["You Raise Me Up","Lagu paling menguatkan. Cocok diputar pas lagi capek blok.",[
+  ["weary","WI-ə-ri","/ˈwɪəri/","sangat lelah (lahir batin)","Saat jiwanya terasa lelah sekali, di bait pertama.","After night shift, the doctors looked weary.","Habis jaga malam, para dokter kelihatan lelah banget."],
+  ["burdened","BƏƏ-dənd","/ˈbɜːdnd/","terbebani","Hatinya terasa berat terbebani saat masalah datang.","She felt burdened by too many assignments.","Dia merasa terbebani terlalu banyak tugas."],
+  ["silence","SAI-ləns","/ˈsaɪləns/","keheningan","Dia diam menunggu dalam hening sampai seseorang datang.","We studied in complete silence.","Kami belajar dalam hening total."],
+  ["stormy","STOO-mi","/ˈstɔːmi/","penuh badai","Berkat dukungan orang itu, dia bisa 'berjalan di laut berbadai'.","The ferry was cancelled because of stormy weather.","Kapalnya batal karena cuaca badai."],
+  ["raise (someone) up","RÉIZ ap","/reɪz ʌp/","mengangkat, membangkitkan semangat","Judul lagu: kamu yang membuatku bangkit.","My mom always raises me up when I fail.","Ibuku selalu menguatkanku kalau aku gagal."]]],
+ ["My Love","Rindu rumah dan rindu seseorang. Bayangin lagi naik kereta keliling Eropa.",[
+  ["empty","EMP-ti","/ˈempti/","kosong","Jalanan kosong, rumah kosong, di baris paling awal.","The library was empty on Sunday.","Perpustakaan kosong di hari Minggu."],
+  ["wonder","WAN-də","/ˈwʌndə/","bertanya-tanya","Dia bertanya-tanya bagaimana, kenapa, dan di mana hari-hari indah itu.","I wonder why the patient's fever came back.","Aku penasaran kenapa demam pasiennya kambuh."],
+  ["overseas","OU-və-SIIZ","/ˌəʊvəˈsiːz/","ke/di luar negeri (seberang laut)","Dia mau menyeberang lautan untuk ketemu kekasihnya.","Many students dream of studying overseas.","Banyak mahasiswa mimpi kuliah di luar negeri."],
+  ["coast","KOUST","/kəʊst/","pantai, pesisir","'From coast to coast' = dari ujung pantai ke ujung pantai, alias ke mana-mana.","We drove along the coast of Portugal.","Kami menyetir menyusuri pesisir Portugal."],
+  ["field","FIILD","/fiːld/","padang, ladang","Tempat yang dia rindukan: padang yang hijau.","Cows were grazing in the green fields.","Sapi-sapi merumput di padang hijau."]]],
+ ["Flying Without Wings","Lagu tentang 'hal kecil yang bikin hidup lengkap'. Manis banget.",[
+  ["complete","kəm-PLIIT","/kəmˈpliːt/","lengkap, utuh","Semua orang mencari satu hal yang bikin hidupnya terasa lengkap.","My notes are finally complete.","Catatanku akhirnya lengkap."],
+  ["strange / strangest","STRÉINJ / STRÉIN-jist","/streɪndʒ/","aneh / paling tak terduga","Hal itu bisa ditemukan di tempat-tempat paling tak terduga.","I found my keys in the strangest place.","Aku nemu kunciku di tempat paling aneh."],
+  ["deny","di-NAI","/dɪˈnaɪ/","menyangkal","Siapa yang bisa menyangkal kebahagiaan yang dibawanya?","He denied taking my charger.","Dia menyangkal ngambil charger-ku."],
+  ["wing","WING","/wɪŋ/","sayap","Judul: terbang tanpa sayap, saking bahagianya.","The bird hurt its wing.","Burung itu sayapnya terluka."],
+  ["search (for)","SƏƏCH","/sɜːtʃ/","mencari","Ada yang mencarinya seumur hidup.","I searched for that article for hours.","Aku nyari artikel itu berjam-jam."]]],
+ ["If I Let You Go","Galau tapi adem. Cerita orang yang naksir diam-diam.",[
+  ["day after day","DÉI AAF-tə DÉI","/deɪ ˈɑːftə deɪ/","hari demi hari","Hari demi hari berlalu dan dia tetap kepikiran.","Day after day, she practised speaking.","Hari demi hari dia latihan speaking."],
+  ["get (someone) off my mind","get ... of mai MAIND","/ɡet ɒf maɪ maɪnd/","berhenti memikirkan seseorang","Dia nggak bisa berhenti mikirin si dia.","I can't get that song off my mind.","Lagu itu nggak bisa lepas dari kepalaku."],
+  ["hide","HAID","/haɪd/","menyembunyikan","Nggak ada yang tahu, dia sembunyikan di dalam hati.","She tried to hide her nervousness.","Dia berusaha menyembunyikan gugupnya."],
+  ["keep on (+ -ing)","kiip ON","/kiːp ɒn/","terus-terusan melakukan","Dia terus mencari kata-kata yang pas untuk diucapkan.","Keep on reading, even if it's slow.","Terus baca, walau pelan."],
+  ["let (someone) go","let ... GOU","/let ɡəʊ/","membiarkan pergi","Judul: kalau aku membiarkanmu pergi...","Don't let this chance go.","Jangan lepaskan kesempatan ini."]]],
+ ["Seasons in the Sun","Perpisahan dengan sahabat masa kecil. Melankolis tapi indah.",[
+  ["trusted","TRAS-tid","/ˈtrʌstɪd/","yang dipercaya","Dia pamit ke 'sahabat yang bisa dipercaya'.","She is my most trusted friend.","Dia sahabat yang paling aku percaya."],
+  ["climb","KLAIM (b tidak dibaca)","/klaɪm/","memanjat, mendaki","Waktu kecil mereka memanjat bukit dan pohon bareng.","We climbed the hill to watch the sunrise.","Kami mendaki bukit untuk lihat matahari terbit."],
+  ["skin (your knees)","SKIN","/skɪn/","lecet (lutut)","Mereka belajar cinta, belajar ABC, dan lututnya lecet-lecet bareng.","I skinned my knee when I fell off my bike.","Lututku lecet waktu jatuh dari sepeda."],
+  ["season","SII-zən","/ˈsiːzn/","musim, masa","Judul: masa-masa indah di bawah matahari.","Autumn is my favourite season.","Musim gugur musim favoritku."],
+  ["goodbye","gud-BAI","/ɡʊdˈbaɪ/","selamat tinggal","Seluruh lagu adalah ucapan selamat tinggal ke orang-orang tersayang.","We said goodbye at the airport.","Kami berpamitan di bandara."]]],
+ ["Fool Again","Ketahuan diselingkuhi. Bagus buat belajar idiom 'written all over your face'.",[
+  ["written all over your face","RI-tən ool OU-və yoo FÉIS","/ˈrɪtn ɔːl ˈəʊvə jɔː feɪs/","kelihatan jelas dari wajahmu","Dia sudah tahu ceritanya, kelihatan jelas dari muka si cewek.","Your excitement is written all over your face!","Senangmu kelihatan banget dari mukamu!"],
+  ["take my place","téik mai PLÉIS","/teɪk maɪ pleɪs/","menggantikan posisiku","Dia bertanya siapa yang akan menggantikan posisinya.","Who will take my place when I'm on leave?","Siapa yang gantiin aku pas aku cuti?"],
+  ["should've seen it coming","SHU-dəv SIIN it KA-ming","/ˈʃʊdəv siːn ɪt ˈkʌmɪŋ/","harusnya sudah bisa ditebak","Dia menyesal, harusnya dia sudah sadar dari awal.","The traffic was terrible, I should've seen it coming.","Macetnya parah, harusnya aku udah bisa nebak."],
+  ["read the signs","riid thə SAINZ","/riːd ðə saɪnz/","membaca tanda-tanda","Dia harusnya membaca tanda-tandanya.","Doctors must read the signs early.","Dokter harus membaca tanda-tanda sejak awal."],
+  ["fool","FUUL","/fuːl/","orang bodoh, yang tertipu","Judul: aku jadi orang yang tertipu lagi.","Don't be fooled by easy-looking questions.","Jangan tertipu soal yang kelihatan gampang."]]]
+],
+"Lana Del Rey":[
+ ["Video Games","Pelan, mellow, kayak film lama. Pas buat sore-sore.",[
+  ["backyard","BAK-YAAD","/ˌbækˈjɑːd/","halaman belakang","Bait pertama: berayun di halaman belakang.","We had a barbecue in the backyard.","Kami bakar-bakar di halaman belakang."],
+  ["whistle","WI-səl (t tidak dibaca)","/ˈwɪsl/","bersiul","Si cowok datang dengan mobil cepat sambil bersiul memanggil namanya.","He whistled a happy tune.","Dia bersiul lagu riang."],
+  ["swing","SWING","/swɪŋ/","berayun","Dia berayun-ayun santai di halaman.","The kids were swinging in the park.","Anak-anak main ayunan di taman."],
+  ["worth (+ -ing)","WƏƏTH","/wɜːθ/","layak, sepadan","Hidup terasa layak dijalani kalau ada yang mencintai kita.","This book is worth reading.","Buku ini layak dibaca."],
+  ["built for two","bilt fə TUU","/bɪlt fə tuː/","dibuat untuk berdua","Katanya dunia ini dibangun untuk dua orang.","This bicycle is built for two.","Sepeda ini dibuat untuk dua orang."]]],
+ ["Summertime Sadness","Sedih tapi bisa joget. Liriknya penuh gambaran visual.",[
+  ["sadness","SAD-nəs","/ˈsædnəs/","kesedihan","Judul: kesedihan musim panas. Akhiran -ness mengubah sifat jadi benda (sad → sadness).","There was sadness in her voice.","Ada kesedihan di suaranya."],
+  ["pale","PÉIL","/peɪl/","pucat, redup","Menari dalam gelap di bawah cahaya bulan yang pucat.","The patient looked pale and tired.","Pasiennya tampak pucat dan lelah."],
+  ["beauty queen","BYUU-ti KWIIN","/ˈbjuːti kwiːn/","ratu kecantikan","Rambutnya ditata tinggi gaya ratu kecantikan.","She was a beauty queen in high school.","Dia ratu kecantikan waktu SMA."],
+  ["alive","ə-LAIV","/əˈlaɪv/","hidup, penuh semangat","Sepatu hak dilepas, dia merasa hidup.","I feel so alive after a morning run.","Aku merasa segar banget habis lari pagi."],
+  ["better late than never","BE-tə LÉIT thən NE-və","/ˈbetə leɪt ðən ˈnevə/","lebih baik terlambat daripada tidak sama sekali","Di lagu dia pelesetkan jadi versi 'later'. Idiom aslinya ini.","You finally submitted it? Better late than never!","Akhirnya dikumpulin? Telat nggak apa-apa daripada nggak sama sekali!"]]],
+ ["Young and Beautiful","Soundtrack The Great Gatsby. Pertanyaan besar: masih sayang nggak kalau aku menua?",[
+  ["no longer","nou LONG-gə","/nəʊ ˈlɒŋɡə/","tidak lagi","Apakah kamu masih cinta saat aku tidak lagi muda dan cantik?","He no longer works at this hospital.","Dia sudah tidak kerja di RS ini lagi."],
+  ["aching","ÉI-king","/ˈeɪkɪŋ/","terasa sakit/ngilu","Saat yang tersisa hanya jiwanya yang terasa sakit.","My aching legs needed a rest.","Kakiku yang pegal butuh istirahat."],
+  ["soul","SOUL","/səʊl/","jiwa","Jiwa yang lelah dan sakit di lagu ini.","Music feeds the soul.","Musik memberi makan jiwa."],
+  ["brilliant","BRIL-yənt","/ˈbrɪliənt/","berkilau; (UK) keren banget","Dipakai untuk berlian yang berkilauan.","That was a brilliant presentation!","Presentasinya keren banget!"],
+  ["mid-July","MID ju-LAI","/mɪd dʒuˈlaɪ/","pertengahan Juli","Malam-malam musim panas di pertengahan Juli.","The results come out in mid-December.","Hasilnya keluar pertengahan Desember."]]],
+ ["Born to Die","Dramatis dan sinematik. Banyak frasa keren untuk writing.",[
+  ["finish line","FI-nish LAIN","/ˈfɪnɪʃ laɪn/","garis finis","Dia minta kakinya jangan menyerah sampai garis finis.","We're almost at the finish line of this block!","Kita hampir sampai garis finis blok ini!"],
+  ["by mistake or by design","bai mis-TÉIK oo bai di-ZAIN","/baɪ mɪˈsteɪk ɔː baɪ dɪˈzaɪn/","kebetulan atau disengaja","Dia bertanya: ini kebetulan atau memang direncanakan?","Was the error by mistake or by design?","Kesalahan itu nggak sengaja atau disengaja?"],
+  ["the wild side","thə WAILD SAID","/ðə waɪld saɪd/","sisi liar/berani","Ajakan untuk mencoba sisi hidup yang lebih liar.","On holiday, she showed her wild side.","Pas liburan dia nunjukin sisi liarnya."],
+  ["pouring rain","POO-ring RÉIN","/ˈpɔːrɪŋ reɪn/","hujan deras","Ciuman di tengah hujan deras.","We waited for the bus in the pouring rain.","Kami nunggu bus di tengah hujan deras."],
+  ["insane","in-SÉIN","/ɪnˈseɪn/","gila, tidak waras","Si cowok suka cewek yang 'gila'.","The workload this week is insane.","Beban kerja minggu ini gila banget."]]],
+ ["Blue Jeans","Cinta yang 'nggak sehat' tapi menawan. Gitar dan vokalnya dreamy.",[
+  ["burn","BƏƏN","/bɜːn/","terbakar; perih","Dia masuk ruangan dan bikin matanya terasa perih (saking terpesona).","Onions make my eyes burn.","Bawang bikin mataku perih."],
+  ["sort of (sorta)","SOO-təv","/ˈsɔːt əv/","agak, semacam","Si cowok 'agak' punk rock, sementara dia besar dengan hip hop.","I'm sort of tired today.","Aku agak capek hari ini."],
+  ["grow up on","grou AP on","/ɡrəʊ ʌp ɒn/","tumbuh besar dengan (sesuatu)","Dia besar dengan musik hip hop.","I grew up on Disney movies.","Aku tumbuh besar dengan film Disney."],
+  ["till the end of time","til thi END əv TAIM","/tɪl ði end əv taɪm/","sampai akhir zaman, selamanya","Janji akan cinta sampai akhir waktu.","I'll remember this trip till the end of time.","Aku akan ingat trip ini selamanya."],
+  ["see through","sii THRUU","/siː θruː/","melihat menembus","Dia bertanya apakah si cowok bisa melihat menembus air matanya.","I can't see through this foggy window.","Aku nggak bisa lihat tembus jendela berembun ini."]]],
+ ["Love","Lagu manis tentang anak muda zaman sekarang. Kata-katanya modern.",[
+  ["vintage","VIN-tij","/ˈvɪntɪdʒ/","jadul tapi berkelas","Anak-anak muda dengan musik jadul mereka.","She bought a vintage dress in Paris.","Dia beli gaun vintage di Paris."],
+  ["satellite","SA-tə-lait","/ˈsætəlaɪt/","satelit","Musik yang datang lewat satelit saat mereka jalan-jalan naik mobil.","The signal comes from a satellite.","Sinyalnya dari satelit."],
+  ["cruise / cruising","KRUUZ / KRUU-zing","/kruːz/","jalan santai (naik kendaraan)","Musik terdengar saat mereka berkendara santai.","We went cruising along the coast.","Kami jalan santai menyusuri pantai."],
+  ["confusing","kən-FYUU-zing","/kənˈfjuːzɪŋ/","membingungkan","Sinyal yang saling silang bisa membingungkan.","This question is really confusing.","Soal ini bikin bingung banget."],
+  ["the future","thə FYUU-chə","/ðə ˈfjuːtʃə/","masa depan","Anak muda disebut bagian dari masa lalu, tapi juga masa depan.","Doctors shape the future of public health.","Dokter membentuk masa depan kesehatan masyarakat."]]],
+ ["Say Yes to Heaven","Lembut dan optimis. Enak buat sebelum tidur.",[
+  ["anyway","E-ni-wéi","/ˈeniweɪ/","bagaimanapun, tetap saja","Kalau kamu nggak mau dansa, aku tetap dansa.","It was raining, but we went anyway.","Hujan, tapi kami tetap pergi."],
+  ["give peace a chance","giv PIIS ə CHAANS","/ɡɪv piːs ə tʃɑːns/","beri kesempatan untuk damai","Ajakan untuk berdamai.","Let's stop arguing and give peace a chance.","Yuk berhenti berantem dan coba damai."],
+  ["fall away","fool ə-WÉI","/fɔːl əˈweɪ/","perlahan hilang, rontok","Biarkan rasa takutmu perlahan hilang.","My worries fell away when I saw the results.","Kekhawatiranku hilang waktu lihat hasilnya."],
+  ["have my eye on you","hav mai AI on yu","/hæv maɪ aɪ ɒn juː/","memperhatikanmu (naksir)","Dia sudah memperhatikan si dia dari tadi.","I've had my eye on that bag for weeks.","Aku udah ngincer tas itu berminggu-minggu."],
+  ["right here","rait HIə","/raɪt hɪə/","tepat di sini","Kalau kamu kembali, aku ada tepat di sini.","I'll wait right here.","Aku tunggu di sini ya."]]]
+],
+"Michael Learns to Rock":[
+ ["25 Minutes","Cerita klasik: terlambat 25 menit dan dia sudah menikah. Dijamin nyesek.",[
+  ["make up my mind","méik ap mai MAIND","/meɪk ʌp maɪ maɪnd/","memutuskan, membulatkan tekad","Setelah sekian lama, dia akhirnya memutuskan bahwa cewek itulah orangnya.","I can't make up my mind about which elective to take.","Aku belum bisa memutuskan ambil elektif yang mana."],
+  ["finally","FAI-nə-li","/ˈfaɪnəli/","akhirnya","Akhirnya dia sadar dan memutuskan.","I finally understood the RAAS pathway!","Akhirnya aku paham jalur RAAS!"],
+  ["wedding dress","WE-ding DRES","/ˈwedɪŋ dres/","gaun pengantin","Dia menemukan si cewek di depan gereja, pakai gaun pengantin.","Her wedding dress was simple and elegant.","Gaun pengantinnya sederhana dan elegan."],
+  ["too late","tuu LÉIT","/tuː leɪt/","terlambat","Inti lagu: semuanya sudah terlambat 25 menit.","It's too late to change my answer now.","Udah terlambat buat ganti jawaban."],
+  ["miss","MIS","/mɪs/","merindukan","Si cewek bilang dia merindukan ciumannya selama ini.","I miss my family when I'm busy.","Aku kangen keluarga kalau lagi sibuk."]]],
+ ["Take Me to Your Heart","Versi Inggris lagu Kanton karya Jacky Cheung. Sing-along banget.",[
+  ["crowded","KRAU-did","/ˈkraʊdɪd/","ramai, penuh sesak","Dia memandangi jalanan yang ramai.","The train was so crowded this morning.","Keretanya penuh sesak pagi ini."],
+  ["heartbeat","HAAT-biit","/ˈhɑːtbiːt/","detak jantung","Dia mendengarkan detak jantungnya sendiri.","The doctor listened to the baby's heartbeat.","Dokter mendengarkan detak jantung bayi."],
+  ["haven't got a clue","HA-vənt got ə KLUU","/ˈhævnt ɡɒt ə kluː/","sama sekali nggak tahu","Dia nggak punya petunjuk apa itu cinta, jadi minta ditunjukkan.","I haven't got a clue where my notes are.","Aku sama sekali nggak tahu catatanku di mana."],
+  ["nothing lasts forever","NA-thing laasts fə-RE-və","/ˈnʌθɪŋ lɑːsts fəˈrevə/","tidak ada yang abadi","Katanya tidak ada yang abadi, jadi jangan tunda cinta.","Exam stress won't last forever.","Stres ujian nggak akan selamanya."],
+  ["now or never","NAU oo NE-və","/naʊ ɔː ˈnevə/","sekarang atau tidak sama sekali","Cinta itu 'sekarang atau tidak sama sekali'.","Register today, it's now or never!","Daftar hari ini, sekarang atau nggak sama sekali!"]]],
+ ["Paint My Love","Cinta digambarkan seperti lukisan. Sangat 'visual', cocok buat kamu.",[
+  ["paint","PÉINT","/peɪnt/","melukis","Judul: lukislah cintaku.","She painted a picture of the Alps.","Dia melukis pegunungan Alpen."],
+  ["sunset","SAN-set","/ˈsʌnset/","matahari terbenam","Cintanya digambarkan seperti lukisan ribuan matahari terbenam.","The sunset in Santorini is famous.","Sunset di Santorini terkenal."],
+  ["freedom","FRII-dəm","/ˈfriːdəm/","kebebasan","Cinta itu seperti kebebasan ribuan burung merpati.","Students enjoy more freedom at university.","Mahasiswa punya lebih banyak kebebasan di kampus."],
+  ["dove","DAV","/dʌv/","burung merpati","Simbol kebebasan dan damai di lagu.","A white dove is a symbol of peace.","Merpati putih simbol perdamaian."],
+  ["thousand","THAU-zənd","/ˈθaʊznd/","seribu","Seribu sunset, seribu merpati: cara melebih-lebihkan yang romantis.","There are thousands of words in the AWL list.","Ada ribuan kata di daftar AWL."]]],
+ ["That's Why (You Go Away)","Ballad sedih khas MLTR tentang ditinggal pergi. Kata-kata di sini kata tema lagu.",[
+  ["go away","gou ə-WÉI","/ɡəʊ əˈweɪ/","pergi menjauh","Judul lagu: itulah kenapa kamu pergi.","Please don't go away yet.","Jangan pergi dulu ya."],
+  ["that's why","thats WAI","/ðæts waɪ/","itulah sebabnya","Frasa judul. Sangat berguna untuk speaking: menjelaskan alasan.","I slept late, that's why I'm tired.","Aku tidur larut, itu sebabnya aku capek."],
+  ["heartbroken","HAAT-brou-kən","/ˈhɑːtbrəʊkən/","patah hati","Tema lagu: perasaan ditinggalkan.","She was heartbroken after the breakup.","Dia patah hati setelah putus."],
+  ["change your mind","chéinj yə MAIND","/tʃeɪndʒ jə maɪnd/","berubah pikiran","Tema: berharap si dia berubah pikiran dan tetap tinggal.","Text me if you change your mind.","Kabari aku kalau kamu berubah pikiran."],
+  ["stay","STÉI","/steɪ/","tinggal, tetap","Kebalikan dari 'go away', harapan inti lagu.","Stay hydrated during the exam.","Tetap minum air selama ujian."]]],
+ ["Sleeping Child","Lagu tentang anak kecil yang tidur. Damai seperti nina bobo.",[
+  ["the Milky Way","thə MIL-ki WÉI","/ðə ˈmɪlki weɪ/","Bimasakti","Bimasakti di langit berkelip untuk si anak.","On a clear night you can see the Milky Way.","Kalau langit cerah kamu bisa lihat Bimasakti."],
+  ["twinkle","TWING-kəl","/ˈtwɪŋkl/","berkelip","Bintang-bintang berkelip hanya untuk si anak.","The city lights twinkled below us.","Lampu kota berkelip di bawah kami."],
+  ["wild","WAILD","/waɪld/","liar, kacau","Dunia ini begitu liar, tapi si anak punya surganya sendiri.","The party got a bit wild.","Pestanya jadi agak liar."],
+  ["paradise","PA-rə-dais","/ˈpærədaɪs/","surga, tempat indah","Si anak membangun surganya sendiri dalam tidur.","This beach is a paradise.","Pantai ini surga banget."],
+  ["fast asleep","faast ə-SLIIP","/fɑːst əˈsliːp/","tidur pulas","Tema lagu: anak yang tidur nyenyak.","The baby was fast asleep in the car.","Bayinya tidur pulas di mobil."]]],
+ ["Someday","Lagu tentang harapan 'suatu hari nanti'. Kata-kata di sini kata tema lagu.",[
+  ["someday","SAM-déi","/ˈsʌmdeɪ/","suatu hari nanti","Judul lagu: harapan untuk masa depan.","Someday I'll be a paediatrician.","Suatu hari nanti aku jadi dokter anak."],
+  ["hope","HOUP","/həʊp/","harapan, berharap","Tema utama: berharap sesuatu terwujud.","I hope the exam is fair.","Semoga ujiannya adil."],
+  ["dream come true","DRIIM kam TRUU","/driːm kʌm truː/","mimpi jadi kenyataan","Harapan agar mimpi terwujud suatu hari.","Visiting Switzerland is a dream come true.","Ke Swiss itu mimpi yang jadi nyata."],
+  ["wait for","WÉIT foo","/weɪt fɔː/","menunggu","Tema: sabar menunggu hari itu tiba.","I'm waiting for my results.","Aku lagi nunggu hasilku."],
+  ["one day","wan DÉI","/wʌn deɪ/","suatu hari","Sinonim 'someday' yang sering dipakai di speaking Part 2.","One day I want to live abroad.","Suatu hari aku ingin tinggal di luar negeri."]]],
+ ["Strange Foreign Beauty","Naksir cewek asing yang misterius. Melodinya catchy.",[
+  ["strange","STRÉINJ","/streɪndʒ/","asing, aneh","Judul: si cantik yang asing.","I heard a strange noise last night.","Aku dengar suara aneh semalam."],
+  ["foreign","FO-rən (g tidak dibaca)","/ˈfɒrən/","asing, dari luar negeri","Dia orang luar negeri yang bikin penasaran.","Learning a foreign language takes patience.","Belajar bahasa asing butuh kesabaran."],
+  ["beauty","BYUU-ti","/ˈbjuːti/","kecantikan; si cantik","Panggilan untuk cewek itu.","The beauty of Prague is in its old town.","Keindahan Praha ada di kota tuanya."],
+  ["mysterious","mi-STI-ri-əs","/mɪˈstɪəriəs/","misterius","Tema: dia tak tahu apa-apa tentang si cewek.","The novel has a mysterious ending.","Novel itu endingnya misterius."],
+  ["fall for","fool FOO","/fɔːl fɔː/","jatuh hati pada","Tema: jatuh hati pada orang asing.","He fell for her at first sight.","Dia jatuh hati pada pandangan pertama."]]]
+],
+"The Weeknd":[
+ ["Blinding Lights","Beat 80-an yang bikin semangat. Putar pas mau mulai belajar!",[
+  ["on my own","on mai OUN","/ɒn maɪ əʊn/","sendirian","Dia sudah terlalu lama sendirian.","I live on my own now.","Sekarang aku tinggal sendiri."],
+  ["withdrawal","widh-DROO-əl","/wɪðˈdrɔːəl/","gejala putus (zat); rasa 'sakaw'","Rindunya dia ibaratkan gejala putus zat. Istilah medis juga!","Caffeine withdrawal can cause headaches.","Putus kafein bisa bikin sakit kepala."],
+  ["judge","JAJ","/dʒʌdʒ/","menghakimi, menilai","Kota sepi, nggak ada yang menghakimi dia.","Don't judge a book by its cover.","Jangan menilai buku dari sampulnya."],
+  ["blinded","BLAIN-did","/ˈblaɪndɪd/","silau, dibutakan","Judul: dia dibutakan oleh cahaya.","I was blinded by the headlights.","Aku silau kena lampu mobil."],
+  ["run out of time","ran AUT əv TAIM","/rʌn aʊt əv taɪm/","kehabisan waktu","Dia kehabisan waktu karena matahari sudah mau terbit.","I ran out of time in Reading Passage 3.","Aku kehabisan waktu di Reading Passage 3."]]],
+ ["Save Your Tears","Pop 80-an lagi. Tentang menyesal sudah bikin orang nangis.",[
+  ["crowded room","KRAU-did RUUM","/ˈkraʊdɪd ruːm/","ruangan penuh orang","Dia melihat si cewek dansa di ruangan penuh orang.","I can't focus in a crowded room.","Aku nggak bisa fokus di ruangan ramai."],
+  ["catch (someone) by surprise","kach ... bai sə-PRAIZ","/kætʃ baɪ səˈpraɪz/","membuat terkejut","Si cewek melihat dia dan kaget.","The question caught me by surprise.","Pertanyaannya bikin aku kaget."],
+  ["walk away","wook ə-WÉI","/wɔːk əˈweɪ/","pergi meninggalkan","Dia bikin si cewek nangis waktu dia pergi.","She just walked away without a word.","Dia pergi gitu aja tanpa sepatah kata."],
+  ["realize","RII-ə-laiz","/ˈriːəlaɪz/","menyadari","Dia sadar sudah terlambat.","I realized I'd forgotten my stethoscope.","Aku sadar stetoskopku ketinggalan."],
+  ["deserve","di-ZƏƏV","/dɪˈzɜːv/","layak mendapat","Si cewek layak dapat orang yang lebih baik.","You deserve a break after this block.","Kamu layak istirahat setelah blok ini."]]],
+ ["Die For You","Lagu viral TikTok. Ada kata IELTS keren: articulate!",[
+  ["articulate","aa-TI-kyu-léit","/ɑːˈtɪkjuleɪt/","mengungkapkan dengan jelas","Dia mencari cara mengungkapkan perasaannya dengan kata-kata.","It's hard to articulate my ideas in English.","Susah mengungkapkan ideku dengan jelas dalam bahasa Inggris."],
+  ["go through","gou THRUU","/ɡəʊ θruː/","mengalami, melewati","Perasaan yang sedang dia alami.","She's going through a tough time.","Dia lagi melewati masa sulit."],
+  ["distance","DIS-təns","/ˈdɪstəns/","jarak","Jarak dan waktu di antara mereka.","Long-distance relationships are hard.","Hubungan jarak jauh itu berat."],
+  ["even though","II-vən THOU","/ˈiːvn ðəʊ/","meskipun","Meskipun sedang ada masalah, dia tetap rela berkorban. Connector penting untuk Writing!","Even though I was tired, I finished the essay.","Meskipun capek, aku selesaikan esainya."],
+  ["would die for","wud DAI foo","/wʊd daɪ fɔː/","rela mati demi (sangat sayang)","Judul: aku rela mati demi kamu (berlebihan, romantis).","I would die for a cup of coffee right now!","Aku pengen banget kopi sekarang! (lebay)"]]],
+ ["I Feel It Coming","Kolaborasi dengan Daft Punk. Santai, groovy, positif.",[
+  ["take my time","téik mai TAIM","/teɪk maɪ taɪm/","tidak terburu-buru","Dia bilang bisa pelan-pelan, nggak perlu buru-buru.","Take your time, there's no rush.","Santai aja, nggak buru-buru."],
+  ["step by step","STEP bai STEP","/step baɪ step/","selangkah demi selangkah","Jalani pelan-pelan, selangkah demi selangkah. Cocok sama Mode ringanmu!","Learn anatomy step by step.","Belajar anatomi pelan-pelan."],
+  ["scared of","SKÉƏD əv","/skeəd əv/","takut pada","Si cewek takut pada cinta karena pengalaman lama.","I used to be scared of speaking tests.","Dulu aku takut tes speaking."],
+  ["what you've been through","wot yuv bin THRUU","/wɒt juːv biːn θruː/","apa yang sudah kamu alami","Dia tahu apa yang si cewek sudah lalui.","I know what you've been through this year.","Aku tahu apa yang kamu lalui tahun ini."],
+  ["feel it coming","FIIL it KA-ming","/fiːl ɪt ˈkʌmɪŋ/","merasakan sesuatu akan datang","Judul: dia merasa cinta itu akan datang.","I can feel a cold coming on.","Aku ngerasa mau flu nih."]]],
+ ["Call Out My Name","Ballad paling emosional The Weeknd. Banyak kata yang bagus untuk writing.",[
+  ["comfort","KAM-fət","/ˈkʌmfət/","kenyamanan, hiburan","Dia memberi si cewek kenyamanan.","Hot tea gives me comfort when I'm sick.","Teh hangat bikin nyaman kalau aku sakit."],
+  ["mistake","mi-STÉIK","/mɪˈsteɪk/","kesalahan","Jatuh cinta pada si cewek disebut kesalahannya.","Everyone makes mistakes in practice tests.","Semua orang salah di tes latihan."],
+  ["openly","OU-pən-li","/ˈəʊpənli/","secara terbuka","Dia mengakui hubungan mereka dengan bangga dan terbuka.","She talked openly about her anxiety.","Dia bicara terbuka soal kecemasannya."],
+  ["pit stop","PIT stop","/ˈpɪt stɒp/","tempat singgah sebentar","Dia merasa cuma jadi tempat singgah sementara.","We made a pit stop in Lyon.","Kami singgah sebentar di Lyon."],
+  ["make up your mind","méik ap yə MAIND","/meɪk ʌp jə maɪnd/","memutuskan","Sampai si cewek akhirnya mengambil keputusan.","Make up your mind before the deadline.","Putuskan sebelum deadline."]]],
+ ["Can't Feel My Face","Lagu funky yang ngajak joget. Isinya metafora 'ketagihan'.",[
+  ["numb","NAM (b tidak dibaca)","/nʌm/","mati rasa, kebas","Mereka berdua sama-sama mati rasa. Istilah medis juga!","Local anaesthesia makes the area numb.","Bius lokal bikin area itu kebas."],
+  ["be the death of me","bi thə DETH əv mi","/bi ðə deθ əv miː/","bakal bikin aku 'mati' (lebay: menyusahkan)","Si cewek disebut bakal jadi kematiannya.","These exams will be the death of me!","Ujian-ujian ini bikin aku mati! (lebay)"],
+  ["get the best of me","get thə BEST əv mi","/ɡet ðə best əv miː/","mengalahkanku, menguasaiku","Dia selalu bisa mengalahkan dirinya.","Don't let nerves get the best of you.","Jangan biarkan gugup menguasaimu."],
+  ["the worst is yet to come","thə WƏƏST iz yet tə KAM","/ðə wɜːst ɪz jet tə kʌm/","yang terburuk belum datang","Dia bilang yang paling parah belum tiba.","The storm isn't over; the worst is yet to come.","Badainya belum selesai; yang terparah belum datang."],
+  ["at least","ət LIIST","/ət liːst/","setidaknya","Setidaknya mereka sama-sama mati rasa.","At least I tried my best.","Setidaknya aku sudah berusaha."]]],
+ ["Earned It","Soundtrack film. Lembut dengan orkestra. Fokus ke kata 'earn' dan 'worth'.",[
+  ["earn","ƏƏN","/ɜːn/","mendapatkan (karena usaha), layak memperoleh","Judul: kamu pantas mendapatkannya.","She earned her degree after years of work.","Dia meraih gelarnya setelah bertahun-tahun berusaha."],
+  ["worth it","WƏƏTH it","/wɜːθ ɪt/","sepadan, layak","Si cewek disebut selalu sepadan.","The long study hours were worth it.","Jam belajar panjang itu sepadan."],
+  ["deserve","di-ZƏƏV","/dɪˈzɜːv/","pantas mendapat","Dia pantas mendapatkannya.","You deserve this success.","Kamu pantas sukses ini."],
+  ["be used to","bi YUUS-tə","/biː juːst tə/","terbiasa","Dia sudah terbiasa 'dimanfaatkan'. Bedakan dengan 'used to' (dulu).","I'm used to waking up early.","Aku sudah terbiasa bangun pagi."],
+  ["unexpected","an-ik-SPEK-tid","/ˌʌnɪkˈspektɪd/","tak terduga","Dia suka kalau si cewek menelepon tiba-tiba.","We had an unexpected quiz today.","Hari ini ada kuis dadakan."]]]
+],
+"Backstreet Boys":[
+ ["I Want It That Way","Lagu boyband paling legendaris. Pasti kamu bisa nyanyi chorusnya!",[
+  ["desire","di-ZAI-ə","/dɪˈzaɪə/","hasrat, keinginan","Si dia disebut 'satu-satunya hasrat'.","She has a strong desire to help children.","Dia punya keinginan kuat menolong anak-anak."],
+  ["worlds apart","WƏƏLDZ ə-PAAT","/wɜːldz əˈpɑːt/","sangat berbeda / berjauhan","Mereka seperti dua dunia yang berjauhan.","Our opinions are worlds apart.","Pendapat kami beda jauh."],
+  ["reach","RIICH","/riːtʃ/","menjangkau, mencapai","Dia nggak bisa menjangkau hati si dia.","I can't reach the top shelf.","Aku nggak sampai rak paling atas."],
+  ["heartache","HAAT-éik","/ˈhɑːteɪk/","sakit hati","Kenapa yang ada cuma sakit hati?","The movie is full of heartache.","Film itu penuh sakit hati."],
+  ["that way","that WÉI","/ðæt weɪ/","dengan cara itu, seperti itu","Judul: aku mau yang seperti itu.","I like my coffee that way.","Aku suka kopiku begitu."]]],
+ ["As Long As You Love Me","Lagu 'nggak peduli masa lalumu'. Grammar 'as long as' wajib tahu.",[
+  ["although","ool-THOU","/ɔːlˈðəʊ/","walaupun","Walaupun kesepian sudah jadi temannya sejak lama. Connector Writing Task 2!","Although it was hard, I passed.","Walaupun sulit, aku lulus."],
+  ["loneliness","LOUN-li-nəs","/ˈləʊnlinəs/","kesepian","Kesepian disebut teman lamanya.","Loneliness is common among elderly people.","Kesepian umum pada lansia."],
+  ["risk","RISK","/rɪsk/","mempertaruhkan","Orang bilang dia gila mempertaruhkan segalanya.","Smoking increases the risk of cancer.","Merokok meningkatkan risiko kanker."],
+  ["meant to be","MENT tə bii","/ment tə biː/","ditakdirkan","Rasanya mereka memang ditakdirkan.","Maybe it was meant to be.","Mungkin memang takdirnya."],
+  ["as long as","əz LONG əz","/əz lɒŋ əz/","asalkan, selama","Judul: asalkan kamu cinta aku.","You can borrow it as long as you return it.","Boleh pinjam asal dikembalikan."]]],
+ ["Shape of My Heart","Pengakuan dan minta maaf. Kata-kata emosinya bagus untuk speaking Part 2.",[
+  ["forgive","fə-GIV","/fəˈɡɪv/","memaafkan","Dia memohon untuk dimaafkan.","Please forgive me for being late.","Maafkan aku terlambat."],
+  ["glow","GLOU","/ɡləʊ/","cahaya hangat, berpendar","Dia minta jangan padamkan cahaya hubungan mereka.","The candles gave a warm glow.","Lilin-lilin memberi cahaya hangat."],
+  ["confession","kən-FE-shən","/kənˈfeʃn/","pengakuan","Dia datang membawa pengakuan, tak ada lagi yang disembunyikan.","He made a confession to his best friend.","Dia membuat pengakuan ke sahabatnya."],
+  ["play a part","pléi ə PAAT","/pleɪ ə pɑːt/","memainkan peran","Dia mengaku selama ini cuma memainkan peran.","Genetics plays a part in this disease.","Genetik berperan dalam penyakit ini."],
+  ["tragic (tragical)","TRA-jik","/ˈtrædʒɪk/","tragis","Kesendirian disebut tragis. Di lagu dipakai bentuk puitis 'tragical', yang baku 'tragic'.","It was a tragic accident.","Itu kecelakaan tragis."]]],
+ ["Show Me the Meaning of Being Lonely","Lagu galau terbaik BSB. Banyak kosakata 'tinggi'.",[
+  ["meaning","MII-ning","/ˈmiːnɪŋ/","makna","Judul: tunjukkan makna kesepian.","What's the meaning of this word?","Apa arti kata ini?"],
+  ["crimson","KRIM-zən","/ˈkrɪmzn/","merah tua","Cinta yang berwarna merah tua (dalam, menyakitkan).","Her cheeks turned crimson.","Pipinya merah padam."],
+  ["breathe","BRIIDH","/briːð/","bernapas (kata kerja)","Sulit bernapas karena patah hati. Bedakan: breath (benda) vs breathe (kerja).","Breathe in slowly through your nose.","Tarik napas pelan lewat hidung."],
+  ["missing","MI-sing","/ˈmɪsɪŋ/","hilang, kurang","Ada yang hilang di hatinya.","One page is missing from my notes.","Satu halaman hilang dari catatanku."],
+  ["endless","END-ləs","/ˈendləs/","tak berujung","Harapan akan cinta tanpa akhir.","The list of tasks felt endless.","Daftar tugas rasanya nggak ada habisnya."]]],
+ ["Incomplete","Ballad megah era 2005. Bagus buat latihan dengar vokal panjang.",[
+  ["incomplete","in-kəm-PLIIT","/ˌɪnkəmˈpliːt/","tidak lengkap","Judul: tanpamu aku tidak lengkap. Awalan in- = tidak.","Your answer is incomplete.","Jawabanmu belum lengkap."],
+  ["distant","DIS-tənt","/ˈdɪstənt/","jauh","Wajah-wajah yang terasa jauh.","I heard a distant train.","Aku dengar kereta di kejauhan."],
+  ["anybody's guess","E-ni-bo-diz GES","/ˈenibɒdiz ɡes/","nggak ada yang tahu","Ke mana dia pergi, nggak ada yang tahu.","Who will win is anybody's guess.","Siapa yang menang, nggak ada yang tahu."],
+  ["carry on","KA-ri ON","/ˈkæri ɒn/","terus melanjutkan","Suara-suara menyuruhnya terus melangkah.","Carry on with your work, I'll wait.","Lanjutkan kerjamu, aku tunggu."],
+  ["pray","PRÉI","/preɪ/","berdoa","Dia berdoa agar hatinya utuh lagi.","I pray for my patients' recovery.","Aku berdoa untuk kesembuhan pasienku."]]],
+ ["Quit Playing Games (With My Heart)","Hit awal BSB. Ringan, gampang diikuti.",[
+  ["quit","KWIT","/kwɪt/","berhenti","Judul: berhentilah mempermainkan hatiku.","He quit smoking last year.","Dia berhenti merokok tahun lalu."],
+  ["play games (with)","pléi GÉIMZ","/pleɪ ɡeɪmz/","mempermainkan","Si dia mempermainkan perasaannya.","Stop playing games and tell me the truth.","Berhenti main-main dan jujurlah."],
+  ["be true to","bi TRUU tu","/bi truː tuː/","setia, jujur kepada","Dia merasa si dia tidak setia.","Always be true to yourself.","Selalu jujurlah pada dirimu sendiri."],
+  ["deep within","diip wi-DHIN","/diːp wɪˈðɪn/","jauh di dalam","Jauh di dalam jiwanya dia merasa ada yang berubah.","Deep within, she knew the answer.","Di dalam hati dia tahu jawabannya."],
+  ["used to be","YUUS-tə bii","/juːst tə biː/","dulunya","Tidak ada yang sama seperti dulu.","This café used to be a bookstore.","Kafe ini dulunya toko buku."]]],
+ ["Everybody (Backstreet's Back)","Lagu joget! Pakai buat 'break' sebelum belajar.",[
+  ["everybody","EV-ri-bo-di","/ˈevribɒdi/","semua orang","Judul, ajakan ke semua orang untuk ikut bergoyang.","Everybody needs a break sometimes.","Semua orang butuh istirahat kadang-kadang."],
+  ["back again","bak ə-GEN","/bæk əˈɡen/","kembali lagi","Mereka bilang: kami kembali lagi!","Spring is back again.","Musim semi kembali lagi."],
+  ["flavour","FLÉI-və","/ˈfleɪvə/","rasa; ciri khas","Mereka bawa 'rasa' (gaya) khas mereka.","Which ice cream flavour do you like?","Kamu suka es krim rasa apa?"],
+  ["original","ə-RI-ji-nəl","/əˈrɪdʒənl/","asli, orisinal","Mereka bertanya: apakah aku orisinal?","Your essay ideas are very original.","Ide esaimu orisinal banget."],
+  ["alright","ool-RAIT","/ɔːlˈraɪt/","baik, oke","Diteriakkan setelah 'Backstreet's back'.","Is everything alright?","Semuanya baik-baik saja?"]]]
+],
+"Adele":[
+ ["Someone Like You","Lagu patah hati paling ikonik. Siapin tisu.",[
+  ["settle down","SE-təl DAUN","/ˈsetl daʊn/","menetap, berkeluarga","Dia dengar mantannya sudah menetap dan menikah.","They settled down in a small town.","Mereka menetap di kota kecil."],
+  ["out of the blue","aut əv thə BLUU","/aʊt əv ðə bluː/","tiba-tiba, tanpa diduga","Dia muncul tiba-tiba tanpa diundang.","She called me out of the blue.","Dia tiba-tiba meneleponku."],
+  ["uninvited","an-in-VAI-tid","/ˌʌnɪnˈvaɪtɪd/","tanpa diundang","Dia datang tanpa diundang. Awalan un- = tidak.","An uninvited guest came to the party.","Ada tamu tak diundang di pesta."],
+  ["never mind","NE-və MAIND","/ˈnevə maɪnd/","ya sudahlah, tidak apa-apa","Ya sudahlah, aku akan cari orang seperti kamu.","Never mind, I'll do it myself.","Nggak apa-apa, aku kerjain sendiri."],
+  ["bittersweet","BI-tə-SWIIT","/ˌbɪtəˈswiːt/","pahit-manis","Siapa sangka kenangan ini terasa pahit-manis.","Graduation is a bittersweet moment.","Wisuda itu momen pahit-manis."]]],
+ ["Hello","Telepon ke masa lalu. Vokal Adele super kuat.",[
+  ["wonder if","WAN-də if","/ˈwʌndə ɪf/","bertanya-tanya apakah","Dia bertanya-tanya apakah si mantan mau ketemu.","I wonder if it will rain.","Aku penasaran apakah bakal hujan."],
+  ["go over","gou OU-və","/ɡəʊ ˈəʊvə/","membahas ulang","Ingin bertemu untuk membahas semuanya.","Let's go over the answers together.","Yuk bahas jawabannya bareng."],
+  ["heal","HIIL","/hiːl/","menyembuhkan, pulih","Katanya waktu akan menyembuhkan, tapi dia belum pulih.","The wound healed in two weeks.","Lukanya sembuh dalam dua minggu."],
+  ["the other side","thi A-dhə SAID","/ði ˈʌðə saɪd/","sisi seberang","Halo dari 'sisi seberang' (kehidupan yang sudah berbeda).","My friend lives on the other side of town.","Temanku tinggal di seberang kota."],
+  ["supposed to","sə-POUZD tə","/səˈpəʊzd tə/","seharusnya","Waktu seharusnya menyembuhkan.","We're supposed to submit it today.","Kita seharusnya kumpulin hari ini."]]],
+ ["Rolling in the Deep","Marah tapi keren. Banyak idiom berkelas untuk band 7+.",[
+  ["fever pitch","FII-və PICH","/ˈfiːvə pɪtʃ/","puncak emosi","Api di hatinya mencapai puncak.","Excitement reached fever pitch before the concert.","Antusiasme memuncak sebelum konser."],
+  ["crystal clear","KRIS-təl KLIə","/ˈkrɪstl klɪə/","sangat jelas","Akhirnya dia bisa melihat si dia dengan sangat jelas.","The instructions were crystal clear.","Instruksinya jelas banget."],
+  ["count your blessings","kaunt yə BLE-singz","/kaʊnt jə ˈblesɪŋz/","syukuri apa yang kamu punya","Hitung berkahmu untuk menemukan yang kamu cari.","When stressed, count your blessings.","Kalau stres, syukuri yang kamu punya."],
+  ["sorrow","SO-rou","/ˈsɒrəʊ/","duka","Dukanya akan dia ubah jadi emas berharga.","She hid her sorrow behind a smile.","Dia menyembunyikan dukanya di balik senyum."],
+  ["reap what you sow","RIIP wot yu SOU","/riːp wɒt juː səʊ/","menuai apa yang ditanam","Si mantan akan menuai apa yang dia tanam.","Study hard now, you'll reap what you sow.","Belajar keras sekarang, nanti kamu tuai hasilnya."]]],
+ ["Set Fire to the Rain","Kontras api dan hujan. Megah dan dramatis.",[
+  ["claim","KLÉIM","/kleɪm/","mengklaim, mengambil (sebagai miliknya)","Saat hatinya jatuh, si dia bangkit mengambilnya.","Many people claim this diet works.","Banyak orang mengklaim diet ini berhasil."],
+  ["rise (rose)","RAIZ (ROUZ)","/raɪz/","naik, bangkit","Bentuk lampau 'rose' dipakai di bait awal.","Prices rose sharply last year.","Harga naik tajam tahun lalu."],
+  ["pour","POO","/pɔː/","mengalir deras, menuang","Dia melihat hujan mengguyur.","It's pouring outside.","Di luar hujan deras."],
+  ["set fire to","set FAI-ə tu","/set ˈfaɪə tuː/","membakar","Judul: aku membakar hujan (mustahil, simbol melawan).","Someone set fire to the old barn.","Seseorang membakar gudang tua itu."],
+  ["a side to (someone)","ə SAID tu","/ə saɪd tuː/","sisi lain dari seseorang","Ada sisi dari si dia yang tak pernah dia tahu.","There's a funny side to her.","Dia punya sisi lucu."]]],
+ ["Easy On Me","Lagu comeback Adele 2021. Lembut, tentang minta dimengerti.",[
+  ["go easy on","gou II-zi on","/ɡəʊ ˈiːzi ɒn/","bersikap lunak kepada","Judul: tolong jangan keras padaku.","Go easy on yourself, you're learning.","Jangan keras sama dirimu, kamu sedang belajar."],
+  ["bring myself to","bring mai-SELF tu","/brɪŋ maɪˈself tuː/","memaksa diri untuk (biasanya: tak sanggup)","Dia tidak sanggup memaksa diri untuk berenang.","I couldn't bring myself to delete the photos.","Aku nggak sanggup hapus foto-fotonya."],
+  ["drowning","DRAU-ning","/ˈdraʊnɪŋ/","tenggelam","Dia tenggelam dalam keheningan.","I'm drowning in assignments.","Aku tenggelam dalam tugas."],
+  ["intention","in-TEN-shən","/ɪnˈtenʃn/","niat","Dia punya niat baik.","My intention was to help.","Niatku cuma mau bantu."],
+  ["high hopes","HAI HOUPS","/haɪ həʊps/","harapan besar","Dia punya harapan paling tinggi.","I have high hopes for this program.","Aku punya harapan besar dengan program ini."]]],
+ ["When We Were Young","Nostalgia masa muda. Banyak kata sifat untuk speaking.",[
+  ["photograph (v.)","FOU-tə-graaf","/ˈfəʊtəɡrɑːf/","memotret","Biar aku memotretmu di cahaya ini.","Tourists love to photograph the Eiffel Tower.","Turis suka memotret Menara Eiffel."],
+  ["in case","in KÉIS","/ɪn keɪs/","kalau-kalau, berjaga-jaga","Memotret kalau-kalau ini terakhir kalinya.","Bring an umbrella in case it rains.","Bawa payung kalau-kalau hujan."],
+  ["restless","REST-ləs","/ˈrestləs/","gelisah","Takut menua membuat mereka gelisah.","The patient was restless all night.","Pasien gelisah sepanjang malam."],
+  ["realize","RII-ə-laiz","/ˈriːəlaɪz/","menyadari","Sebelum mereka sadar sudah menua.","I didn't realize it was so late.","Aku nggak sadar udah selarut ini."],
+  ["just like a movie","jast laik ə MUU-vi","/dʒʌst laɪk ə ˈmuːvi/","persis seperti film","Momen itu persis seperti film.","The view was just like a movie.","Pemandangannya persis kayak film."]]],
+ ["Skyfall","Lagu James Bond pemenang Oscar. Orkestra megah.",[
+  ["hold your breath","hould yə BRETH","/həʊld jə breθ/","tahan napas","Tahan napas dan hitung sampai sepuluh.","Hold your breath for the chest X-ray.","Tahan napas untuk foto rontgen dada."],
+  ["burst","BƏƏST","/bɜːst/","meledak, pecah","Jantungnya terasa meledak lagi.","The balloon burst with a bang.","Balonnya meledak keras."],
+  ["crumble","KRAM-bəl","/ˈkrʌmbl/","runtuh, hancur berkeping","Saat langit runtuh, mereka tetap berdiri.","The old wall began to crumble.","Tembok tua itu mulai runtuh."],
+  ["stand tall","stand TOOL","/stænd tɔːl/","berdiri tegar","Mereka akan tetap berdiri tegak bersama.","Stand tall, you've prepared well.","Berdiri tegak, kamu sudah siap."],
+  ["keep from harm","kiip frəm HAAM","/kiːp frəm hɑːm/","melindungi dari bahaya","Pelukan yang menjaganya dari bahaya.","Vaccines keep children from harm.","Vaksin melindungi anak dari bahaya."]]]
+],
+"Celine Dion":[
+ ["My Heart Will Go On","Soundtrack Titanic. Wajib!",[
+  ["go on","gou ON","/ɡəʊ ɒn/","terus berlanjut","Judul: hatiku akan terus hidup.","The show must go on.","Pertunjukan harus terus berjalan."],
+  ["distance","DIS-təns","/ˈdɪstəns/","jarak","Melintasi jarak dan ruang di antara mereka.","The distance between Rome and Milan is about 570 km.","Jarak Roma–Milan sekitar 570 km."],
+  ["wherever","weə-RE-və","/weərˈevə/","di mana pun","Dekat, jauh, di mana pun kamu berada.","I'll support you wherever you go.","Aku dukung kamu ke mana pun."],
+  ["last (v.)","LAAST","/lɑːst/","bertahan, berlangsung","Cinta bisa datang sekali dan bertahan seumur hidup.","The lecture lasted two hours.","Kuliahnya berlangsung dua jam."],
+  ["fear","FIə","/fɪə/","takut, ketakutan","Kamu di sini, tak ada yang aku takutkan.","Fear of failure stops many people.","Takut gagal menghentikan banyak orang."]]],
+ ["Because You Loved Me","Terima kasih untuk orang yang selalu mendukung. Cocok untuk orang tua!",[
+  ["stand by (someone)","stand BAI","/stænd baɪ/","mendampingi, setia mendukung","Terima kasih untuk semua saat kamu mendampingiku.","My friends stood by me during hard times.","Teman-temanku mendampingiku saat masa sulit."],
+  ["strength","STRENGTH","/streŋθ/","kekuatan","Kamu kekuatanku saat aku lemah.","Her biggest strength is patience.","Kekuatan terbesarnya adalah kesabaran."],
+  ["faith","FÉITH","/feɪθ/","keyakinan, iman","Kamu memberiku keyakinan karena kamu percaya.","Have faith in yourself.","Percayalah pada dirimu."],
+  ["make (it) right","méik RAIT","/meɪk raɪt/","memperbaiki","Untuk semua yang salah yang kamu perbaiki.","I want to make things right with her.","Aku mau memperbaiki hubunganku dengannya."],
+  ["lift (someone) up","lift AP","/lɪft ʌp/","mengangkat","Kamu mengangkatku saat aku tak sanggup menggapai.","Your message really lifted me up.","Pesanmu benar-benar menguatkanku."]]],
+ ["The Power of Love","Ballad klasik dengan nada tinggi yang terkenal.",[
+  ["whisper","WIS-pə","/ˈwɪspə/","bisikan, berbisik","Bisikan di pagi hari.","She whispered the answer to me.","Dia membisikkan jawabannya padaku."],
+  ["thunder","THAN-də","/ˈθʌndə/","guntur","Bisikan itu bergulung seperti guntur.","The thunder woke me up.","Gunturnya membangunkanku."],
+  ["hold on to","hould ON tu","/həʊld ɒn tuː/","berpegangan pada","Dia berpegangan erat pada kekasihnya.","Hold on to your dreams.","Pegang terus mimpimu."],
+  ["head for","HED foo","/hed fɔː/","menuju ke","Mereka sedang menuju ke tempat yang belum pernah dia datangi.","We're heading for Vienna next.","Kita selanjutnya menuju Wina."],
+  ["frightened","FRAI-tənd","/ˈfraɪtnd/","ketakutan","Kadang dia takut, tapi siap belajar.","The child was frightened of the injection.","Anak itu takut disuntik."]]],
+ ["That's the Way It Is","Pop semangat: jangan menyerah pada cinta. Penuh idiom.",[
+  ["read your mind","riid yə MAIND","/riːd jə maɪnd/","membaca pikiranmu","Dia bisa membaca pikiran dan cerita si pendengar.","How did you know? Can you read my mind?","Kok tahu? Kamu bisa baca pikiranku?"],
+  ["uphill climb","AP-hil KLAIM","/ˈʌphɪl klaɪm/","perjuangan berat (tanjakan)","Kadang cinta adalah tanjakan yang berat.","Learning anatomy is an uphill climb.","Belajar anatomi itu perjuangan berat."],
+  ["easy way out","II-zi wéi AUT","/ˈiːzi weɪ aʊt/","jalan pintas","Saat paling butuh, tidak ada jalan pintas.","There's no easy way out of this problem.","Nggak ada jalan pintas buat masalah ini."],
+  ["doubt","DAUT (b tidak dibaca)","/daʊt/","keraguan","Saat hatimu dipenuhi keraguan.","I have no doubt you'll pass.","Aku nggak ragu kamu bakal lulus."],
+  ["give up on","giv AP on","/ɡɪv ʌp ɒn/","menyerah terhadap","Jangan menyerah pada keyakinanmu.","Never give up on your goals.","Jangan pernah menyerah pada tujuanmu."]]],
+ ["I'm Alive","Lagu ceria dari film Stuart Little 2. Bikin semangat pagi.",[
+  ["alive","ə-LAIV","/əˈlaɪv/","hidup, bersemangat","Judul: aku merasa hidup.","The city comes alive at night.","Kota jadi hidup di malam hari."],
+  ["call on (someone)","kool ON","/kɔːl ɒn/","memanggil, meminta bantuan","Saat kamu memanggilku, aku dapat sayap untuk terbang.","You can always call on me for help.","Kamu selalu bisa minta tolong aku."],
+  ["reach out","riich AUT","/riːtʃ aʊt/","mengulurkan tangan","Saat kamu mengulurkan tangan padaku.","Reach out if you need anything.","Hubungi aku kalau butuh apa-apa."],
+  ["tumble down","TAM-bəl DAUN","/ˈtʌmbl daʊn/","runtuh berjatuhan","Tembok-tembok runtuh berjatuhan.","The boxes tumbled down the stairs.","Kardus-kardus jatuh berguling dari tangga."],
+  ["wings to fly","WINGZ tə FLAI","/wɪŋz tə flaɪ/","sayap untuk terbang","Dia mendapat 'sayap untuk terbang' karena bahagia.","Education gives you wings to fly.","Pendidikan memberimu sayap untuk terbang."]]],
+ ["It's All Coming Back to Me Now","Ballad epik 7 menit. Latihan stamina listening!",[
+  ["freeze (froze)","FRIIZ (FROUZ)","/friːz/","membeku","Malam begitu dingin sampai tubuhnya membeku.","The lake froze last winter.","Danau membeku musim dingin lalu."],
+  ["instant","IN-stənt","/ˈɪnstənt/","saat, detik itu juga","Dia berhenti menangis detik itu juga.","The pain stopped in an instant.","Sakitnya hilang seketika."],
+  ["banish","BA-nish","/ˈbænɪʃ/","mengusir, membuang","Dia mengusir semua kenangan bersama.","Try to banish negative thoughts.","Coba buang pikiran negatif."],
+  ["admit","əd-MIT","/ədˈmɪt/","mengakui","Dia harus mengakui semuanya kembali.","I admit I was wrong.","Aku akui aku salah."],
+  ["come back (to me)","kam BAK","/kʌm bæk/","teringat kembali","Judul: semuanya teringat kembali sekarang.","The words came back to me during the test.","Kata-katanya teringat lagi pas tes."]]],
+ ["A New Day Has Come","Lagu tentang awal baru. Pas buat Day pertama minggu baru!",[
+  ["miracle","MI-rə-kəl","/ˈmɪrəkl/","keajaiban","Dia menunggu sangat lama datangnya keajaiban.","It's a miracle he survived.","Keajaiban dia selamat."],
+  ["shed a tear","SHED ə TIə","/ʃed ə tɪə/","meneteskan air mata","Semua bilang: kuat, jangan menangis.","She didn't shed a tear at the farewell.","Dia nggak meneteskan air mata saat perpisahan."],
+  ["make it through","méik it THRUU","/meɪk ɪt θruː/","berhasil melewati","Dia tahu dia akan berhasil melewatinya.","We'll make it through this block together.","Kita bakal lewati blok ini bareng."],
+  ["weakness","WIIK-nəs","/ˈwiːknəs/","kelemahan","Di tempat kelemahan, dia menemukan kekuatan.","My weakness is time management.","Kelemahanku manajemen waktu."],
+  ["darkness","DAAK-nəs","/ˈdɑːknəs/","kegelapan","Di mana ada gelap, kini ada cahaya.","The room fell into darkness.","Ruangan jadi gelap gulita."]]]
+],
+"Noah Kahan":[
+ ["Stick Season","Folk akustik tentang musim gugur di Vermont, saat daun sudah rontok. Hits besar 2022.",[
+  ["combined","kəm-BAIND","/kəmˈbaɪnd/","digabungkan","Janji bahwa dia lebih berarti dari semua jarak tempuh digabung.","Our combined scores were the highest.","Gabungan nilai kami paling tinggi."],
+  ["change of heart","CHÉINJ əv HAAT","/tʃeɪndʒ əv hɑːt/","berubah pikiran/perasaan","Si dia berubah pikiran di tengah perjalanan.","He had a change of heart and stayed.","Dia berubah pikiran dan tetap tinggal."],
+  ["halfway","HAAF-WÉI","/ˌhɑːfˈweɪ/","di tengah jalan","Perubahan terjadi kira-kira di tengah perjalanan.","I'm halfway through the book.","Aku sudah setengah buku."],
+  ["bare","BÉƏ","/beə/","gundul, kosong","Stick season = pohon gundul, tanah kosong, antara gugur dan salju.","The trees are bare in November.","Pohon-pohon gundul di bulan November."],
+  ["version","VƏƏ-shən","/ˈvɜːʃn/","versi","Dia memimpikan 'versi' si dia yang tak pernah benar-benar dimilikinya.","This is the updated version of the guideline.","Ini versi terbaru pedomannya."]]],
+ ["Northern Attitude","Tentang orang 'utara' yang dingin dan susah terbuka.",[
+  ["attitude","A-ti-tyuud","/ˈætɪtjuːd/","sikap","Judul: sikap khas orang utara (dingin, tertutup).","She has a positive attitude.","Dia punya sikap positif."],
+  ["northern","NOO-dhən","/ˈnɔːðən/","(dari) utara","Orang dari daerah utara yang dingin.","Northern Italy is famous for its lakes.","Italia utara terkenal dengan danaunya."],
+  ["raised","RÉIZD","/reɪzd/","dibesarkan","Dia dibesarkan di udara dingin.","I was raised in Malang.","Aku dibesarkan di Malang."],
+  ["forgive","fə-GIV","/fəˈɡɪv/","memaafkan","Maafkan sikap dinginku, katanya.","Forgive me for replying late.","Maaf ya balasnya telat."],
+  ["get too close","get tuu KLOUS","/ɡet tuː kləʊs/","terlalu dekat","Kalau seseorang terlalu dekat, dia menjauh.","Don't get too close to the edge.","Jangan terlalu dekat ke pinggir."]]],
+ ["You're Gonna Go Far","Lagu perpisahan untuk orang yang pergi merantau. Pas banget buat calon dokter!",[
+  ["go far","gou FAA","/ɡəʊ fɑː/","sukses besar (pergi jauh)","Judul: kamu akan sukses dan pergi jauh.","With that attitude, you'll go far.","Dengan sikap itu, kamu bakal sukses."],
+  ["leave (left)","LIIV (LEFT)","/liːv/","pergi, meninggalkan","Tema: seseorang meninggalkan kampung halaman.","She left home at eighteen.","Dia merantau umur 18."],
+  ["hometown","HOUM-taun","/ˈhəʊmtaʊn/","kampung halaman","Tema: hubungan dengan kampung halaman.","My hometown is small but beautiful.","Kampung halamanku kecil tapi indah."],
+  ["proud of","PRAUD əv","/praʊd əv/","bangga pada","Tema: orang di rumah tetap bangga.","My parents are proud of me.","Orang tuaku bangga padaku."],
+  ["blame","BLÉIM","/bleɪm/","menyalahkan","Tema: tak ada yang menyalahkan dia karena pergi.","Don't blame yourself for everything.","Jangan salahkan dirimu atas semuanya."]]],
+ ["Call Your Mom","Lagu pelukan untuk teman yang lagi berat. Lembut dan hangat.",[
+  ["darkness","DAAK-nəs","/ˈdɑːknəs/","kegelapan","Jangan biarkan kegelapan menipumu.","There is light after darkness.","Ada terang setelah gelap."],
+  ["fool (v.)","FUUL","/fuːl/","menipu, mengelabui","Kegelapan bisa menipu perasaan kita.","Don't let the easy start fool you.","Jangan tertipu awalan yang gampang."],
+  ["turn on / turn off","təən ON / təən OF","/tɜːn ɒn/","menyalakan / mematikan","Lampu yang mati bisa dinyalakan lagi (simbol harapan).","Turn off your phone during the exam.","Matikan HP saat ujian."],
+  ["drive (all night)","DRAIV","/draɪv/","menyetir","Dia rela menyetir semalaman untuk menemani.","I'll drive you to the station.","Aku antar kamu ke stasiun."],
+  ["check on (someone)","CHEK on","/tʃek ɒn/","mengecek keadaan seseorang","Tema: menemani dan memastikan teman baik-baik saja.","I'll check on the patient in an hour.","Aku cek pasien sejam lagi."]]],
+ ["Homesick","Benci-tapi-cinta sama kota kecil asal. Upbeat.",[
+  ["homesick","HOUM-sik","/ˈhəʊmsɪk/","rindu rumah","Judul: rindu rumah (padahal masih di rumah!).","I get homesick during long blocks.","Aku suka kangen rumah pas blok panjang."],
+  ["sick of","SIK əv","/sɪk əv/","muak, bosan dengan","Dia muak dengan hal yang itu-itu saja.","I'm sick of instant noodles.","Aku bosan mi instan."],
+  ["the same old","thə SÉIM ould","/ðə seɪm əʊld/","yang itu-itu saja","Rutinitas yang itu-itu saja di kota kecil.","Same old routine every day.","Rutinitas yang sama tiap hari."],
+  ["if not for","if NOT foo","/ɪf nɒt fɔː/","kalau bukan karena","Dia akan pergi kalau bukan karena seseorang.","If not for you, I'd have given up.","Kalau bukan karena kamu, aku sudah menyerah."],
+  ["small town","SMOOL TAUN","/smɔːl taʊn/","kota kecil","Tema: hidup di kota kecil.","Everyone knows each other in a small town.","Di kota kecil semua saling kenal."]]],
+ ["Everywhere, Everything","Lagu cinta yang 'aneh tapi manis': aku mau cinta kamu di mana pun, apa pun.",[
+  ["everywhere","EV-ri-weə","/ˈevriweə/","di mana-mana","Judul: di mana pun.","There are bikes everywhere in Amsterdam.","Sepeda ada di mana-mana di Amsterdam."],
+  ["everything","EV-ri-thing","/ˈevriθɪŋ/","segalanya","Judul: segalanya.","Thanks for everything.","Terima kasih untuk semuanya."],
+  ["rot","ROT","/rɒt/","membusuk","Gambaran 'sampai tubuh kita membusuk pun' (romantis ala Noah).","The fruit started to rot.","Buahnya mulai busuk."],
+  ["ordinary","OO-di-nə-ri","/ˈɔːdnri/","biasa saja","Tema: cinta pada hal-hal biasa sehari-hari.","It was an ordinary Tuesday.","Itu Selasa biasa saja."],
+  ["no matter what","nou MA-tə WOT","/nəʊ ˈmætə wɒt/","apa pun yang terjadi","Inti lagu: cinta apa pun yang terjadi.","No matter what happens, keep going.","Apa pun yang terjadi, terus jalan."]]],
+ ["Dial Drunk","Cerita ngebut, energik, tentang telepon iseng tengah malam yang berujung kacau.",[
+  ["dial","DAI-əl","/ˈdaɪəl/","menelepon (memencet nomor)","Judul: menelepon saat mabuk.","Dial 112 in an emergency in Europe.","Telepon 112 saat darurat di Eropa."],
+  ["regret","ri-GRET","/rɪˈɡret/","menyesal","Tema: menyesali telepon malam itu.","I regret not studying earlier.","Aku menyesal nggak belajar lebih awal."],
+  ["arrest","ə-REST","/əˈrest/","menangkap (polisi)","Tema: kekacauan malam itu sampai berurusan dengan polisi. (Cardiac arrest = henti jantung!)","The police arrested the driver.","Polisi menangkap pengemudinya."],
+  ["call (someone) up","kool AP","/kɔːl ʌp/","menelepon","Dia menelepon si mantan.","I'll call you up tomorrow.","Aku telepon kamu besok."],
+  ["sober","SOU-bə","/ˈsəʊbə/","tidak mabuk, sadar","Lawan kata 'drunk'.","He was sober when he drove.","Dia tidak mabuk saat menyetir."]]]
+]
+};
+function e2Song(d){ const A = E2_SONG_ART[(d-1) % 8], L = E2_SONGS[A], s = L[Math.floor((d-1)/8) % L.length]; return {a:A, t:s[0], mood:s[1], v:s[2]}; }
+function e2SongYT(S, lyr){ return "https://www.youtube.com/results?search_query="+encodeURIComponent(S.a+" "+S.t+(lyr ? " lyrics" : " official video")); }
+function e2SongCard(d){
+  const S = e2Song(d), e = E2(); e.song = e.song || {}; const st = e.song[d] || {}, open = ui.e2song === d;
+  return '<div class="card stack e2-song'+(st.ok?' ok':'')+'">'+
+    '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="eyebrow">🎵 Lagu hari ini · bonus santai</span><h3 style="margin:2px 0">'+esc(S.t)+'</h3><span class="small muted">'+esc(S.a)+'</span></div>'+
+    '<a class="btn solid e2-play" target="_blank" rel="noopener" href="'+e2SongYT(S)+'">▶ Putar</a></div>'+
+    '<p class="small">Dengerin lagu hari ini sambil belajar vocab! '+esc(S.mood)+'</p>'+
+    '<ol class="small e2-song-steps"><li>Putar sekali, nikmati aja dulu.</li><li>Buka 5 kata di bawah, tekan 🔊 dan ucapkan.</li><li>Putar <a target="_blank" rel="noopener" href="'+e2SongYT(S, 1)+'">versi lirik</a>, cari 5 kata itu waktu dinyanyikan.</li></ol>'+
+    '<details class="e2-song-v"'+(open?' open':'')+' data-d="'+d+'"><summary><b>5 kata dari lagu ini</b> <span class="small muted">± 5 menit</span></summary>'+
+    S.v.map((w, i) => { const sv = e.cards[e2Id(w[0])];
+      return '<div class="e2-sgw"><div class="row" style="gap:8px;justify-content:space-between"><div><b>'+esc(w[0])+'</b> <span class="small muted">'+esc(w[1])+' · '+esc(w[2])+'</span></div><div class="row" style="gap:6px"><button class="btn tiny ghost" data-act="e2songsay" data-d="'+d+'" data-i="'+i+'" title="Dengar">🔊</button><button class="btn tiny'+(sv?'':' ghost')+'" data-act="e2songcard" data-d="'+d+'" data-i="'+i+'">'+(sv?'✓ di flashcard':'+ flashcard')+'</button></div></div>'+
+        '<div class="small"><b>Arti:</b> '+esc(w[3])+'</div>'+
+        '<div class="small muted">🎧 '+esc(w[4])+'</div>'+
+        '<div class="small"><i>'+esc(w[5])+'</i> <span class="muted">('+esc(w[6])+')</span></div></div>'; }).join("")+
+    '</details>'+
+    '<div class="row" style="justify-content:space-between"><button class="btn tiny'+(st.ok?'':' solid')+'" data-act="e2songok" data-d="'+d+'">'+(st.ok?'✓ Udah dengerin':'Udah dengerin ✓')+'</button><span class="small muted">Bonus, nggak wajib. Nggak ngaruh ke selesai/belum harinya.</span></div>'+
+    '<details class="small"><summary>Playlist 56 hari ('+Object.values(e.song).filter(x => x && x.ok).length+'/56 didengar)</summary><div class="e2-pl">'+
+      Array.from({length:E2_LEN}, (_, k) => { const x = e2Song(k+1), ok = (e.song[k+1]||{}).ok; return '<button class="e2-pli'+(ok?' ok':'')+(k+1===d?' sel':'')+'" data-act="e2day" data-d="'+(k+1)+'"><span>'+(ok?'✓':'D'+(k+1))+'</span>'+esc(x.t)+' <small>· '+esc(x.a)+'</small></button>'; }).join("")+
+    '</div></details>'+
+    '<p class="small muted" style="margin:0">Lirik tidak ditampilkan di sini (hak cipta). Konteks di atas adalah ringkasan maknanya. · Ruang Belajar Nadia</p>'+
+  '</div>';
+}
+document.addEventListener("click", ev => {
+  const el = ev.target.closest("[data-act]"); if (!el || !/^e2song/.test(el.dataset.act)) return;
+  const e = E2(); e.song = e.song || {}; const d = +el.dataset.d, S = e2Song(d), y = window.scrollY;
+  if (el.dataset.act === "e2songsay") { const w = S.v[+el.dataset.i]; e2Say(w[0].replace(/\s*\(.*?\)/g,"")+". "+w[5]); return; }
+  if (el.dataset.act === "e2songcard") { const w = S.v[+el.dataset.i]; const r = e2AddCard(w[0], w[3], w[5], "Lagu: "+S.t); toast(r === "ada" ? "Kata ini sudah ada di flashcard" : "Masuk flashcard 🃏"); }
+  if (el.dataset.act === "e2songok") { const st = e.song[d] = e.song[d] || {}; st.ok = st.ok ? 0 : todayISO(); save(); if (st.ok) toast("Nice! Lagu Day "+d+" ✓ 🎶"); }
+  const det = el.closest(".e2-song"); const dv = det && det.querySelector(".e2-song-v"); ui.e2song = dv && dv.open ? d : null; render(); window.scrollTo({top:y});
+});
 
 /* ===== E2 PROGRAM END ===== */
 
