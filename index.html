@@ -464,6 +464,13 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
 .e2-song .e2-play{white-space:nowrap}
 .e2-song-steps{margin:0;padding-left:20px;display:grid;gap:2px}
 .e2-song-v summary{cursor:pointer;padding:6px 0}
+.e2-lyr{background:rgba(255,255,255,.85);border-radius:12px;padding:10px 12px;max-height:420px;overflow:auto;font-size:1rem;line-height:1.55}
+.e2-lyr p{margin:0 0 2px}
+.e2-lyr p.e2-gap{height:10px}
+.e2-lyr .w{cursor:pointer;border-radius:4px}
+.e2-lyr .w:hover{background:#FFE7A3}
+.e2-lyr .e2-tr{text-decoration:none;font-size:.8rem;opacity:.55;margin-left:2px}
+.e2-lyr-edit textarea{width:100%;font:inherit}
 .e2-sgw{background:rgba(255,255,255,.85);border-radius:12px;padding:10px 12px;margin-top:8px;display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
 .e2-pl{display:grid;gap:4px;margin-top:8px;max-height:320px;overflow:auto}
 .e2-pli{display:flex;gap:8px;align-items:baseline;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font:inherit;cursor:pointer;color:inherit}
@@ -2704,8 +2711,9 @@ function e2SongCard(d){
     '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="eyebrow">🎵 Lagu hari ini · bonus santai</span><h3 style="margin:2px 0">'+esc(S.t)+'</h3><span class="small muted">'+esc(S.a)+'</span></div>'+
     '<a class="btn solid e2-play" target="_blank" rel="noopener" href="'+e2SongYT(S)+'">▶ Putar</a></div>'+
     '<p class="small">Dengerin lagu hari ini sambil belajar vocab! '+esc(S.mood)+'</p>'+
-    '<ol class="small e2-song-steps"><li>Putar sekali, nikmati aja dulu.</li><li>Buka 5 kata di bawah, tekan 🔊 dan ucapkan.</li><li>Putar <a target="_blank" rel="noopener" href="'+e2SongYT(S, 1)+'">versi lirik</a>, cari 5 kata itu waktu dinyanyikan.</li></ol>'+
-    '<details class="e2-song-v"'+(open?' open':'')+' data-d="'+d+'"><summary><b>5 kata dari lagu ini</b> <span class="small muted">± 5 menit</span></summary>'+
+    '<ol class="small e2-song-steps"><li>Putar sekali, nikmati aja dulu.</li><li>Tempel liriknya, baca sambil terjemahin per baris (🌐).</li><li>Ketuk kata yang mau kamu ingat, isi artinya, simpan ke flashcard.</li><li>Putar lagi <a target="_blank" rel="noopener" href="'+e2SongYT(S, 1)+'">versi lirik</a> sambil ikut nyanyi.</li></ol>'+
+    e2SongLyr(d, S, st)+
+    '<details class="e2-song-v"'+(open?' open':'')+' data-d="'+d+'"><summary><b>Contekan: 5 kata pilihanku</b> <span class="small muted">kalau bingung mau pilih kata apa</span></summary>'+
     S.v.map((w, i) => { const sv = e.cards[e2Id(w[0])];
       return '<div class="e2-sgw"><div class="row" style="gap:8px;justify-content:space-between"><div><b>'+esc(w[0])+'</b> <span class="small muted">'+esc(w[1])+' · '+esc(w[2])+'</span></div><div class="row" style="gap:6px"><button class="btn tiny ghost" data-act="e2songsay" data-d="'+d+'" data-i="'+i+'" title="Dengar">🔊</button><button class="btn tiny'+(sv?'':' ghost')+'" data-act="e2songcard" data-d="'+d+'" data-i="'+i+'">'+(sv?'✓ di flashcard':'+ flashcard')+'</button></div></div>'+
         '<div class="small"><b>Arti:</b> '+esc(w[3])+'</div>'+
@@ -2716,14 +2724,31 @@ function e2SongCard(d){
     '<details class="small"><summary>Playlist 56 hari ('+Object.values(e.song).filter(x => x && x.ok).length+'/56 didengar)</summary><div class="e2-pl">'+
       Array.from({length:E2_LEN}, (_, k) => { const x = e2Song(k+1), ok = (e.song[k+1]||{}).ok; return '<button class="e2-pli'+(ok?' ok':'')+(k+1===d?' sel':'')+'" data-act="e2day" data-d="'+(k+1)+'"><span>'+(ok?'✓':'D'+(k+1))+'</span>'+esc(x.t)+' <small>· '+esc(x.a)+'</small></button>'; }).join("")+
     '</div></details>'+
-    '<p class="small muted" style="margin:0">Lirik tidak ditampilkan di sini (hak cipta). Konteks di atas adalah ringkasan maknanya. · Ruang Belajar Nadia</p>'+
+    '<p class="small muted" style="margin:0">Lirik yang kamu tempel cuma tersimpan di catatanmu sendiri. Konteks di contekan adalah ringkasan makna, bukan kutipan lirik. · Ruang Belajar Nadia</p>'+
   '</div>';
 }
+function e2SongTr(t){ return "https://translate.google.com/?sl=en&tl=id&op=translate&text="+encodeURIComponent(t); }
+function e2SongLyr(d, S, st){
+  const q = encodeURIComponent(S.a+" "+S.t), mm = "https://www.musixmatch.com/search?query="+q, gg = "https://www.google.com/search?q="+encodeURIComponent(S.a+" "+S.t+" lyrics");
+  if (ui.e2lyrEdit === d || !st.lyr) {
+    if (ui.e2lyrEdit !== d) return '<div class="row e2-lyr-empty"><button class="btn tiny solid" data-act="e2songlyr" data-d="'+d+'">📝 Tempel lirik</button><span class="small muted">Salin dari <a target="_blank" rel="noopener" href="'+mm+'">Musixmatch</a> / <a target="_blank" rel="noopener" href="'+gg+'">Google</a> / Spotify, lalu tempel di sini.</span></div>';
+    return '<div class="stack e2-lyr-edit"><label class="small"><b>Tempel lirik '+esc(S.t)+'</b> <span class="muted">(cari di <a target="_blank" rel="noopener" href="'+mm+'">Musixmatch</a> atau <a target="_blank" rel="noopener" href="'+gg+'">Google</a>, salin semua, tempel)</span><textarea id="e2LyrTx" rows="8" placeholder="Tempel liriknya di sini…">'+esc(st.lyr||"")+'</textarea></label>'+
+      '<div class="row"><button class="btn tiny solid" data-act="e2songlyrsave" data-d="'+d+'">Simpan lirik</button><button class="btn tiny ghost" data-act="e2songlyrx" data-d="'+d+'">Batal</button></div><p class="small muted" style="margin:0">Liriknya cuma tersimpan di catatanmu sendiri, nggak dibagikan.</p></div>';
+  }
+  const lines = st.lyr.split(/\r?\n/);
+  return '<div class="stack"><div class="row" style="justify-content:space-between"><b class="small">Lirik (ketuk kata untuk simpan ke flashcard)</b><span class="row" style="gap:6px"><a class="btn tiny ghost" target="_blank" rel="noopener" href="'+e2SongTr(st.lyr.slice(0,4500))+'">🌐 Terjemahin semua</a><button class="btn tiny ghost" data-act="e2songlyr" data-d="'+d+'">Edit</button></span></div>'+
+    '<div class="e2-lyr" id="e2Lyr'+d+'" data-d="'+d+'">'+lines.map(l => l.trim() ? '<p><span class="e2-lyl">'+esc(l).replace(/([A-Za-z][A-Za-z'’-]*)/g, '<span class="w">$1</span>')+'</span> <a class="e2-tr" target="_blank" rel="noopener" href="'+e2SongTr(l)+'" title="Terjemahin baris ini">🌐</a></p>' : '<p class="e2-gap"></p>').join("")+'</div>'+
+    '<p class="small muted" style="margin:0">'+e2Cards().filter(c => c.src === "Lagu: "+S.t).length+' kata dari lagu ini sudah di flashcard.</p></div>';
+}
+document.addEventListener("click", ev => { const w = ev.target.closest && ev.target.closest(".e2-lyr .w"); if (!w) return; const box = w.closest(".e2-lyr"), S = e2Song(+box.dataset.d); e2Pop(w.textContent, w.closest(".e2-lyl").textContent.trim(), "Lagu: "+S.t); });
 document.addEventListener("click", ev => {
   const el = ev.target.closest("[data-act]"); if (!el || !/^e2song/.test(el.dataset.act)) return;
   const e = E2(); e.song = e.song || {}; const d = +el.dataset.d, S = e2Song(d), y = window.scrollY;
   if (el.dataset.act === "e2songsay") { const w = S.v[+el.dataset.i]; e2Say(w[0].replace(/\s*\(.*?\)/g,"")+". "+w[5]); return; }
   if (el.dataset.act === "e2songcard") { const w = S.v[+el.dataset.i]; const r = e2AddCard(w[0], w[3], w[5], "Lagu: "+S.t); toast(r === "ada" ? "Kata ini sudah ada di flashcard" : "Masuk flashcard 🃏"); }
+  if (el.dataset.act === "e2songlyr") { ui.e2lyrEdit = d; render(); window.scrollTo({top:y}); const t = document.getElementById("e2LyrTx"); if (t) t.focus({preventScroll:true}); return; }
+  if (el.dataset.act === "e2songlyrx") { ui.e2lyrEdit = null; render(); window.scrollTo({top:y}); return; }
+  if (el.dataset.act === "e2songlyrsave") { const t = document.getElementById("e2LyrTx"), st = e.song[d] = e.song[d] || {}; st.lyr = t ? t.value.replace(/\n{3,}/g,"\n\n").trim().slice(0, 12000) : ""; ui.e2lyrEdit = null; save(); render(); window.scrollTo({top:y}); toast(st.lyr ? "Lirik tersimpan. Ketuk kata yang mau kamu ingat!" : "Lirik dihapus"); return; }
   if (el.dataset.act === "e2songok") { const st = e.song[d] = e.song[d] || {}; st.ok = st.ok ? 0 : todayISO(); save(); if (st.ok) toast("Nice! Lagu Day "+d+" ✓ 🎶"); }
   const det = el.closest(".e2-song"); const dv = det && det.querySelector(".e2-song-v"); ui.e2song = dv && dv.open ? d : null; render(); window.scrollTo({top:y});
 });
