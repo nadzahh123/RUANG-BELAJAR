@@ -473,6 +473,14 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
 .e2-ddlv{font-size:.7rem;font-weight:700;border-radius:6px;padding:1px 6px;color:#fff;background:#8A84A8;white-space:nowrap}
 .e2-ddlv.lv-A1{background:#3BB58A}.e2-ddlv.lv-A2{background:#4FA8FF}.e2-ddlv.lv-B1{background:#9B5CF6}.e2-ddlv.lv-B2{background:#FF7A45}.e2-ddlv.lv-C1{background:#E0457B}
 .e2-ddadd{gap:6px;flex-wrap:wrap}.e2-ddadd input{flex:1 1 140px;min-width:0}
+/* Speaking Episoden (2 hari sekali) */
+.e2-ep{background:linear-gradient(135deg,#FFF4E6,#FFEAF3);border:1.5px solid #F7C9A8}
+.e2-ep.ok{border-color:#9EDFC9}.e2-ep.rest{opacity:.92}
+.e2-epph{display:grid;gap:6px;margin-top:6px}
+.e2-epp{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:6px 10px;min-width:0}
+.e2-epp>div{flex:1;min-width:0;overflow-wrap:anywhere}.e2-epp span{display:block;color:#6B6685;font-size:.85rem}
+.e2-eplog{background:rgba(255,255,255,.85);border-radius:14px;padding:10px 12px;display:grid;gap:4px;min-width:0}
+.e2-eplog .row{flex-wrap:wrap}
 .e2-ddlinks{gap:6px;flex-wrap:wrap}
 .e2-ddall summary{cursor:pointer;padding:4px 0}
 /* Lagu hari ini */
@@ -1928,6 +1936,7 @@ function e2Home(){
     (d === cur && !e2DayDone(d) ? '<div class="row"><button class="btn tiny ghost" data-act="e2busy">'+(e.busy[todayISO()] ? '✓ Hari padat aktif' : 'Hari padat? (minimal Flashcard + 1 blok input)')+'</button></div>' : '')+
   '</div>'+
   e2DictCard(d)+
+  e2SpeakCard(d)+
   e2SongCard(d)+
   (late.length ? '<details class="more card"><summary>'+late.length+' hari belum selesai (boleh dikejar, maks 2 hari sekaligus)</summary><div class="row" style="margin-top:10px">'+late.map(x => '<button class="btn tiny" data-act="e2day" data-d="'+x+'">Day '+x+' · '+esc(e2P(E2_PLAN[x-1].place).nm.split(",")[0])+'</button>').join("")+'</div></details>' : '')+
   '<div class="grid2">'+
@@ -2844,6 +2853,116 @@ document.addEventListener("click", ev => {
   if (a === "e2ddadd") { const w = document.getElementById("e2DDw"), m = document.getElementById("e2DDm"), nx = e2DDOn(todayISO()).slice(-1)[0] ?? e2DDNext();
     if (!w || !w.value.trim()) { toast("Tulis dulu katanya ya"); return; }
     const r = e2AddCard(w.value, m ? m.value : "", "", "Dikte: "+(nx >= 0 ? E2_DD[nx][1] : "DailyDictation")); toast(r === "ada" ? "Kata ini sudah ada di flashcard" : "Masuk flashcard 🃏"); }
+  render(); window.scrollTo({top:y});
+});
+
+/* ---------- 🗣 SPEAKING EPISODEN (2 hari sekali) · ditambah 2026-12-04 atas permintaan Nadia: Day 4, 6, 8, … 56 = 27 sesi ---------- */
+const E2_EP_FROM = "2026-12-04";
+const E2_EP_TARGET = 2; /* target 2 obrolan (2 × 7 menit) per sesi; 1 obrolan tetap dihitung */
+const E2_EP_LINKS = {ios:"https://apps.apple.com/app/id6737119296", android:"https://play.google.com/store/apps/details?id=com.episoden.app", web:"https://www.episoden.com", guide:"https://sparkling-stage-2c2.notion.site/Episoden-Guidelines-2d7371f65cf84ffaac3b4a61e05d82aa"};
+const E2_EP_MOOD = [["😬","deg-degan"],["🙂","lumayan"],["😄","seru!"],["🤩","ketagihan"]];
+/* [emoji, judul misi, penjelasan misi, [[frasa, arti], …]] — 1 misi per sesi, makin lama makin mirip IELTS Speaking */
+const E2_EP = [
+  ["👋","Kenalan pertama","Cukup kenalan 3 kalimat: nama, asal, kuliah apa. Senyum aja, partner juga lagi belajar kok.",[["Hi! I'm Nadia, I'm from Indonesia.","Hai! Aku Nadia, dari Indonesia."],["I'm a medical student.","Aku mahasiswa kedokteran."],["It's my first time on Episoden, so I'm a bit nervous!","Ini pertama kalinya aku di Episoden, jadi agak deg-degan!"],["Nice to meet you!","Senang kenalan sama kamu!"]]],
+  ["🙋","Tanya balik 3x","Setiap partner selesai ngomong, kasih 1 pertanyaan balik. Target 3 pertanyaan per obrolan.",[["What about you?","Kalau kamu gimana?"],["Where are you from?","Kamu dari mana?"],["What do you do?","Kamu kerja/kuliah apa?"],["How long have you been learning English?","Udah berapa lama belajar bahasa Inggris?"]]],
+  ["🔁","Minta ulang tanpa panik","Nggak nangkep? Itu normal. Misi hari ini: minimal 1x minta partner ulang atau pelan-pelan.",[["Sorry, could you say that again?","Maaf, bisa diulang?"],["Could you speak a little more slowly?","Bisa ngomong agak pelan?"],["What does that word mean?","Kata itu artinya apa?"],["Oh, I see! Got it.","Oh, paham! Oke."]]],
+  ["⏳","Beli waktu buat mikir","Daripada diem lama, pakai frasa ini pas lagi nyari kata. Penguji IELTS juga lebih suka ini daripada 'eeeh…'.",[["Hmm, let me think…","Hmm, bentar aku mikir…"],["That's a good question.","Pertanyaan bagus."],["How can I put it…","Gimana ya ngomongnya…"],["Well, it depends.","Hmm, tergantung sih."]]],
+  ["🎨","Cerita hobi","Ceritain 1 hal yang kamu suka lakukan di waktu luang + KENAPA kamu suka.",[["In my free time, I usually…","Di waktu luang, aku biasanya…"],["I'm really into…","Aku lagi suka banget sama…"],["It helps me relax after studying.","Itu bikin aku rileks habis belajar."],["What do you do for fun?","Kamu biasanya ngapain buat senang-senang?"]]],
+  ["💭","Kasih pendapat + alasan","Tiap kasih pendapat, tambahin 'because…'. Rumus IELTS: pendapat → alasan → contoh.",[["I think… because…","Menurutku… karena…"],["In my opinion,…","Menurut pendapatku,…"],["The main reason is that…","Alasan utamanya adalah…"],["For example,…","Contohnya,…"]]],
+  ["🤝","Setuju & nggak setuju dengan sopan","Coba 1x setuju dan 1x beda pendapat, tapi tetap ramah.",[["I totally agree with you.","Aku setuju banget."],["That's true, but…","Iya bener, tapi…"],["I see your point, however…","Aku ngerti maksudmu, tapi…"],["I'm not sure about that.","Hmm, aku kurang yakin soal itu."]]],
+  ["📖","Cerita pengalaman (past tense)","Ceritain 1 kejadian lucu/berkesan minggu ini. Perhatikan kata kerja bentuk lampau: went, saw, felt.",[["Last week, I…","Minggu lalu, aku…"],["At first, I was…, but then…","Awalnya aku…, tapi terus…"],["It was one of the best days ever.","Itu salah satu hari terbaik."],["Has anything like that happened to you?","Pernah ngalamin yang kayak gitu?"]]],
+  ["🧩","Lupa kata? Jelaskan aja","Kalau lupa kata, deskripsikan bendanya. Skill ini namanya paraphrasing, dinilai tinggi di IELTS.",[["It's a kind of…","Itu semacam…"],["It's the thing you use to…","Itu benda yang dipakai buat…"],["I don't know the exact word, but…","Aku nggak tahu kata pastinya, tapi…"],["It's similar to…","Itu mirip sama…"]]],
+  ["🌏","Bandingkan negara","Bandingkan 1 hal di Indonesia dengan negara partner (cuaca, makanan, kuliah).",[["In Indonesia, it's much hotter than…","Di Indonesia jauh lebih panas daripada…"],["Is it the same in your country?","Di negaramu sama nggak?"],["The biggest difference is…","Perbedaan paling besar itu…"],["We both… , but…","Kita sama-sama…, tapi…"]]],
+  ["🔎","Pertanyaan lanjutan","Jangan cuma 'wow'. Gali lebih dalam: tanya kenapa, gimana rasanya, terus gimana.",[["How come?","Kok bisa?"],["What was that like?","Rasanya gimana?"],["What happened next?","Terus gimana?"],["Why do you think so?","Kenapa kamu mikir gitu?"]]],
+  ["🩺","Jelaskan istilah medis ke orang awam","Kalau topik nyambung, jelaskan 1 hal medis pakai bahasa simpel (latihan buat jadi dokter juga!).",[["Basically, it means…","Intinya, itu artinya…"],["In simple terms,…","Gampangnya,…"],["It's when your body…","Itu kondisi saat tubuhmu…"],["Does that make sense?","Kebayang nggak?"]]],
+  ["🃏","Pakai 3 kata flashcard","Sebelum mulai, pilih 3 kata dari flashcard-mu. Selipkan di obrolan. Centang dalam hati tiap berhasil!",[["Speaking of…,","Ngomong-ngomong soal…,"],["That reminds me of…","Itu ngingetin aku sama…"],["Actually,…","Sebenarnya,…"],["Anyway,…","Omong-omong,…"]]],
+  ["⏱","Ngomong panjang 1–2 menit","Pas giliranmu, coba ngomong agak panjang tanpa berhenti (mirip IELTS Part 2). Pakai urutan: apa → kapan → kenapa → perasaan.",[["I'd like to talk about…","Aku mau cerita tentang…"],["The first thing I remember is…","Hal pertama yang aku ingat…"],["What I liked most was…","Yang paling aku suka…"],["Looking back, I feel…","Kalau diingat lagi, aku merasa…"]]],
+  ["🚀","Rencana masa depan","Ceritain rencana/cita-citamu (spesialis apa? mau ke Eropa ke kota mana?).",[["I'm planning to…","Aku berencana…"],["I'm hoping to…","Aku berharap bisa…"],["In five years, I'd like to…","Lima tahun lagi, aku pengen…"],["What are your plans?","Rencanamu apa?"]]],
+  ["🦄","Andai-andai (If…)","Latihan kalimat pengandaian. Tanya juga partner 'what would you do if…'.",[["If I were…, I would…","Kalau aku jadi…, aku bakal…"],["If I had more time, I'd…","Kalau punya lebih banyak waktu, aku bakal…"],["What would you do if…?","Kamu bakal ngapain kalau…?"],["That would be amazing!","Itu pasti keren banget!"]]],
+  ["🤔","Menebak & berspekulasi","Pakai bahasa 'mungkin' biar nggak terdengar terlalu yakin. Penting di IELTS Part 3.",[["It might be because…","Mungkin karena…"],["I guess…","Kayaknya…"],["There could be several reasons.","Bisa ada beberapa alasan."],["It's hard to say, but…","Susah dibilang, tapi…"]]],
+  ["🍜","Promosi Indonesia","Ceritain 1 makanan atau budaya Indonesia sampai partner pengen nyoba!",[["You should definitely try…","Kamu wajib banget nyoba…"],["It's made from…","Itu dibuat dari…"],["It tastes sweet and a bit spicy.","Rasanya manis dan agak pedas."],["It's a tradition where…","Itu tradisi di mana…"]]],
+  ["✏️","Benerin kalimat sendiri","Salah ngomong? Benerin dengan santai. Self-correction justru tanda fluency yang bagus.",[["Sorry, I mean…","Maaf, maksudku…"],["Let me rephrase that.","Aku ulang dengan kata lain ya."],["What I'm trying to say is…","Yang mau aku bilang itu…"],["Or rather,…","Atau lebih tepatnya,…"]]],
+  ["🔗","Kata penyambung","Sambung ide pakai linking words. Ini masuk kriteria 'Coherence' di rubrik IELTS.",[["On the other hand,…","Di sisi lain,…"],["Besides that,…","Selain itu,…"],["That's why…","Makanya…"],["As a result,…","Akibatnya,…"]]],
+  ["🎯","Kasih contoh nyata","Setiap pendapat, dukung pakai contoh dari hidupmu atau dari berita.",[["For instance,…","Misalnya,…"],["A good example is…","Contoh yang bagus itu…"],["In my case,…","Kalau aku sendiri,…"],["I read somewhere that…","Aku pernah baca bahwa…"]]],
+  ["😎","Ungkapan santai","Coba 2 ungkapan sehari-hari biar terdengar natural.",[["That's a piece of cake.","Itu gampang banget."],["I'm on cloud nine!","Aku lagi seneng banget!"],["It's not my cup of tea.","Itu bukan seleraku."],["Long story short,…","Singkat cerita,…"]]],
+  ["📝","Rangkum omongan partner","Sebelum menanggapi, rangkum dulu pendapat partner. Bikin partner merasa didengar.",[["So what you're saying is…","Jadi maksudmu…"],["If I understand correctly,…","Kalau aku nggak salah tangkap,…"],["That's a really good point.","Itu poin yang bagus banget."],["I've never thought about it that way.","Aku belum pernah mikir dari sisi itu."]]],
+  ["🌐","Ngobrol topik besar","Bawa obrolan ke level masyarakat (teknologi, pendidikan, kesehatan). Ini latihan IELTS Part 3.",[["Nowadays, more and more people…","Sekarang makin banyak orang…"],["In the long run,…","Dalam jangka panjang,…"],["Society should…","Masyarakat seharusnya…"],["There are pros and cons.","Ada plus minusnya."]]],
+  ["🎙","Tempo & intonasi","Ngomong lebih pelan dari biasanya, tekan kata penting. Pelan + jelas > cepat + berantakan.",[["The MOST important thing is…","Hal PALING penting adalah…"],["Let me explain step by step.","Aku jelasin pelan-pelan ya."],["Firstly… Secondly… Finally…","Pertama… Kedua… Terakhir…"],["Does that sound right?","Kedengarannya bener nggak?"]]],
+  ["🏋️","Pakai 5 kata flashcard","Tantangan naik level: selipkan 5 kata flashcard (boleh kata AWL) dalam 2 obrolan.",[["It's essential to…","Sangat penting untuk…"],["It has a significant impact on…","Itu berdampak besar pada…"],["I'd say that…","Menurutku sih…"],["To be honest,…","Jujur aja,…"]]],
+  ["🏁","Sesi final: kenalan lagi","Perkenalkan diri persis kayak sesi 1, tapi sekarang ngomong 1 menit penuh. Rasakan bedanya sama Day 4! 🎉",[["Hi! I'm Nadia, a medical student from Indonesia.","Hai! Aku Nadia, mahasiswa kedokteran dari Indonesia."],["I've been practising English for two months.","Aku udah latihan bahasa Inggris dua bulan."],["What I've enjoyed most is…","Yang paling aku nikmati itu…"],["It was really nice talking to you!","Seneng banget ngobrol sama kamu!"]]]
+];
+function e2EP(){ const e = E2(); if (!e.ep || typeof e.ep !== "object") e.ep = {from:E2_EP_FROM, s:{}}; if (!e.ep.s || typeof e.ep.s !== "object") e.ep.s = {}; return e.ep; }
+/* nomor sesi (0-based) untuk tanggal t, atau -1 kalau hari libur speaking */
+function e2EPIdx(t){ const k = diffDays(e2EP().from, t); return k >= 0 && k % 2 === 0 && k / 2 < E2_EP.length ? k / 2 : -1; }
+function e2EPDate(i){ return addDays(e2EP().from, i * 2); }
+function e2EPCount(){ return Object.keys(e2EP().s).filter(k => e2EP().s[k].dt).length; }
+function e2EPStreak(){ const s = e2EP().s, today = todayISO(); let i = e2EPIdx(today); if (i < 0) i = Math.floor(diffDays(e2EP().from, today) / 2); i = Math.min(i, E2_EP.length - 1); if (!(s[i] && s[i].dt)) i--; let n = 0; while (i >= 0 && s[i] && s[i].dt) { n++; i--; } return n; }
+function e2EPDay(i){ return diffDays(E2().start, e2EPDate(i)) + 1; }
+function e2SpeakCard(d){
+  const ep = e2EP(), date = e2Date(d), today = todayISO();
+  if (date < ep.from) return "";
+  const cnt = e2EPCount(), pct = Math.round(cnt / E2_EP.length * 100), streak = e2EPStreak();
+  let i = e2EPIdx(date), catchUp = false;
+  if (i < 0 && date === today) { const p = e2EPIdx(addDays(today, -1)); if (p >= 0 && !(ep.s[p] && ep.s[p].dt)) { i = p; catchUp = true; } }
+  const head = (sub) => '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="eyebrow">🗣 Speaking · Episoden · 2 hari sekali</span><h3 style="margin:2px 0">'+sub+'</h3><span class="small muted">Ngobrol 1:1 video sama orang dari seluruh dunia · 7 menit per obrolan</span></div>'+
+    '<div class="e2-ddstat"><b>'+cnt+'</b><span>/'+E2_EP.length+' sesi</span></div></div>';
+  if (i < 0) {
+    const nx = Math.min(Math.floor(diffDays(ep.from, date) / 2) + 1, E2_EP.length), nd = e2EPDate(nx);
+    if (nx >= E2_EP.length || diffDays(ep.from, date) / 2 >= E2_EP.length) return '';
+    return '<div class="card stack e2-ep rest">'+head('Hari libur speaking 😴')+
+      '<p class="small">Hari ini cukup dikte & lagu aja. Sesi Episoden berikutnya: <b>Day '+e2EPDay(nx)+' ('+fmt(nd)+')</b> · misi '+E2_EP[nx][0]+' <b>'+esc(E2_EP[nx][1])+'</b>.</p>'+
+      '<p class="small muted" style="margin:0">Pengen ngobrol juga? Boleh banget, tiket gratisnya ada tiap hari. Tapi nggak wajib ya 💛</p></div>';
+  }
+  const M = E2_EP[i], st = ep.s[i] || {}, done = !!st.dt, sd = e2EPDate(i);
+  const phrases = '<div class="e2-epph">'+M[3].map(p => '<div class="e2-epp"><div><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div><button class="btn tiny ghost" data-act="e2say" data-t="'+esc(p[0])+'" title="Dengar cara baca">🔊</button></div>').join("")+'</div>';
+  const mission = '<div class="e2-ddnow"><div class="small muted">Sesi '+(i+1)+'/'+E2_EP.length+(catchUp ? ' · kejar sesi kemarin' : '')+' · target '+E2_EP_TARGET+' obrolan (±15 menit)</div>'+
+    '<h3 style="margin:2px 0">'+M[0]+' Misi: '+esc(M[1])+'</h3><p class="small" style="margin:0">'+esc(M[2])+'</p>'+
+    '<details class="small"'+(ui.e2epPh === i || !done ? ' open' : '')+'><summary><b>Frasa contekan</b> (baca keras-keras 1x sebelum mulai)</summary>'+phrases+'</details></div>';
+  let body = "";
+  if (date > today) {
+    body = '<p class="small">Sesi ini dibuka pas harinya tiba. Intip dulu misinya:</p><div class="e2-ddnow"><h3 style="margin:2px 0">'+M[0]+' '+esc(M[1])+'</h3><p class="small" style="margin:0">'+esc(M[2])+'</p></div>';
+  } else if (date < today && !catchUp) {
+    body = done ? '<div class="e2-ddyay">✓ Sesi '+(i+1)+' beres: '+st.n+' obrolan '+(E2_EP_MOOD[st.mood] ? E2_EP_MOOD[st.mood][0] : '')+(st.note ? '<br><span class="small">“'+esc(st.note)+'”</span>' : '')+'</div>'+mission
+      : '<p class="small muted">Sesi '+(i+1)+' ('+M[0]+' '+esc(M[1])+') kelewat. Santai, lanjut aja di sesi berikutnya 💪 (atau kejar besok, maks 1 hari setelahnya).</p>';
+  } else {
+    const n = st.n || 0;
+    body = (done ? '<div class="e2-ddyay">🎉 Sesi '+(i+1)+' beres! '+n+' obrolan '+(E2_EP_MOOD[st.mood] ? E2_EP_MOOD[st.mood][0] : '')+'. '+(n >= E2_EP_TARGET ? 'Kamu keren, sumpah. Ngomong sama orang asing itu butuh nyali!' : 'Satu obrolan juga udah langkah besar. Next time coba 2 ya!')+'</div>' : '')+
+      mission+
+      '<div class="row" style="gap:8px"><a class="btn solid" target="_blank" rel="noopener" href="'+(/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? E2_EP_LINKS.ios : E2_EP_LINKS.android)+'">▶ Buka Episoden</a><span class="small muted">Belum punya? Link download ada di “Cara pakai” bawah.</span></div>'+
+      '<div class="e2-eplog"><div class="small"><b>Udah ngobrol berapa kali?</b></div><div class="row" style="gap:6px">'+[1,2,3].map(k => '<button class="btn tiny'+(n === k ? ' solid' : ' ghost')+'" data-act="e2epn" data-i="'+i+'" data-n="'+k+'">'+k+(k === 3 ? '+' : '')+' obrolan</button>').join("")+(n ? '<button class="btn tiny ghost" data-act="e2epn" data-i="'+i+'" data-n="0" title="Batalkan">↺</button>' : '')+'</div>'+
+      (n ? '<div class="small" style="margin-top:6px"><b>Rasanya gimana?</b></div><div class="row" style="gap:6px">'+E2_EP_MOOD.map((m, k) => '<button class="btn tiny'+(st.mood === k ? ' solid' : ' ghost')+'" data-act="e2epmood" data-i="'+i+'" data-m="'+k+'">'+m[0]+' '+m[1]+'</button>').join("")+'</div>'+
+        '<div class="row e2-ddadd" style="margin-top:6px"><input id="e2EPnote" placeholder="Catatan: partner dari mana? ngobrolin apa?" value="'+esc(st.note || "")+'" autocomplete="off"><button class="btn tiny" data-act="e2epnote" data-i="'+i+'">Simpan</button></div>' : '')+
+      '</div>'+
+      '<div class="small"><b>Kata yang kamu cari tapi nggak tahu / kata baru dari partner</b></div>'+
+      '<div class="row e2-ddadd"><input id="e2EPw" placeholder="Kata/frasa (English)…" autocomplete="off"><input id="e2EPm" placeholder="Artinya" autocomplete="off"><button class="btn tiny" data-act="e2epadd" data-i="'+i+'">+ flashcard</button></div>';
+  }
+  return '<div class="card stack e2-ep'+(done ? ' ok' : '')+'">'+head(date > today ? 'Sesi '+(i+1)+' · '+fmt(sd) : catchUp ? 'Kejar sesi kemarin yuk 🗣' : date < today ? 'Sesi '+(i+1)+' · '+fmt(sd) : 'Hari ini jadwal ngobrol! 🗣✨')+
+    '<div class="e2-ddbar" title="'+cnt+' dari '+E2_EP.length+' sesi"><i style="width:'+pct+'%;background:linear-gradient(90deg,#FFB547,#FF4F8B,#9B5CF6)"></i></div><div class="small muted" style="margin-top:-6px">'+cnt+'/'+E2_EP.length+' sesi ('+pct+'%) · '+(streak ? streak+' sesi beruntun 🔥 · ' : '')+'Day 4, 6, 8 … 56</div>'+
+    body+
+    (date <= today ? '<details class="small"><summary><b>Cara pakai Episoden (baca sekali di awal)</b></summary><ol class="e2-song-steps" style="margin-top:6px">'+
+      '<li>Download app <b>English Conversation: Episoden</b> (<a target="_blank" rel="noopener" href="'+E2_EP_LINKS.android+'">Android</a> / <a target="_blank" rel="noopener" href="'+E2_EP_LINKS.ios+'">iPhone</a>), daftar, ikuti panduan singkat dari guide-nya.</li>'+
+      '<li>Tiap hari dapat <b>tiket gratis</b> (cukup buat ±1 jam ngobrol). Kita cuma butuh 2 obrolan per sesi.</li>'+
+      '<li>Tekan match → dapat partner dalam ±1–2 menit. Kalian nonton <b>video topik 1 menit</b> bareng, lalu ngobrol <b>7 menit</b>.</li>'+
+      '<li>Sebelum match: baca misi + 4 frasa di atas keras-keras (🔊 buat dengar cara bacanya).</li>'+
+      '<li>Habis ngobrol, kasih feedback ke partner di app, lalu catat di sini: berapa obrolan, rasanya gimana, kata baru → flashcard.</li>'+
+      '<li>Cocok sama partner? Pakai fitur <b>Buddy</b> / <b>Talk once more</b> biar bisa ngobrol lagi.</li></ol>'+
+      '<p class="muted" style="margin:4px 0 0">🛡 Aman dulu: jangan kasih nomor HP, alamat, atau akun sosmed pribadi. Partner nggak sopan? Langsung akhiri & report. <a target="_blank" rel="noopener" href="'+E2_EP_LINKS.guide+'">Guidelines Episoden</a></p>'+
+      '<p class="muted" style="margin:4px 0 0">💡 Deg-degan itu wajar. Partner juga sama-sama lagi belajar. Salah grammar nggak apa-apa, yang dinilai di IELTS pertama-tama adalah <b>lancar & nyambung</b> (Fluency & Coherence).</p></details>' : '')+
+    '<p class="small muted" style="margin:0">Latihan tambahan, nggak ngaruh ke selesai/belum harinya. App Episoden gratis (ada tiket harian). · Ruang Belajar Nadia</p>'+
+  '</div>';
+}
+document.addEventListener("click", ev => {
+  const el = ev.target.closest && ev.target.closest("[data-act]"); if (!el || !/^e2ep/.test(el.dataset.act)) return;
+  const ep = e2EP(), i = +el.dataset.i, a = el.dataset.act, y = window.scrollY, st = ep.s[i] = ep.s[i] || {};
+  const ph = el.closest(".e2-ep") && el.closest(".e2-ep").querySelector(".e2-epph"); ui.e2epPh = ph && ph.closest("details").open ? i : null;
+  if (a === "e2epn") { const n = +el.dataset.n; if (!n) delete ep.s[i]; else { const first = !st.dt; st.n = n; st.dt = st.dt || todayISO(); if (first) toast("Sesi speaking "+(i+1)+" beres! 🗣🎉"); } save(); }
+  if (a === "e2epmood") { st.mood = +el.dataset.m; save(); }
+  if (a === "e2epnote") { const t = document.getElementById("e2EPnote"); st.note = t ? t.value.trim().slice(0, 300) : ""; save(); toast("Catatan tersimpan ✍️"); }
+  if (a === "e2epadd") { const w = document.getElementById("e2EPw"), m = document.getElementById("e2EPm");
+    if (!st.dt && !st.n) delete ep.s[i];
+    if (!w || !w.value.trim()) { toast("Tulis dulu katanya ya"); return; }
+    const r = e2AddCard(w.value, m ? m.value : "", "", "Episoden: sesi "+(i+1)); toast(r === "ada" ? "Kata ini sudah ada di flashcard" : "Masuk flashcard 🃏"); }
+  if (a !== "e2epadd" && !st.dt && !st.n && !st.mood && !st.note) delete ep.s[i];
   render(); window.scrollTo({top:y});
 });
 
