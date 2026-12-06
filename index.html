@@ -1924,11 +1924,10 @@ function e2Home(){
   (n <= 1 && !Object.keys(e.done).length ? '<div class="card stack e2-start"><div><span class="eyebrow">Mulai di sini (5 menit)</span><h3>Halo Nadia, ini program 2 bulanmu 👋</h3></div><p class="small">Aku sudah siapkan SEMUA bahannya: novel (langsung bisa dibaca di sini), podcast, TED talk, soal IELTS, model answer, rubrik, dan flashcard. Kamu tinggal buka blok hari ini dan ikuti langkah bernomornya. Sebelum mulai, baca dulu <b>Cara kerja program</b> supaya kamu tahu KENAPA metodenya begini.</p><div class="row"><button class="btn solid" data-act="e2info">Baca cara kerja program</button><span class="small muted">Tanggal mulai: '+fmt(e.start)+' · bisa diubah di Pengaturan bawah.</span></div></div>' : '')+
   e2DayNav(d, cur)+
   '<div class="stack"><div class="row" style="justify-content:space-between"><h3>'+(d === cur && !before ? 'Tugas hari ini' : 'Tugas Day '+d)+' · '+fmt(e2Date(d))+'</h3><span class="small muted">'+D.blocks.length+' blok · ±'+mins+' menit · kerjakan urut dari atas</span></div>'+
-    D.blocks.map((B, b) => e2BlockRow(d, b)).join("")+
+    (() => { const li = D.blocks.findIndex(B => /^listen/.test(B.k)), at = li < 0 ? D.blocks.length - 1 : li;
+      return D.blocks.map((B, b) => e2BlockRow(d, b) + (b === at ? e2DictCard(d) + e2SongCard(d) : "")).join(""); })()+
     (d === cur && !e2DayDone(d) ? '<div class="row"><button class="btn tiny ghost" data-act="e2busy">'+(e.busy[todayISO()] ? '✓ Hari padat aktif' : 'Hari padat? (minimal Flashcard + 1 blok input)')+'</button></div>' : '')+
   '</div>'+
-  e2DictCard(d)+
-  e2SongCard(d)+
   (late.length ? '<details class="more card"><summary>'+late.length+' hari belum selesai (boleh dikejar, maks 2 hari sekaligus)</summary><div class="row" style="margin-top:10px">'+late.map(x => '<button class="btn tiny" data-act="e2day" data-d="'+x+'">Day '+x+' · '+esc(e2P(E2_PLAN[x-1].place).nm.split(",")[0])+'</button>').join("")+'</div></details>' : '')+
   '<div class="grid2">'+
     '<div class="card stack"><div><span class="eyebrow">Spaced repetition</span><h3>Flashcard</h3></div><p class="small muted">'+due+' kartu jatuh tempo + '+newL+' kartu baru hari ini. Total '+e2Cards().length+' kartu, '+e2Mature()+' sudah “dewasa” (interval ≥21 hari).</p><div class="row"><button class="btn tiny solid" data-act="e2srs">Mulai review</button><button class="btn tiny" data-act="e2deck">Lihat & tambah kata</button></div></div>'+
