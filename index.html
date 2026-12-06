@@ -456,6 +456,8 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
 .e2-start{border:2px solid var(--pop);background:linear-gradient(135deg,#FFF0F6,#F3ECFF)!important}
 .e2-nav{justify-content:center;margin:2px 0}
 .e2-task .t span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
+.e2-mini.open{border-color:var(--peri);border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:-12px}
+.e2-mini-body>.card{border-top-left-radius:0;border-top-right-radius:0;margin:0}
 .e2-weeks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .e2-wk{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;background:rgba(255,255,255,.9);min-width:0}
 /* Dikte hari ini (DailyDictation) */
@@ -682,7 +684,7 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
    ENGLISH · PROGRAM IELTS 60 HARI (v2, Nov 2026)
    Metode: input masif → spaced repetition → output bertahap → IELTS prep
    ============================================================ */
-const E2_START_DEFAULT = "2026-12-01";
+const E2_START_DEFAULT = "2026-12-06";
 const E2_LEN = 56;
 
 /* Riset yang dipakai (ditampilkan di "Cara kerja program") */
@@ -1776,7 +1778,10 @@ function E2(){ if (!S.e2) S.e2 = {};
   if (S.e2.r1201 !== 1) { const o = S.e2; if (o.done || o.cards) S.e2old1201 = JSON.parse(JSON.stringify(o)); S.e2 = {start:o.start, time:o.time, newPerDay:o.newPerDay, awl:o.awl, misc:{s1201:1}, r1201:1}; } /* reset progress & flashcard 2026-12-01 (permintaan Nadia); cadangan di S.e2old1201 */
   const e = S.e2;
   ["done","steps","notes","rd","lmin","cards","newDone","rev","busy","sc","wr","sp","refl","seen","misc"].forEach(k => { if (!e[k] || typeof e[k] !== "object") e[k] = {}; });
-  if (!e.start) e.start = E2_START_DEFAULT; if (!e.misc.s1201) { if (e.start === "2026-11-28" && !Object.keys(e.done).length) e.start = "2026-12-01"; e.misc.s1201 = 1; } if (e.newPerDay == null) e.newPerDay = 10; if (e.awl == null) e.awl = true; if (e.awlIdx == null) e.awlIdx = 0; if (!e.time) e.time = (S.eng && S.eng.time) || "19:30";
+  if (!e.start) e.start = E2_START_DEFAULT; if (!e.misc.s1201) { if (e.start === "2026-11-28" && !Object.keys(e.done).length) e.start = "2026-12-01"; e.misc.s1201 = 1; } if (!e.misc.s1206) { /* mulai ulang Day 1 = 2026-12-06 (permintaan Nadia); progres harian lama dicadangkan, flashcard/dikte/lagu tetap */
+    if (Object.keys(e.done).length || Object.keys(e.steps).length) S.e2old1206 = JSON.parse(JSON.stringify(e));
+    ["done","steps","notes","rd","lmin","busy","sc","wr","sp","refl","seen"].forEach(k => e[k] = {}); e.start = "2026-12-06"; e.misc.s1206 = 1; }
+  if (e.newPerDay == null) e.newPerDay = 10; if (e.awl == null) e.awl = true; if (e.awlIdx == null) e.awlIdx = 0; if (!e.time) e.time = (S.eng && S.eng.time) || "19:30";
   return e; }
 function e2DayNo(t){ return diffDays(E2().start, t || todayISO()) + 1; }
 function e2Cur(){ return Math.min(E2_LEN, Math.max(1, e2DayNo())); }
@@ -1925,7 +1930,7 @@ function e2Home(){
   e2DayNav(d, cur)+
   '<div class="stack"><div class="row" style="justify-content:space-between"><h3>'+(d === cur && !before ? 'Tugas hari ini' : 'Tugas Day '+d)+' · '+fmt(e2Date(d))+'</h3><span class="small muted">'+D.blocks.length+' blok · ±'+mins+' menit · kerjakan urut dari atas</span></div>'+
     (() => { const li = D.blocks.findIndex(B => /^listen/.test(B.k)), at = li < 0 ? D.blocks.length - 1 : li;
-      return D.blocks.map((B, b) => e2BlockRow(d, b) + (b === at ? e2DictCard(d) + e2SongCard(d) : "")).join(""); })()+
+      return D.blocks.map((B, b) => e2BlockRow(d, b) + (b === at ? e2DictMini(d) + e2SongMini(d) : "")).join(""); })()+
     (d === cur && !e2DayDone(d) ? '<div class="row"><button class="btn tiny ghost" data-act="e2busy">'+(e.busy[todayISO()] ? '✓ Hari padat aktif' : 'Hari padat? (minimal Flashcard + 1 blok input)')+'</button></div>' : '')+
   '</div>'+
   (late.length ? '<details class="more card"><summary>'+late.length+' hari belum selesai (boleh dikejar, maks 2 hari sekaligus)</summary><div class="row" style="margin-top:10px">'+late.map(x => '<button class="btn tiny" data-act="e2day" data-d="'+x+'">Day '+x+' · '+esc(e2P(E2_PLAN[x-1].place).nm.split(",")[0])+'</button>').join("")+'</div></details>' : '')+
@@ -1954,6 +1959,19 @@ function e2BlockRow(d, b){
   const B = E2_PLAN[d-1].blocks[b], I = e2Ins(B), done = e2BDone(d, b);
   const st = E2().steps[e2Key(d,b)] || [], nSt = I.steps.length, nDone = st.filter(Boolean).length;
   return '<div class="task e2-task'+(done?' eng-done':'')+'"><div class="dot" style="background:var(--'+I.col+')">'+I.ico+'</div><div class="t"><b>'+esc(I.nm)+'</b><span>'+esc(e2Title(B))+' · ±'+e2Min(B)+' menit'+(done ? ' · selesai ✓' : nDone ? ' · '+nDone+'/'+nSt+' langkah' : '')+'</span></div><button class="btn tiny'+(done?'':' solid')+'" data-act="e2open" data-d="'+d+'" data-b="'+b+'">'+(done?'Buka lagi':'Mulai')+'</button></div>';
+}
+function e2MiniRow(ico, col, nm, sub, done, act, d, open, full){
+  return '<div class="task e2-task e2-mini'+(done?' eng-done':'')+(open?' open':'')+'"><div class="dot" style="background:var(--'+col+')">'+ico+'</div><div class="t"><b>'+esc(nm)+'</b><span>'+sub+'</span></div><button class="btn tiny'+(done||open?'':' solid')+'" data-act="'+act+'" data-d="'+d+'">'+(open?'Tutup ▲':done?'Buka lagi':'Mulai')+'</button></div>'+(open ? '<div class="e2-mini-body">'+full+'</div>' : '');
+}
+function e2DictMini(d){
+  const date = e2Date(d), today = todayISO(), dd = e2DD(), L = e2DDOn(date), nx = e2DDNext();
+  const done = date <= today && L.length > 0;
+  const sub = date < dd.from ? 'Mulai '+fmt(dd.from) : done ? esc(e2DDName(L[L.length-1]))+(L.length > 1 ? ' +'+(L.length-1)+' lesson' : '')+' · selesai ✓' : date > today ? 'Muncul pas harinya tiba' : date < today ? 'Hari itu nggak dikte' : (nx < 0 ? 'Semua 288 lesson beres 🏅' : esc(e2DDName(nx))+' · ±10–15 menit · bonus');
+  return e2MiniRow("✍️", "peri", "Dikte · DailyDictation", sub, done, "e2ddx", d, ui.e2ddX === d, e2DictCard(d));
+}
+function e2SongMini(d){
+  const S = e2Song(d), st = ((E2().song || {})[d]) || {};
+  return e2MiniRow("🎵", "grape", "Lagu hari ini", esc(S.t)+' · '+esc(S.a)+(st.ok ? ' · selesai ✓' : ' · bonus santai'), !!st.ok, "e2songx", d, ui.e2songX === d, e2SongCard(d));
 }
 function e2Weeks(sel){
   return '<div class="card stack"><div><span class="eyebrow">Rencana 8 minggu</span><h3>Rute keliling Eropa</h3></div><div class="e2-weeks">'+E2_WEEKS.map((W, i) => {
@@ -2761,6 +2779,7 @@ document.addEventListener("click", ev => { const w = ev.target.closest && ev.tar
 document.addEventListener("click", ev => {
   const el = ev.target.closest("[data-act]"); if (!el || !/^e2song/.test(el.dataset.act)) return;
   const e = E2(); e.song = e.song || {}; const d = +el.dataset.d, S = e2Song(d), y = window.scrollY;
+  if (el.dataset.act === "e2songx") { ui.e2songX = ui.e2songX === d ? null : d; render(); window.scrollTo({top:y}); return; }
   if (el.dataset.act === "e2songsay") { const w = S.v[+el.dataset.i]; e2Say(w[0].replace(/\s*\(.*?\)/g,"")+". "+w[5]); return; }
   if (el.dataset.act === "e2songcard") { const w = S.v[+el.dataset.i]; const r = e2AddCard(w[0], w[3], w[5], "Lagu: "+S.t); toast(r === "ada" ? "Kata ini sudah ada di flashcard" : "Masuk flashcard 🃏"); }
   if (el.dataset.act === "e2songlyr") { ui.e2lyrEdit = d; render(); window.scrollTo({top:y}); const t = document.getElementById("e2LyrTx"); if (t) t.focus({preventScroll:true}); return; }
@@ -2836,6 +2855,7 @@ document.addEventListener("click", ev => {
   const el = ev.target.closest && ev.target.closest("[data-act]"); if (!el || !/^e2dd/.test(el.dataset.act)) return;
   const dd = e2DD(), i = +el.dataset.i, y = window.scrollY, a = el.dataset.act, all = el.closest(".e2-dd") && el.closest(".e2-dd").querySelector(".e2-ddall");
   ui.e2ddOpen = !!(all && all.open);
+  if (a === "e2ddx") { ui.e2ddX = ui.e2ddX === +el.dataset.d ? null : +el.dataset.d; render(); window.scrollTo({top:y}); return; }
   if (a === "e2ddok") { dd.done[i] = todayISO(); save(); toast(e2DDOn(todayISO()).length === 1 ? "Dikte hari ini beres! 🔥 Streak "+e2DDStreak()+" hari" : "Bonus lesson ✓ 🎧"); }
   if (a === "e2ddun") { delete dd.done[i]; save(); }
   if (a === "e2ddtog") { if (dd.done[i]) delete dd.done[i]; else dd.done[i] = todayISO(); save(); }
