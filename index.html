@@ -3008,8 +3008,8 @@ document.addEventListener("click", ev => {
 const STEPS = [
   {n:1, nm:"Step 1", kid:"Video pengantar · H-1, 15 menit", what:"Nonton 1 video pengantar + lihat judul-judul slide. Cukup gambaran besar, belum perlu paham semua.", color:"var(--s1)", off:-1, gap:0},
   {n:2, nm:"Step 2", kid:"Rangkuman + GPT tutor · hari H", what:"Baca rangkuman 1 kali, GPT tutor ngetes kamu dari slide awal sampai akhir. Tutup semua, tulis yang kamu inget, cocokkan.", color:"var(--s2)", off:0, gap:1},
-  {n:3, nm:"Step 3", kid:"Soal + kasus · H+1", what:"Kerjain soal kating KUL ini, tulis 'kenapa' buat tiap yang salah, lalu jelasin 1 kasus keras-keras (keluhan, diagnosis, terapi).", color:"var(--s4)", off:1, gap:1},
-  {n:4, nm:"Step 4", kid:"Ulang yang salah · H+7 & sebelum UAB", what:"Ulang soal yang salah aja (bukan baca semua materi). Ulang lagi 3 hari sebelum UAB, lalu drill campur.", color:"var(--s5)", off:7, gap:6}
+  {n:3, nm:"Step 3", kid:"Soal + kasus · H+1", what:"Kerjain soal KUL ini (soal kating kalau udah ada, kalau belum pakai soal buatanku), tulis 'kenapa' buat tiap yang salah, lalu jelasin 1 kasus keras-keras (keluhan, diagnosis, terapi).", color:"var(--s4)", off:1, gap:1},
+  {n:4, nm:"Step 4", kid:"Ulang yang salah · H+7 & sebelum UAB", what:"Ulang soal yang salah (kating + soalku) dan review rangkuman. Ulang lagi 3 hari sebelum UAB, lalu drill campur. Soal kating biasanya baru dibagi sekitar H-14 UAB, masukin begitu ada.", color:"var(--s5)", off:7, gap:6}
 ];
 
 const BLOCKS_DEFAULT = [
@@ -3951,8 +3951,8 @@ function toast(t){ const el = document.createElement("div"); el.className="toast
 /* MODE RINGAN: 3 tahap per KUL, maks 2 hal per hari, tanpa label "dikejar" */
 const LITE = [
   {k:1, nm:"Step 1–2 · Video & rangkuman", steps:[1,2], color:"var(--s2)", off:0, gap:0, what:"Nonton 1 video pengantar, baca rangkuman 1 kali, lalu GPT tutor ngetes kamu. Tutup, tulis yang kamu inget. Gak harus selesai sekali duduk."},
-  {k:2, nm:"Step 3 · Soal & kasus", steps:[3], color:"var(--s4)", gap:1, what:"Kerjain soal kating KUL ini. Salah itu bagus. Tulis 'kenapa' buat yang salah, lalu jelasin 1 kasus keras-keras."},
-  {k:3, nm:"Step 4 · Ulang yang salah", steps:[4], color:"var(--s5)", gap:6, what:"Ulang soal yang tadi salah aja, bukan baca semua materi. Boleh diulang lagi 3 hari sebelum UAB."}
+  {k:2, nm:"Step 3 · Soal & kasus", steps:[3], color:"var(--s4)", gap:1, what:"Kerjain soal KUL ini (kating kalau udah ada, kalau belum pakai soal buatanku). Salah itu bagus. Tulis 'kenapa' buat yang salah, lalu jelasin 1 kasus keras-keras."},
+  {k:3, nm:"Step 4 · Ulang yang salah", steps:[4], color:"var(--s5)", gap:6, what:"Ulang soal yang tadi salah (kating + soalku), lalu review rangkumannya. Boleh diulang lagi 3 hari sebelum UAB."}
 ];
 function liteDone(lid, k){ return LITE[k-1].steps.every(n => stepOf(lid, n).done); }
 function liteQueue(){
@@ -4297,8 +4297,8 @@ function wsPeek(lid, n){ return ((S.ws||{})[lid]||{})[n] || {chk:{}, note:""}; }
 const WS_TASKS = {
   1:["Nonton 1 video","Lihat judul-judul slide"],
   2:["Baca rangkuman 1 kali","GPT tutor ngetes kamu","Tutup, tulis yang kamu inget","Cocokkan, lengkapi"],
-  3:["Kerjakan soal kating","Tulis 'kenapa' yang salah","Jelasin 1 kasus keras-keras"],
-  4:["Ulang soal yang salah","Nilai pahammu (1–5)","3 hari sebelum UAB: ulang lagi"]
+  3:["Kerjakan soal (kating / soalku)","Tulis 'kenapa' yang salah","Jelasin 1 kasus keras-keras"],
+  4:["Ulang soal yang salah","Review rangkuman","Nilai pahammu (1–5)","3 hari sebelum UAB: ulang lagi"]
 };
 function wsHint(l, n){
   if (l.block === "repro") return n === 1 ? (discOf(l) === "radiologi" ? "mis. kenapa usia kehamilan trimester 1 paling akurat dari CRL?" : "mis. kenapa solusio plasenta nyeri tapi plasenta previa tidak?") : n === 3 ? "mis. tertukar abortus insipiens vs inkomplet" : WS_NOTE[n][1];
@@ -4403,7 +4403,7 @@ function vWS(){
       '<div class="stack"><b>GPT tutor (dia yang nanya, kamu yang jawab)</b>'+gptPrompts(l).map((p,i) => '<details class="card" style="padding:10px 12px"'+(i===0?' open':'')+'><summary style="cursor:pointer;font-weight:700">'+esc(p[0])+'</summary><pre class="small" id="gp'+i+'" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:240px;overflow:auto">'+esc(p[1])+'</pre><button class="btn tiny" data-act="copytxt" data-src="gp'+i+'">Salin</button></details>').join("")+'</div>';
   } else if (n === 3) {
     const kat = qz.filter(q => q.source === "kating"), mine = qz.filter(q => q.source !== "kating"), umum = blockQuizzes().filter(q => !q.lecture && q.source !== "kating");
-    body = '<div class="stack"><b>1. Soal UAB kakak tingkat</b>'+(kat.length ? '<div class="grid2" style="gap:8px">'+kat.map(quizCard).join("")+'</div>' : '<div class="empty small">Belum ada soal kating untuk KUL ini. Kirim filenya, nanti aku pilah ke sini.</div>')+'</div>'+
+    body = '<div class="stack"><b>1. Soal UAB kakak tingkat</b>'+(kat.length ? '<div class="grid2" style="gap:8px">'+kat.map(quizCard).join("")+'</div>' : '<div class="empty small">Belum ada soal kating untuk KUL ini (biasanya baru dibagi ±H-14 UAB). Kerjain soal buatanku dulu, kating nyusul.</div>')+'</div>'+
       '<div class="stack"><b>2. Soal latihan UAB (buatanku)</b>'+(mine.length ? '<div class="grid2" style="gap:8px">'+mine.map(quizCard).join("")+'</div>' : '<div class="empty small">20 soal KUL ini sedang aku buat dari PPT-mu.</div>')+
       (umum.length ? '<span class="small muted">Set umum (dasar anat-fisio):</span><div class="grid2" style="gap:8px">'+umum.map(quizCard).join("")+'</div>' : '')+
       '</div><div class="stack">'+
