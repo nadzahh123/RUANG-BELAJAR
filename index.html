@@ -3073,6 +3073,120 @@ const LECTURES_DEFAULT = [
   {id:"r26", block:"repro", no:26, disc:"mikro", title:"Mikrobiologi dan Parasitologi Sistem Reproduksi", en:"microbiology sexually transmitted infections Gardnerella Toxoplasma", tent:true}
 ];
 
+/* ---------- PENDALAMAN per KUL (SKDI dari Modul Blok Reproduksi 2026 = SKDI 2012; topik dari soal kating UAB 2019–2023) ---------- */
+const PENDALAMAN = {
+  r0:{kat:[["Anatomi dasar panggul & perineum",8],["Histologi organ reproduksi",6],["Embriologi & fisiologi hormon",8]],
+    luar:["Otot-otot spatium perinei profundum vs diafragma pelvis","Siklus hormon (FSH, LH, estrogen, progesteron) & efeknya ke endometrium"],
+    src:[["Osmosis: female reproductive anatomy","yt","Osmosis female reproductive system anatomy"],["Ninja Nerd: menstrual cycle","yt","Ninja Nerd menstrual cycle"]]},
+  r1:{skdi:[["Pelayanan ANC & skrining ibu hamil",4],["Hiperemesis gravidarum","3B"],["Anemia pada kehamilan","3A"],["Infeksi pada kehamilan (TORCH, malaria, hepatitis B)","3A"]],
+    kat:[["Kartu Skor Poedji Rochjati (KSPR)",5],["Jumlah kunjungan ANC",1],["Taksiran persalinan (HPHT +280 hari)",1],["Toksoplasmosis: spiramisin",1],["Hiperemesis: tatalaksana sebelum rujuk",1]],
+    luar:["Hafalin KSPR: skor awal 2, tiap faktor risiko 4, perdarahan/preeklamsia/letak sungsang/lintang 8; KRR 2, KRT 6–10, KRST ≥12","ANC Indonesia 6× (1-2-3) vs WHO 2016 8 kontak","Skrining triple eliminasi (HIV, sifilis, hepatitis B) model opt-out"],
+    src:[["Buku KIA 2024 (Kemenkes)","g","Buku KIA 2024 Kemenkes pdf"],["Permenkes 21/2021 pelayanan kehamilan","g","Permenkes 21 tahun 2021 pelayanan kesehatan masa hamil"],["StatPearls: Hyperemesis gravidarum","sp","hyperemesis gravidarum"]]},
+  r2:{skdi:[["Abortus mengancam","3B"],["Abortus spontan inkomplit",4],["Abortus spontan komplit",4],["Kuretase abortus inkomplit <10 minggu",4],["Kehamilan ektopik","3B"],["Mola hidatidosa",2]],
+    kat:[["Bedain jenis abortus dari VT & USG",4],["Kehamilan ektopik terganggu (KET)",1],["Mola: snow storm",2],["Kuretase",1]],
+    luar:["Tabel abortus: imminens/insipiens/inkomplit/komplit/missed (OUI, jaringan, USG)","Tanda KET: nyeri goyang porsio, cavum Douglas menonjol, syok","Mola komplit vs parsial (kariotipe, β-hCG)"],
+    src:[["PNPK Komplikasi Kehamilan (KMK 91/2017)","g","PNPK komplikasi kehamilan KMK 91 2017 pdf"],["Osmosis: ectopic pregnancy","yt","Osmosis ectopic pregnancy"],["StatPearls: Hydatidiform mole","sp","hydatidiform mole"]]},
+  r3:{skdi:[["Plasenta previa",2],["Abrupsio (solusio) plasenta","3B"],["Vasa previa",2],["Syok pada kehamilan","3B"]],
+    kat:[["Plasenta previa vs solusio plasenta",8],["Vasa previa / insersio velamentosa",3],["Syok (septik, kardiogenik) pada kehamilan",2],["Couvelaire uterus & DIC",2]],
+    luar:["Kenapa VT dilarang di perdarahan antepartum (curiga previa)","Solusio + DIC → fibrinogen/kriopresipitat","Syok septik di kehamilan: resusitasi + source control bersamaan"],
+    src:[["Osmosis: placenta previa & abruption","yt","Osmosis placenta previa placental abruption"],["StatPearls: Vasa previa","sp","vasa previa"],["PNPK Komplikasi Kehamilan","g","PNPK komplikasi kehamilan KMK 91 2017 pdf"]]},
+  r4:{skdi:[["Pertumbuhan janin terhambat (IUGR)",2],["IUFD",2],["Kehamilan ganda / kembar siam",2],["Polihidramnion",2],["Kelainan janin",2],["Inkompatibilitas darah",2]],
+    kat:[["Gemelli: korionisitas (lambda/T-sign, hari pembelahan)",5],["IUGR simetris vs asimetris",3],["Kelainan janin di USG (gastroskisis, hidrosefalus, amniotic band)",3],["Rhesus isoimunisasi",1],["IUFD",1]],
+    luar:["Hari pembelahan monozigot: 0–3 DCDA, 4–8 MCDA, 8–12 MCMA, >13 kembar siam","Gastroskisis (tanpa selaput) vs omfalokel (ada selaput)","Twin-to-twin transfusion (anastomosis arteri–vena)"],
+    src:[["Osmosis: twin pregnancy","yt","Osmosis twins monozygotic dizygotic chorionicity"],["StatPearls: Fetal growth restriction","sp","fetal growth restriction"],["StatPearls: Rh isoimmunization","sp","Rh isoimmunization"]]},
+  r5:{skdi:[["Hipertensi pada kehamilan","3A"],["Preeklampsia","3B"],["Eklampsia","3B"],["Diabetes gestasional","3A"],["Insufisiensi plasenta",2]],
+    kat:[["Klasifikasi HDK (gestasional, kronis superimposed, PEB, eklampsia)",6],["MgSO4: dosis & mekanisme",3],["Patofisiologi preeklampsia (arteri spiralis)",3],["HELLP: klasifikasi Mississippi",2],["Insufisiensi plasenta",3],["DM gestasional vs pregestasional, insulin",2]],
+    luar:["Regimen MgSO4 (loading 4 g IV, maintenance 1 g/jam) + syarat & antidot (Ca glukonas)","Mississippi HELLP: trombosit ≤50rb kelas 1, 50–100rb kelas 2, 100–150rb kelas 3","Kriteria diagnosis DMG (TTGO 75 g)"],
+    src:[["PNPK Diagnosis & Tatalaksana Preeklamsia (POGI)","g","PNPK preeklamsia POGI 2016 pdf"],["Ninja Nerd: preeclampsia","yt","Ninja Nerd preeclampsia eclampsia HELLP"],["StatPearls: Gestational diabetes","sp","gestational diabetes"]]},
+  r6:{skdi:[["Identifikasi kasus yang perlu rujukan USG obstetri",4],["USG obstetri",3],["Kardiotokografi (CTG)",3]],cek:1,
+    kat:[["Interpretasi CTG/NST (akselerasi, deselerasi lambat)",5],["Biometri janin (CRL, BPD, HC, AC, FL)",4],["AFI & grading plasenta",2],["Syarat USG transabdominal TM 1",1]],
+    luar:["Kriteria NST reaktif/reassuring (baseline, variabilitas, akselerasi) (kata 'reassuring' gak ada di PPT)","Deselerasi dini vs variabel vs lambat (artinya apa)"],
+    src:[["Osmosis: fetal heart rate monitoring","yt","Osmosis fetal heart rate tracing decelerations"],["StatPearls: Nonstress test","sp","nonstress test"]]},
+  r7:{skdi:[["Pelvimetri klinis",""],["Partograf & tahapan persalinan",""],["Tromboflebitis",2],["Inkontinensia urin/feses pasca persalinan",2]],cek:1,
+    kat:[["Mekanisme persalinan (putar paksi, sikap fleksi)",3],["Partograf & kala 1 fase aktif",2],["Manajemen aktif kala III",1],["Fisiologi mulainya persalinan (progesteron withdrawal, prostaglandin)",2],["Fistula pasca partus lama",1]],
+    luar:["Diameter suboksipitobregmatika (9,5 cm) = terkecil saat fleksi maksimal","Kala 1 fase aktif mulai pembukaan 4 cm (APN) vs 5 cm (WHO 2018)","Langkah MAK III: oksitosin 10 IU IM, PTT, masase"],
+    src:[["Buku Acuan APN (JNPK-KR)","g","buku acuan asuhan persalinan normal JNPK-KR pdf"],["Osmosis: stages of labor","yt","Osmosis stages of labor cardinal movements"]]},
+  r8:{skdi:[["Episiotomi",4],["Induksi persalinan kimiawi",3],["Ekstraksi vakum rendah",3],["Persalinan sungsang",3],["Seksio sesarea",1]],cek:1,
+    kat:[["Induksi oksitosin (dosis, kontraindikasi)",4],["Persalinan sungsang: Bracht & Mauriceau",2],["Episiotomi",2],["Vakum vs forsep",1]],
+    luar:["Kontraindikasi induksi/oksitosin: plasenta previa, CPD, letak lintang, riwayat SC klasik","Forsep gak dibahas di PPT 2026, padahal kating membandingkan vakum vs forsep"],
+    src:[["StatPearls: Labor induction","sp","induction of labor"],["Video: breech delivery maneuvers","yt","breech delivery Bracht Mauriceau maneuver"]]},
+  r9:{skdi:[["Persalinan preterm","3B"],["Kortikosteroid antenatal",4],["Kehamilan postterm",2],["Ketuban pecah dini","3B"],["Korioamnionitis","3B"],["Inkompetensi serviks",2]],cek:1,
+    kat:[["Kortikosteroid pematangan paru (dosis, mekanisme, manfaat)",3],["Persalinan preterm & imminens",2],["Infeksi intrauterin / KPD",2],["Postterm / serotinus",2],["Inkompetensi serviks",1]],
+    luar:["Regimen deksametason 4×6 mg IM tiap 12 jam vs betametason 2×12 mg (betametason gak ada di PPT)","Istilah 'partus immaturus/prematurus imminens' (gak ada di PPT)","Postterm & anensefali: aksis HPA janin gagal"],
+    src:[["PNPK Komplikasi Kehamilan","g","PNPK komplikasi kehamilan KMK 91 2017 pdf"],["StatPearls: Preterm labor","sp","preterm labor"],["StatPearls: Chorioamnionitis","sp","chorioamnionitis"]]},
+  r10:{skdi:[["Malpresentasi",2],["Kelainan letak janin >36 minggu",2],["Disproporsi kepala panggul",2],["Distosia","3B"],["Partus lama","3B"],["Prolaps tali pusat","3B"],["Hipoksia janin","3B"],["Ruptur uteri","3B"]],cek:1,
+    kat:[["Presentasi muka/dahi & letak lintang",4],["Partus lama: arrest of dilatation, panggul sempit",2],["Distosia bahu (turtle sign)",1],["Prolaps tali pusat (occult)",2],["Ruptur uteri (cincin Bandl)",1],["Resusitasi intrauterin",1]],
+    luar:["Faktor risiko sungsang: mioma/fibroid jalan lahir (gak ada di PPT)","Manuver distosia bahu berurutan (HELPERR)"],
+    src:[["Osmosis: shoulder dystocia","yt","Osmosis shoulder dystocia"],["StatPearls: Umbilical cord prolapse","sp","umbilical cord prolapse"],["StatPearls: Uterine rupture","sp","uterine rupture"]]},
+  r11:{skdi:[["Perdarahan postpartum","3B"],["Syok pada persalinan","3B"],["Robekan serviks","3B"],["Ruptur perineum tingkat 1–2",4],["Ruptur perineum tingkat 3–4","3B"],["Anestesi lokal perineum",4],["Retensio plasenta","3B"],["Inversio uteri","3B"],["Subinvolusio uteri","3B"],["Kompresi bimanual",4]],cek:1,
+    kat:[["Atonia uteri: masase + uterotonika",4],["Derajat ruptur perineum (3a/3b/3c)",3],["Retensio vs rest plasenta",3],["Robekan serviks",1],["Subinvolusio",1],["Anestesi lokal",1]],
+    luar:["Pembagian derajat 3a (<50% SAE), 3b (>50%), 3c (+SAI) (gak ada di PPT)","Metilergometrin (methergine): dosis & kontraindikasi hipertensi (gak ada di PPT)","Masase uterus sebagai langkah pertama atonia","Faktor risiko atonia: overdistensi (polihidramnion, gemelli, makrosomia)"],
+    src:[["WHO 2023: PPH recommendations","g","WHO recommendations postpartum haemorrhage 2023"],["Osmosis: postpartum hemorrhage","yt","Osmosis postpartum hemorrhage 4 Ts"],["StatPearls: Perineal lacerations","sp","perineal lacerations"]]},
+  r12:{kat:[["Aborsi: syarat hukum & sanksi",3],["Bayi tabung / sperma donor",2],["Hak reproduksi & cakupan kespro",2],["Kerahasiaan pasien remaja",1],["Sikap dokter saat pasien menolak tindakan",1]],cek:1,
+    luar:["UPDATE: KUHP baru (berlaku 2 Jan 2026) Pasal 463: korban perkosaan boleh aborsi s.d. 14 minggu (dulu PP 61/2014: 40 hari / 6 minggu). PPT masih pakai UU 36/2009","Sperma donor dilarang di Indonesia (inseminasi hanya dari suami sah)","Kerahasiaan & hak reproduksi gak dibahas di PPT"],
+    src:[["Hukumonline: syarat aborsi di PP 28/2024","u","https://www.hukumonline.com/berita/a/syarat-aborsi-dalam-pp-kesehatan-lt66ab6221c3039"],["PP 28/2024 tentang Kesehatan","g","PP 28 tahun 2024 kesehatan reproduksi aborsi pasal 116"]]},
+  r13:{kat:[["Anemia ibu hamil & suplementasi Fe",4],["Gizi DM gestasional",2],["Gizi ibu menyusui (energi, omega-3, alergi)",5],["Mual muntah: jahe, porsi kecil",1]],cek:1,
+    luar:["Diet DM: 3J + indeks glikemik rendah (kata 'glikemik' gak ada di PPT)","Jahe untuk mual hamil (gak ada di PPT)","Kebutuhan Fe ibu hamil 27 mg/hari (AKG)"],
+    src:[["AKG 2019 (Permenkes 28/2019)","g","Permenkes 28 tahun 2019 angka kecukupan gizi"],["Pedoman gizi seimbang ibu hamil Kemenkes","g","pedoman gizi seimbang ibu hamil menyusui Kemenkes"]]},
+  r14:{skdi:[["Pubertas terlambat",2],["Perdarahan uterus abnormal","3A"],["Menopause & perimenopause",2],["Infertilitas","3A"],["Kurva suhu basal",4],["Inseminasi artifisial",1]],
+    kat:[["Definisi amenore primer, pubertas prekoks & terlambat",6],["Dismenore primer",1],["Kompartemen amenore (uji progesteron/E-P)",1],["Menoragia >80 mL",1],["Sindrom Asherman",1]],
+    luar:["Algoritma amenore 4 kompartemen (uterus, ovarium, hipofisis, hipotalamus)","PALM-COEIN untuk perdarahan uterus abnormal"],
+    src:[["Osmosis: amenorrhea","yt","Osmosis amenorrhea primary secondary"],["StatPearls: Abnormal uterine bleeding","sp","abnormal uterine bleeding PALM-COEIN"]]},
+  r15:{kat:[["Definisi & fokus obstetri sosial",3],["3 terlambat penyebab kematian ibu",2],["Baby blues vs depresi postpartum",1]],
+    luar:["3 Terlambat (memutuskan, sampai, ditangani) & 4 Terlalu","Baby blues (≤2 minggu) vs depresi postpartum vs psikosis"],
+    src:[["StatPearls: Postpartum depression","sp","postpartum depression"],["Video: 3 delays model maternal mortality","yt","three delays model maternal mortality"]]},
+  r16:{skdi:[["Kontrasepsi injeksi",4],["Konseling kontrasepsi",4],["Penanganan komplikasi KB",4]],
+    kat:[["Pilih metode sesuai kondisi (menyusui, ingin jarak 3 th, hindari hormon)",5],["Efek samping pil progestin",2],["Kontraindikasi pil kombinasi (riwayat emboli)",1],["MAL (amenore laktasi)",1]],
+    luar:["WHO Medical Eligibility Criteria (MEC) kategori 1–4","Menyusui: hindari estrogen; pilih progestin/IUD/implan"],
+    src:[["WHO MEC wheel","g","WHO medical eligibility criteria contraceptive use wheel"],["Osmosis: contraception","yt","Osmosis contraception methods"]]},
+  r17:{skdi:[["Perawatan nifas (hygiene, lokia, fundus, luka)",4],["Infeksi nifas",4],["Breast engorgement / galaktokel",4],["Mastitis",4],["Abses payudara",2],["Cracked & inverted nipple",4]],
+    kat:[["Lokia & lama nifas",3],["Engorgement vs mastitis vs abses",2],["Infeksi nifas (bakteri penyebab)",1],["Leukositosis normal pasca persalinan",1]],
+    luar:["Urutan lokia: rubra (1–3 hr), sanguinolenta (3–7), serosa (7–14), alba (2–6 mgg)","Mastitis: tetap menyusui + antibiotik; abses: insisi drainase"],
+    src:[["StatPearls: Mastitis","sp","lactational mastitis"],["StatPearls: Postpartum infection","sp","postpartum endometritis"]]},
+  r18:{skdi:[["Fibroadenoma mammae (FAM)",2],["Karsinoma payudara",2],["Ginekomastia",2],["Hipomastia",2],["SADARI (skrining)",4]],cek:1,
+    kat:[["FAM: ciri klinis & PA (intrakanalikular)",4],["Pemeriksaan fisik & penunjang benjolan (USG, FNAB, biopsi)",5],["Ca mammae: stadium, MRM, kemoterapi",5],["Tumor filodes, galaktokel, mamma aberans",3],["Tamoksifen",1]],
+    luar:["Tumor filodes (leaf-like pattern), galaktokel, mamma aberans (gak ada di PPT 2026)","Respons kemoterapi (complete/partial/stable/progressive) (gak ada di PPT)","Pola FAM intrakanalikular vs perikanalikular"],
+    src:[["PNPK Kanker Payudara (Kemenkes)","g","PNPK tata laksana kanker payudara Kemenkes pdf"],["Osmosis: breast cancer","yt","Osmosis breast cancer"],["StatPearls: Phyllodes tumor","sp","phyllodes tumor"]]},
+  r19:{kat:[["Klomifen (SERM, agonis parsial)",1],["Tamoksifen: indikasi & efek samping",3],["Ergonovin (uterotonik)",1]],
+    luar:["SERM: tamoksifen (antagonis di payudara, agonis di endometrium → risiko Ca endometrium)","Golongan uterotonik vs tokolitik"],
+    src:[["Ninja Nerd: reproductive pharmacology","yt","Ninja Nerd pharmacology oxytocics tocolytics"],["StatPearls: Tamoxifen","sp","tamoxifen"]]},
+  r20:{kat:[["Obat aman saat hamil (parasetamol, piridoksin, ondansetron)",3],["Bromokriptin (agonis D2)",3],["Farmakokinetik kehamilan",1],["Teratogen & periode embrionik 3–8 minggu",2],["Obat hati-hati saat menyusui",1]],
+    luar:["Daftar teratogen klasik (isotretinoin, warfarin, ACE-i, tetrasiklin, kuinolon)","Periode 'all or none' (<2 minggu) vs organogenesis (3–8 minggu)"],
+    src:[["StatPearls: Teratogens","sp","teratogenic drugs"],["LactMed (NCBI) obat & menyusui","u","https://www.ncbi.nlm.nih.gov/books/NBK501922/"]]},
+  r21:{skdi:[["Toksoplasmosis","3A"],["Vulvovaginitis kandida",4],["Vaginitis",4],["Vaginosis bakterial",4],["Servisitis",4],["Penyakit radang panggul","3A"]],cek:1,
+    kat:[["Toksoplasmosis (IgG/IgM, pencegahan, terapi)",2],["Trikomoniasis (strawberry cervix)",1],["Kandidiasis (klotrimazol)",1],["IMS asimtomatik (klamidia, GO)",3],["PRP → infertilitas",1]],
+    luar:["Komplikasi PRP jangka panjang: infertilitas, KET, nyeri pelvis kronik (gak ada di PPT)","Interpretasi IgG/IgM + avidity toksoplasma"],
+    src:[["Pedoman Nasional Penanganan IMS (Kemenkes)","g","pedoman nasional penanganan infeksi menular seksual Kemenkes 2016"],["Osmosis: vaginitis","yt","Osmosis vaginitis bacterial vaginosis candida trichomonas"]]},
+  r22:{skdi:[["Malformasi kongenital organ reproduksi",1],["Endometriosis",2],["Sistokel & rektokel",1],["Prolaps uterus","3A"],["Fistula (vesiko-, uretero-, rektovagina)",2],["Korpus alienum vagina","3A"]],cek:1,
+    kat:[["Endometriosis & teori Sampson",3],["Prolaps uteri (derajat, prosidensia)",2],["Fistula & tes metilen biru",2]],
+    luar:["Kista coklat = endometrioma ovarium (istilah ini gak ada di PPT)","Tes 3 tampon/metilen biru: bedain vesikovagina vs ureterovagina"],
+    src:[["StatPearls: Endometriosis","sp","endometriosis"],["StatPearls: Pelvic organ prolapse","sp","pelvic organ prolapse"]]},
+  r23:{skdi:[["Abses folikel rambut / kelenjar sebasea",4],["Kista & abses Bartolin","3A"],["Kista Gartner","3A"],["Kista Nabotian","3A"],["Polip endoserviks",2],["Vulnus vulva & vagina","3B"]],
+    kat:[["Abses Bartolin: insisi drainase / Word catheter",2],["Polip serviks (perdarahan pascasanggama)",2],["Kista Nabotian: cukup edukasi",1],["Hidradenitis suppurativa",1],["Vulvitis atrofi: estrogen topikal",1],["Biopsi eksisi lesi vulva",1]],
+    luar:["Word catheter & marsupialisasi untuk Bartolin berulang","Hidradenitis suppurativa (aksila + lipat paha)"],
+    src:[["StatPearls: Bartholin gland cyst","sp","Bartholin gland cyst"],["StatPearls: Cervical polyp","sp","cervical polyp"]]},
+  r24:{skdi:[["Teratoma ovarium / kista dermoid",2],["Kista ovarium",2],["Adenomiosis / mioma",2],["Torsi & ruptur kista","3B"],["Polikistik ovarium (PCOS)",2],["Karsinoma endometrium",2],["Karsinoma ovarium",2],["Koriokarsinoma",2],["Karsinoma serviks",2]],
+    kat:[["Adenomiosis (junctional zone menebal)",2],["Perdarahan pascamenopause → sampel endometrium",2],["Hiperplasia endometrium & faktor risiko (PCOS, obesitas)",3],["Teratoma matur / tumor sel germinal",2],["Staging/grading Ca endometrium & ovarium (FIGO, TP53)",4]],
+    luar:["Perdarahan pascamenopause = biopsi endometrium dulu sampai terbukti bukan kanker","Serous high-grade ovarium: mutasi TP53"],
+    src:[["PNPK Kanker Serviks & Ovarium (Kemenkes)","g","PNPK kanker ovarium kanker serviks Kemenkes pdf"],["Osmosis: endometrial cancer","yt","Osmosis endometrial hyperplasia cancer"],["StatPearls: Adenomyosis","sp","adenomyosis"]]},
+  r25:{kat:[["Adenomiosis (PA)",2],["Ca in situ serviks",1],["Tumor sel germinal penghasil AFP (yolk sac)",1],["FAM & fibrokistik payudara",2],["Serous ovarium high-grade: TP53",1]],
+    luar:["Penanda tumor: AFP (yolk sac), β-hCG (koriokarsinoma), CA-125 (epitel ovarium), LDH (disgerminoma)"],
+    src:[["Robbins Basic Pathology bab genital wanita (buka per topik)","g","Robbins pathology female genital tract chapter summary"],["Osmosis: ovarian tumors","yt","Osmosis ovarian tumors germ cell"]]},
+  r26:{kat:[["Gardnerella (clue cell, Gram, MR+)",3],["Bakteri anaerob: Bacteroides, Fusobacterium, Prevotella",4],["HPV: struktur & patomekanisme",2],["Actinomyces (granul sulfur)",1]],
+    luar:["Faktor virulensi Bacteroides: kapsul (abses), enterotoksin","Kriteria Amsel untuk vaginosis bakterial"],
+    src:[["Osmosis: anaerobic bacteria","yt","Osmosis Bacteroides anaerobes"],["StatPearls: Bacterial vaginosis","sp","bacterial vaginosis Amsel criteria"]]}
+};
+function pdURL(s){ return s[1]==="u" ? s[2] : s[1]==="yt" ? yt(s[2]) : s[1]==="sp" ? "https://www.ncbi.nlm.nih.gov/books/?term="+encodeURIComponent("StatPearls "+s[2]) : "https://www.google.com/search?q="+encodeURIComponent(s[2]); }
+function pendalamanCard(lid, open){
+  const p = PENDALAMAN[lid]; if (!p) return "";
+  const lv = v => { const s = String(v); if (!s) return ""; const c = s==="4" ? "#E8F8EF;color:#127A45" : s[0]==="3" ? "#FFF3D6;color:#8A5A00" : "#EEF0FF;color:#4450A8"; return '<span class="chip" style="background:'+c.split(";")[0]+';'+c.split(";")[1]+';border:0;font-weight:700;padding:2px 8px">'+(s==="4"?"4A":s)+'</span>'; };
+  const sk = p.skdi ? '<div class="stack" style="gap:4px"><b class="small">Level SKDI</b>'+p.skdi.map(x => '<div class="row" style="gap:8px;justify-content:space-between"><span class="small">'+esc(x[0])+'</span>'+lv(x[1])+'</div>').join("")+'<span class="small muted">4A = harus tuntas sendiri (dalamin sampai dosis). 3B/3A = diagnosis + terapi awal + rujuk. 2 = diagnosis lalu rujuk.</span></div>' : '';
+  const kt = '<div class="stack" style="gap:4px"><b class="small">Sering ditanya kating</b>'+p.kat.map(x => '<div class="row" style="gap:8px;justify-content:space-between"><span class="small">'+esc(x[0])+'</span><span class="mono small muted">'+x[1]+'×</span></div>').join("")+'</div>';
+  const lr = '<div class="box key"><b class="lab">'+(p.cek ? 'Ditanya kating, tapi gak ada / kurang di PPT 2026' : 'Dalamin lebih dari PPT')+'</b><ul style="margin:0;padding-left:1.1em">'+p.luar.map(x => '<li class="small">'+esc(x)+'</li>').join("")+'</ul></div>';
+  const sr = '<div class="stack" style="gap:4px"><b class="small">Sumber pendalaman (pilih 1, maks 20 menit)</b>'+p.src.map(s => '<a class="small" href="'+esc(pdURL(s))+'" target="_blank" rel="noopener">'+(s[1]==="yt"?"▶ ":"📄 ")+esc(s[0])+' ↗</a>').join("")+'</div>';
+  return '<details class="card" style="padding:10px 12px"'+(open?' open':'')+'><summary style="cursor:pointer;font-weight:700">🔎 Pendalaman KUL ini</summary><div class="stack" style="margin-top:10px;gap:12px">'+sk+kt+lr+sr+'<span class="small muted">Hal baru dari sini? Jadikan pertanyaan & ulang besok, 3 hari, seminggu lagi.</span></div></details>';
+}
+
 const QUOTES = [
   "Anak-anak bukan orang dewasa kecil. Itu sebabnya dokter anak harus paham yang normal dulu, baru yang sakit.",
   "Satu KUL hari ini = satu pasien kecil yang nanti kamu tangani dengan lebih tenang.",
@@ -3862,10 +3976,10 @@ function vLite(){
   const pdfN = 'Rangkuman-Repro-KUL-'+l.no+'.pdf', pdf = l.block === "repro" && downloadsCard().includes('files/'+pdfN) ? '<a class="btn tiny view" data-name="'+pdfN+'" data-title="Rangkuman KUL '+l.no+'" href="files/'+pdfN+'">📄 Baca PDF rangkuman</a>' : '';
   if (!sums.length && pdf) sumBtn = pdf.replace('btn tiny view', 'btn solid view');
   let body = '';
-  if (k === 1) body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+'</div>'+
+  if (k === 1) body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+'</div>'+pendalamanCard(lid)+
     '<details class="card" style="padding:10px 12px"><summary style="cursor:pointer;font-weight:700">Bingung? Prompt GPT siap salin</summary><pre class="small" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:200px;overflow:auto">'+esc(promptFor(l)+"\n\nMateri: "+l.title+". Bagian yang aku bingung: ...")+'</pre></details>';
   else if (k === 2) body = (qz.length ? '<div class="grid2" style="gap:8px">'+qz.map(quizCard).join("")+'</div>' : '<div class="empty small">Latsol KUL ini masih disiapin. Tandai selesai aja dulu, nanti muncul lagi.</div>');
-  else body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+(qz.length?'<a class="btn" href="#latsol" data-act="openquiz" data-id="'+qz[0].id+'">✏️ Latsol ulang</a>':'')+'</div>';
+  else body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+(qz.length?'<a class="btn" href="#latsol" data-act="openquiz" data-id="'+qz[0].id+'">✏️ Latsol ulang</a>':'')+'</div>'+pendalamanCard(lid, true);
   return '<div class="ws-back" data-act="wsclose-bg"><div class="ws" role="dialog" aria-modal="true" aria-label="'+esc(L.nm)+'">'+
     '<div class="ws-head" style="background:'+L.color+'"><div><span class="eyebrow" style="color:rgba(255,255,255,.85)">KUL '+l.no+' · '+esc(l.title)+'</span><h2 style="color:#fff">'+L.k+'. '+esc(L.nm)+'</h2></div><button class="btn tiny" data-act="wsclose" aria-label="Tutup">✕</button></div>'+
     '<div class="ws-body"><p>'+esc(L.what)+'</p><div class="card stack" style="padding:12px;text-align:center"><b class="small">Timer fokus</b><div id="timerDisp" class="mono" style="font-size:2.4rem;font-weight:700">'+timerText()+'</div><div class="row" style="justify-content:center">'+[15,25].map(m => '<button class="btn tiny" data-act="timer" data-m="'+m+'">'+m+' menit</button>').join("")+'</div></div>'+body+'</div>'+
@@ -4267,7 +4381,7 @@ function vWS(){
       '<div class="card stack" style="padding:12px"><b class="small">Kode warna coret-coret</b><div class="row">'+[["#FFD84D","Definisi & istilah"],["#FF8FB1","Mekanisme / patofisiologi"],["#8FA2FF","Diagnosis & pemeriksaan"],["#5ED3B6","Terapi & dosis"]].map(c => '<span class="chip" style="border-color:'+c[0]+'"><span style="width:12px;height:12px;border-radius:3px;background:'+c[0]+';display:inline-block"></span>'+c[1]+'</span>').join("")+'</div></div>'+
       '<div class="stack"><b>Prompt GPT siap pakai</b>'+gptPrompts(l).map((p,i) => '<details class="card" style="padding:10px 12px"'+(i===0?' open':'')+'><summary style="cursor:pointer;font-weight:700">'+esc(p[0])+'</summary><pre class="small" id="gp'+i+'" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:240px;overflow:auto">'+esc(p[1])+'</pre><button class="btn tiny" data-act="copytxt" data-src="gp'+i+'">Salin</button></details>').join("")+'</div>';
   } else if (n === 2) {
-    body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+'</div>'+slideBox+
+    body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+'</div>'+pendalamanCard(lid)+slideBox+
       '<div class="card stack" style="padding:12px;text-align:center"><b class="small">Timer close book</b><div id="timerDisp" class="mono" style="font-size:2.4rem;font-weight:700">'+timerText()+'</div><div class="row" style="justify-content:center">'+[15,25,40].map(m => '<button class="btn tiny" data-act="timer" data-m="'+m+'">'+m+' menit</button>').join("")+'<button class="btn tiny ghost" data-act="timerstop">Stop</button></div></div>'+
       '<div class="stack"><b>Tulis di buku pakai 4 kotak ini</b><span class="small muted">Disesuaikan untuk ilmu '+DISC[discOf(l)].nm+'.</span><div class="grid2" style="gap:8px">'+DISC[discOf(l)].box.map((b,i) => [b[0], b[1], ["var(--peri-soft)","var(--pop-soft)","var(--sun-soft)","var(--aqua-soft)"][i]]).map(b => '<div class="box" style="background:'+b[2]+'"><b>'+b[0]+'</b><span class="small muted">'+b[1]+'</span></div>').join("")+'</div></div>';
   } else if (n === 3) {
@@ -4285,7 +4399,7 @@ function vWS(){
       '<details class="card" style="padding:10px 12px"><summary style="cursor:pointer;font-weight:700">Prompt soal untuk KUL ini</summary><pre class="small" id="gpq" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:200px;overflow:auto">'+esc(PROMPT_SOAL.replace("[MASUKKAN MATERI DI SINI]", l.title+" (lampirkan PPT)"))+'</pre><button class="btn tiny" data-act="copytxt" data-src="gpq">Salin</button></details></div>';
   } else {
     const notes = [[1,"Dulu bingung"],[2,"Terlewat saat close book"],[3,"Recall"],[4,"Jebakan"]].map(x => [x[1], wsPeek(lid,x[0]).note]).filter(x => x[1]);
-    body = '<div class="row">'+sumBtn+(qz.length?'<a class="btn tiny" href="#latsol" data-act="openquiz" data-id="'+qz[0].id+'">Latsol ulang</a>':'')+'</div>'+slideBox+
+    body = '<div class="row">'+sumBtn+(qz.length?'<a class="btn tiny" href="#latsol" data-act="openquiz" data-id="'+qz[0].id+'">Latsol ulang</a>':'')+'</div>'+pendalamanCard(lid, true)+slideBox+
       '<div class="stack"><b>Catatanmu dari milestone sebelumnya</b>'+(notes.length ? notes.map(x => '<div class="box" style="background:var(--soft)"><b class="lab">'+x[0]+'</b><p class="small" style="white-space:pre-line">'+esc(x[1])+'</p></div>').join("") : '<div class="empty small">Belum ada catatan. Isi kotak catatan di tiap milestone supaya terkumpul di sini.</div>')+'</div>'+
       '<div class="conf"><span class="small muted">Seberapa paham sekarang?</span>'+[1,2,3,4,5].map(k => '<button class="'+((S.conf[lid]||0)===k?'on':'')+'" data-act="conf" data-l="'+lid+'" data-v="'+k+'">'+k+'</button>').join("")+'</div>';
   }
