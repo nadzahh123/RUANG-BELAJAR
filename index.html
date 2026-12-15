@@ -107,7 +107,7 @@ section.view{display:grid;gap:22px}
 .quote{background:var(--sun-soft);border-radius:22px;padding:20px;display:grid;gap:10px;align-content:space-between}
 .quote blockquote{margin:0;font-family:var(--f-display);font-size:1.2rem;font-weight:700;line-height:1.3}
 
-/* steps (milestones) */
+/* steps */
 .steps-legend{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .ms{border-radius:14px;padding:12px;display:grid;gap:4px;border:1.5px solid var(--line);background:var(--paper)}
 .ms .ms-top{display:flex;gap:8px;align-items:center}
@@ -128,14 +128,14 @@ section.view{display:grid;gap:22px}
 .lec-no{font-family:var(--f-mono);font-weight:700;background:var(--soft);border-radius:8px;padding:2px 8px;font-size:.85rem}
 .lec-title{flex:1;min-width:180px}
 .lec-title h3{font-size:1.08rem}
-.stepbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stepbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .stp{border:1.5px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:4px;background:var(--paper);text-align:left;min-width:0}
 .stp .nm{font-family:var(--f-display);font-weight:700;font-size:.86rem;line-height:1.1}
 .stp .meta{font-size:.72rem;color:var(--muted);font-family:var(--f-mono)}
 .stp.done{color:#fff;border-color:transparent}
 .stp.done .meta{color:rgba(255,255,255,.85)}
 .stp-actions{display:flex;gap:4px;flex-wrap:wrap}
-@media (max-width:620px){.stepbar{grid-template-columns:repeat(5,minmax(58px,1fr));overflow-x:auto}.stp .nm{font-size:.76rem}}
+@media (max-width:620px){.stepbar{grid-template-columns:repeat(4,minmax(58px,1fr));overflow-x:auto}.stp .nm{font-size:.76rem}}
 .conf{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .conf button{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);font-family:var(--f-mono);font-weight:700}
 .conf button.on{background:var(--pop);color:#fff;border-color:var(--pop)}
@@ -669,7 +669,7 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
     </div>
     <nav class="tabs" id="tabs" aria-label="Menu">
       <a href="#beranda">Beranda</a>
-      <a href="#kuliah">Kuliah &amp; Milestone</a>
+      <a href="#kuliah">Kuliah &amp; Step</a>
       <a href="#mikir">Cara Mikir Dokter</a>
       <a href="#dasar">Anat · Histo · Fisio</a>
       <a href="#rangkuman">Rangkuman</a>
@@ -3006,11 +3006,10 @@ document.addEventListener("click", ev => {
    DATA BAWAAN
    ============================================================ */
 const STEPS = [
-  {n:1, nm:"Tengkurap", kid:"bayi mulai angkat kepala", what:"Scanning PPT + pahami keseluruhan isi PPT + tanya-tanya ke GPT + corat-coret inti langsung di PPT", color:"var(--s1)", off:-1, gap:0},
-  {n:2, nm:"Duduk Manis", kid:"udah bisa duduk sendiri", what:"Baca ulang, pahami, lalu tulis sendiri di buku dengan close book", color:"var(--s2)", off:0, gap:3},
-  {n:3, nm:"Merangkak", kid:"mulai jelajah dunia", what:"Nonton YouTube lalu recall: jelaskan ulang tanpa lihat catatan", color:"var(--s3)", off:1, gap:2},
-  {n:4, nm:"Berdiri", kid:"berdiri pakai kaki sendiri", what:"Latsol 20 soal ala UAB", color:"var(--s4)", off:3, gap:3},
-  {n:5, nm:"Lari-lari", kid:"siap lari ke UAB", what:"Review ulang materi (PPT + rangkuman) + latsol lagi (soal yang salah dulu)", color:"var(--s5)", off:7, gap:7}
+  {n:1, nm:"Step 1", kid:"Video pengantar · H-1, 15 menit", what:"Nonton 1 video pengantar + lihat judul-judul slide. Cukup gambaran besar, belum perlu paham semua.", color:"var(--s1)", off:-1, gap:0},
+  {n:2, nm:"Step 2", kid:"Rangkuman + GPT tutor · hari H", what:"Baca rangkuman 1 kali, GPT tutor ngetes kamu dari slide awal sampai akhir. Tutup semua, tulis yang kamu inget, cocokkan.", color:"var(--s2)", off:0, gap:1},
+  {n:3, nm:"Step 3", kid:"Soal + kasus · H+1", what:"Kerjain soal KUL ini (soal kating kalau udah ada, kalau belum pakai soal buatanku), tulis 'kenapa' buat tiap yang salah, lalu jelasin 1 kasus keras-keras (keluhan, diagnosis, terapi).", color:"var(--s4)", off:1, gap:1},
+  {n:4, nm:"Step 4", kid:"Ulang yang salah · H+7 & sebelum UAB", what:"Ulang soal yang salah (kating + soalku) dan review rangkuman. Ulang lagi 3 hari sebelum UAB, lalu drill campur. Soal kating biasanya baru dibagi sekitar H-14 UAB, masukin begitu ada.", color:"var(--s5)", off:7, gap:6}
 ];
 
 const BLOCKS_DEFAULT = [
@@ -3073,12 +3072,126 @@ const LECTURES_DEFAULT = [
   {id:"r26", block:"repro", no:26, disc:"mikro", title:"Mikrobiologi dan Parasitologi Sistem Reproduksi", en:"microbiology sexually transmitted infections Gardnerella Toxoplasma", tent:true}
 ];
 
+/* ---------- PENDALAMAN per KUL (SKDI dari Modul Blok Reproduksi 2026 = SKDI 2012; topik dari soal kating UAB 2019–2023) ---------- */
+const PENDALAMAN = {
+  r0:{kat:[["Anatomi dasar panggul & perineum",8],["Histologi organ reproduksi",6],["Embriologi & fisiologi hormon",8]],
+    luar:["Otot-otot spatium perinei profundum vs diafragma pelvis","Siklus hormon (FSH, LH, estrogen, progesteron) & efeknya ke endometrium"],
+    src:[["Osmosis: female reproductive anatomy","yt","Osmosis female reproductive system anatomy"],["Ninja Nerd: menstrual cycle","yt","Ninja Nerd menstrual cycle"]]},
+  r1:{skdi:[["Pelayanan ANC & skrining ibu hamil",4],["Hiperemesis gravidarum","3B"],["Anemia pada kehamilan","3A"],["Infeksi pada kehamilan (TORCH, malaria, hepatitis B)","3A"]],
+    kat:[["Kartu Skor Poedji Rochjati (KSPR)",5],["Jumlah kunjungan ANC",1],["Taksiran persalinan (HPHT +280 hari)",1],["Toksoplasmosis: spiramisin",1],["Hiperemesis: tatalaksana sebelum rujuk",1]],
+    luar:["Hafalin KSPR: skor awal 2, tiap faktor risiko 4, perdarahan/preeklamsia/letak sungsang/lintang 8; KRR 2, KRT 6–10, KRST ≥12","ANC Indonesia 6× (1-2-3) vs WHO 2016 8 kontak","Skrining triple eliminasi (HIV, sifilis, hepatitis B) model opt-out"],
+    src:[["Buku KIA 2024 (Kemenkes)","g","Buku KIA 2024 Kemenkes pdf"],["Permenkes 21/2021 pelayanan kehamilan","g","Permenkes 21 tahun 2021 pelayanan kesehatan masa hamil"],["StatPearls: Hyperemesis gravidarum","sp","hyperemesis gravidarum"]]},
+  r2:{skdi:[["Abortus mengancam","3B"],["Abortus spontan inkomplit",4],["Abortus spontan komplit",4],["Kuretase abortus inkomplit <10 minggu",4],["Kehamilan ektopik","3B"],["Mola hidatidosa",2]],
+    kat:[["Bedain jenis abortus dari VT & USG",4],["Kehamilan ektopik terganggu (KET)",1],["Mola: snow storm",2],["Kuretase",1]],
+    luar:["Tabel abortus: imminens/insipiens/inkomplit/komplit/missed (OUI, jaringan, USG)","Tanda KET: nyeri goyang porsio, cavum Douglas menonjol, syok","Mola komplit vs parsial (kariotipe, β-hCG)"],
+    src:[["PNPK Komplikasi Kehamilan (KMK 91/2017)","g","PNPK komplikasi kehamilan KMK 91 2017 pdf"],["Osmosis: ectopic pregnancy","yt","Osmosis ectopic pregnancy"],["StatPearls: Hydatidiform mole","sp","hydatidiform mole"]]},
+  r3:{skdi:[["Plasenta previa",2],["Abrupsio (solusio) plasenta","3B"],["Vasa previa",2],["Syok pada kehamilan","3B"]],
+    kat:[["Plasenta previa vs solusio plasenta",8],["Vasa previa / insersio velamentosa",3],["Syok (septik, kardiogenik) pada kehamilan",2],["Couvelaire uterus & DIC",2]],
+    luar:["Kenapa VT dilarang di perdarahan antepartum (curiga previa)","Solusio + DIC → fibrinogen/kriopresipitat","Syok septik di kehamilan: resusitasi + source control bersamaan"],
+    src:[["Osmosis: placenta previa & abruption","yt","Osmosis placenta previa placental abruption"],["StatPearls: Vasa previa","sp","vasa previa"],["PNPK Komplikasi Kehamilan","g","PNPK komplikasi kehamilan KMK 91 2017 pdf"]]},
+  r4:{skdi:[["Pertumbuhan janin terhambat (IUGR)",2],["IUFD",2],["Kehamilan ganda / kembar siam",2],["Polihidramnion",2],["Kelainan janin",2],["Inkompatibilitas darah",2]],
+    kat:[["Gemelli: korionisitas (lambda/T-sign, hari pembelahan)",5],["IUGR simetris vs asimetris",3],["Kelainan janin di USG (gastroskisis, hidrosefalus, amniotic band)",3],["Rhesus isoimunisasi",1],["IUFD",1]],
+    luar:["Hari pembelahan monozigot: 0–3 DCDA, 4–8 MCDA, 8–12 MCMA, >13 kembar siam","Gastroskisis (tanpa selaput) vs omfalokel (ada selaput)","Twin-to-twin transfusion (anastomosis arteri–vena)"],
+    src:[["Osmosis: twin pregnancy","yt","Osmosis twins monozygotic dizygotic chorionicity"],["StatPearls: Fetal growth restriction","sp","fetal growth restriction"],["StatPearls: Rh isoimmunization","sp","Rh isoimmunization"]]},
+  r5:{skdi:[["Hipertensi pada kehamilan","3A"],["Preeklampsia","3B"],["Eklampsia","3B"],["Diabetes gestasional","3A"],["Insufisiensi plasenta",2]],
+    kat:[["Klasifikasi HDK (gestasional, kronis superimposed, PEB, eklampsia)",6],["MgSO4: dosis & mekanisme",3],["Patofisiologi preeklampsia (arteri spiralis)",3],["HELLP: klasifikasi Mississippi",2],["Insufisiensi plasenta",3],["DM gestasional vs pregestasional, insulin",2]],
+    luar:["Regimen MgSO4 (loading 4 g IV, maintenance 1 g/jam) + syarat & antidot (Ca glukonas)","Mississippi HELLP: trombosit ≤50rb kelas 1, 50–100rb kelas 2, 100–150rb kelas 3","Kriteria diagnosis DMG (TTGO 75 g)"],
+    src:[["PNPK Diagnosis & Tatalaksana Preeklamsia (POGI)","g","PNPK preeklamsia POGI 2016 pdf"],["Ninja Nerd: preeclampsia","yt","Ninja Nerd preeclampsia eclampsia HELLP"],["StatPearls: Gestational diabetes","sp","gestational diabetes"]]},
+  r6:{skdi:[["Identifikasi kasus yang perlu rujukan USG obstetri",4],["USG obstetri",3],["Kardiotokografi (CTG)",3]],cek:1,
+    kat:[["Interpretasi CTG/NST (akselerasi, deselerasi lambat)",5],["Biometri janin (CRL, BPD, HC, AC, FL)",4],["AFI & grading plasenta",2],["Syarat USG transabdominal TM 1",1]],
+    luar:["Kriteria NST reaktif/reassuring (baseline, variabilitas, akselerasi) (kata 'reassuring' gak ada di PPT)","Deselerasi dini vs variabel vs lambat (artinya apa)"],
+    src:[["Osmosis: fetal heart rate monitoring","yt","Osmosis fetal heart rate tracing decelerations"],["StatPearls: Nonstress test","sp","nonstress test"]]},
+  r7:{skdi:[["Pelvimetri klinis",""],["Partograf & tahapan persalinan",""],["Tromboflebitis",2],["Inkontinensia urin/feses pasca persalinan",2]],cek:1,
+    kat:[["Mekanisme persalinan (putar paksi, sikap fleksi)",3],["Partograf & kala 1 fase aktif",2],["Manajemen aktif kala III",1],["Fisiologi mulainya persalinan (progesteron withdrawal, prostaglandin)",2],["Fistula pasca partus lama",1]],
+    luar:["Diameter suboksipitobregmatika (9,5 cm) = terkecil saat fleksi maksimal","Kala 1 fase aktif mulai pembukaan 4 cm (APN) vs 5 cm (WHO 2018)","Langkah MAK III: oksitosin 10 IU IM, PTT, masase"],
+    src:[["Buku Acuan APN (JNPK-KR)","g","buku acuan asuhan persalinan normal JNPK-KR pdf"],["Osmosis: stages of labor","yt","Osmosis stages of labor cardinal movements"]]},
+  r8:{skdi:[["Episiotomi",4],["Induksi persalinan kimiawi",3],["Ekstraksi vakum rendah",3],["Persalinan sungsang",3],["Seksio sesarea",1]],cek:1,
+    kat:[["Induksi oksitosin (dosis, kontraindikasi)",4],["Persalinan sungsang: Bracht & Mauriceau",2],["Episiotomi",2],["Vakum vs forsep",1]],
+    luar:["Kontraindikasi induksi/oksitosin: plasenta previa, CPD, letak lintang, riwayat SC klasik","Forsep gak dibahas di PPT 2026, padahal kating membandingkan vakum vs forsep"],
+    src:[["StatPearls: Labor induction","sp","induction of labor"],["Video: breech delivery maneuvers","yt","breech delivery Bracht Mauriceau maneuver"]]},
+  r9:{skdi:[["Persalinan preterm","3B"],["Kortikosteroid antenatal",4],["Kehamilan postterm",2],["Ketuban pecah dini","3B"],["Korioamnionitis","3B"],["Inkompetensi serviks",2]],cek:1,
+    kat:[["Kortikosteroid pematangan paru (dosis, mekanisme, manfaat)",3],["Persalinan preterm & imminens",2],["Infeksi intrauterin / KPD",2],["Postterm / serotinus",2],["Inkompetensi serviks",1]],
+    luar:["Regimen deksametason 4×6 mg IM tiap 12 jam vs betametason 2×12 mg (betametason gak ada di PPT)","Istilah 'partus immaturus/prematurus imminens' (gak ada di PPT)","Postterm & anensefali: aksis HPA janin gagal"],
+    src:[["PNPK Komplikasi Kehamilan","g","PNPK komplikasi kehamilan KMK 91 2017 pdf"],["StatPearls: Preterm labor","sp","preterm labor"],["StatPearls: Chorioamnionitis","sp","chorioamnionitis"]]},
+  r10:{skdi:[["Malpresentasi",2],["Kelainan letak janin >36 minggu",2],["Disproporsi kepala panggul",2],["Distosia","3B"],["Partus lama","3B"],["Prolaps tali pusat","3B"],["Hipoksia janin","3B"],["Ruptur uteri","3B"]],cek:1,
+    kat:[["Presentasi muka/dahi & letak lintang",4],["Partus lama: arrest of dilatation, panggul sempit",2],["Distosia bahu (turtle sign)",1],["Prolaps tali pusat (occult)",2],["Ruptur uteri (cincin Bandl)",1],["Resusitasi intrauterin",1]],
+    luar:["Faktor risiko sungsang: mioma/fibroid jalan lahir (gak ada di PPT)","Manuver distosia bahu berurutan (HELPERR)"],
+    src:[["Osmosis: shoulder dystocia","yt","Osmosis shoulder dystocia"],["StatPearls: Umbilical cord prolapse","sp","umbilical cord prolapse"],["StatPearls: Uterine rupture","sp","uterine rupture"]]},
+  r11:{skdi:[["Perdarahan postpartum","3B"],["Syok pada persalinan","3B"],["Robekan serviks","3B"],["Ruptur perineum tingkat 1–2",4],["Ruptur perineum tingkat 3–4","3B"],["Anestesi lokal perineum",4],["Retensio plasenta","3B"],["Inversio uteri","3B"],["Subinvolusio uteri","3B"],["Kompresi bimanual",4]],cek:1,
+    kat:[["Atonia uteri: masase + uterotonika",4],["Derajat ruptur perineum (3a/3b/3c)",3],["Retensio vs rest plasenta",3],["Robekan serviks",1],["Subinvolusio",1],["Anestesi lokal",1]],
+    luar:["Pembagian derajat 3a (<50% SAE), 3b (>50%), 3c (+SAI) (gak ada di PPT)","Metilergometrin (methergine): dosis & kontraindikasi hipertensi (gak ada di PPT)","Masase uterus sebagai langkah pertama atonia","Faktor risiko atonia: overdistensi (polihidramnion, gemelli, makrosomia)"],
+    src:[["WHO 2023: PPH recommendations","g","WHO recommendations postpartum haemorrhage 2023"],["Osmosis: postpartum hemorrhage","yt","Osmosis postpartum hemorrhage 4 Ts"],["StatPearls: Perineal lacerations","sp","perineal lacerations"]]},
+  r12:{kat:[["Aborsi: syarat hukum & sanksi",3],["Bayi tabung / sperma donor",2],["Hak reproduksi & cakupan kespro",2],["Kerahasiaan pasien remaja",1],["Sikap dokter saat pasien menolak tindakan",1]],cek:1,
+    luar:["UPDATE: KUHP baru (berlaku 2 Jan 2026) Pasal 463: korban perkosaan boleh aborsi s.d. 14 minggu (dulu PP 61/2014: 40 hari / 6 minggu). PPT masih pakai UU 36/2009","Sperma donor dilarang di Indonesia (inseminasi hanya dari suami sah)","Kerahasiaan & hak reproduksi gak dibahas di PPT"],
+    src:[["Hukumonline: syarat aborsi di PP 28/2024","u","https://www.hukumonline.com/berita/a/syarat-aborsi-dalam-pp-kesehatan-lt66ab6221c3039"],["PP 28/2024 tentang Kesehatan","g","PP 28 tahun 2024 kesehatan reproduksi aborsi pasal 116"]]},
+  r13:{kat:[["Anemia ibu hamil & suplementasi Fe",4],["Gizi DM gestasional",2],["Gizi ibu menyusui (energi, omega-3, alergi)",5],["Mual muntah: jahe, porsi kecil",1]],cek:1,
+    luar:["Diet DM: 3J + indeks glikemik rendah (kata 'glikemik' gak ada di PPT)","Jahe untuk mual hamil (gak ada di PPT)","Kebutuhan Fe ibu hamil 27 mg/hari (AKG)"],
+    src:[["AKG 2019 (Permenkes 28/2019)","g","Permenkes 28 tahun 2019 angka kecukupan gizi"],["Pedoman gizi seimbang ibu hamil Kemenkes","g","pedoman gizi seimbang ibu hamil menyusui Kemenkes"]]},
+  r14:{skdi:[["Pubertas terlambat",2],["Perdarahan uterus abnormal","3A"],["Menopause & perimenopause",2],["Infertilitas","3A"],["Kurva suhu basal",4],["Inseminasi artifisial",1]],
+    kat:[["Definisi amenore primer, pubertas prekoks & terlambat",6],["Dismenore primer",1],["Kompartemen amenore (uji progesteron/E-P)",1],["Menoragia >80 mL",1],["Sindrom Asherman",1]],
+    luar:["Algoritma amenore 4 kompartemen (uterus, ovarium, hipofisis, hipotalamus)","PALM-COEIN untuk perdarahan uterus abnormal"],
+    src:[["Osmosis: amenorrhea","yt","Osmosis amenorrhea primary secondary"],["StatPearls: Abnormal uterine bleeding","sp","abnormal uterine bleeding PALM-COEIN"]]},
+  r15:{kat:[["Definisi & fokus obstetri sosial",3],["3 terlambat penyebab kematian ibu",2],["Baby blues vs depresi postpartum",1]],
+    luar:["3 Terlambat (memutuskan, sampai, ditangani) & 4 Terlalu","Baby blues (≤2 minggu) vs depresi postpartum vs psikosis"],
+    src:[["StatPearls: Postpartum depression","sp","postpartum depression"],["Video: 3 delays model maternal mortality","yt","three delays model maternal mortality"]]},
+  r16:{skdi:[["Kontrasepsi injeksi",4],["Konseling kontrasepsi",4],["Penanganan komplikasi KB",4]],
+    kat:[["Pilih metode sesuai kondisi (menyusui, ingin jarak 3 th, hindari hormon)",5],["Efek samping pil progestin",2],["Kontraindikasi pil kombinasi (riwayat emboli)",1],["MAL (amenore laktasi)",1]],
+    luar:["WHO Medical Eligibility Criteria (MEC) kategori 1–4","Menyusui: hindari estrogen; pilih progestin/IUD/implan"],
+    src:[["WHO MEC wheel","g","WHO medical eligibility criteria contraceptive use wheel"],["Osmosis: contraception","yt","Osmosis contraception methods"]]},
+  r17:{skdi:[["Perawatan nifas (hygiene, lokia, fundus, luka)",4],["Infeksi nifas",4],["Breast engorgement / galaktokel",4],["Mastitis",4],["Abses payudara",2],["Cracked & inverted nipple",4]],
+    kat:[["Lokia & lama nifas",3],["Engorgement vs mastitis vs abses",2],["Infeksi nifas (bakteri penyebab)",1],["Leukositosis normal pasca persalinan",1]],
+    luar:["Urutan lokia: rubra (1–3 hr), sanguinolenta (3–7), serosa (7–14), alba (2–6 mgg)","Mastitis: tetap menyusui + antibiotik; abses: insisi drainase"],
+    src:[["StatPearls: Mastitis","sp","lactational mastitis"],["StatPearls: Postpartum infection","sp","postpartum endometritis"]]},
+  r18:{skdi:[["Fibroadenoma mammae (FAM)",2],["Karsinoma payudara",2],["Ginekomastia",2],["Hipomastia",2],["SADARI (skrining)",4]],cek:1,
+    kat:[["FAM: ciri klinis & PA (intrakanalikular)",4],["Pemeriksaan fisik & penunjang benjolan (USG, FNAB, biopsi)",5],["Ca mammae: stadium, MRM, kemoterapi",5],["Tumor filodes, galaktokel, mamma aberans",3],["Tamoksifen",1]],
+    luar:["Tumor filodes (leaf-like pattern), galaktokel, mamma aberans (gak ada di PPT 2026)","Respons kemoterapi (complete/partial/stable/progressive) (gak ada di PPT)","Pola FAM intrakanalikular vs perikanalikular"],
+    src:[["PNPK Kanker Payudara (Kemenkes)","g","PNPK tata laksana kanker payudara Kemenkes pdf"],["Osmosis: breast cancer","yt","Osmosis breast cancer"],["StatPearls: Phyllodes tumor","sp","phyllodes tumor"]]},
+  r19:{kat:[["Klomifen (SERM, agonis parsial)",1],["Tamoksifen: indikasi & efek samping",3],["Ergonovin (uterotonik)",1]],
+    luar:["SERM: tamoksifen (antagonis di payudara, agonis di endometrium → risiko Ca endometrium)","Golongan uterotonik vs tokolitik"],
+    src:[["Ninja Nerd: reproductive pharmacology","yt","Ninja Nerd pharmacology oxytocics tocolytics"],["StatPearls: Tamoxifen","sp","tamoxifen"]]},
+  r20:{kat:[["Obat aman saat hamil (parasetamol, piridoksin, ondansetron)",3],["Bromokriptin (agonis D2)",3],["Farmakokinetik kehamilan",1],["Teratogen & periode embrionik 3–8 minggu",2],["Obat hati-hati saat menyusui",1]],
+    luar:["Daftar teratogen klasik (isotretinoin, warfarin, ACE-i, tetrasiklin, kuinolon)","Periode 'all or none' (<2 minggu) vs organogenesis (3–8 minggu)"],
+    src:[["StatPearls: Teratogens","sp","teratogenic drugs"],["LactMed (NCBI) obat & menyusui","u","https://www.ncbi.nlm.nih.gov/books/NBK501922/"]]},
+  r21:{skdi:[["Toksoplasmosis","3A"],["Vulvovaginitis kandida",4],["Vaginitis",4],["Vaginosis bakterial",4],["Servisitis",4],["Penyakit radang panggul","3A"]],cek:1,
+    kat:[["Toksoplasmosis (IgG/IgM, pencegahan, terapi)",2],["Trikomoniasis (strawberry cervix)",1],["Kandidiasis (klotrimazol)",1],["IMS asimtomatik (klamidia, GO)",3],["PRP → infertilitas",1]],
+    luar:["Komplikasi PRP jangka panjang: infertilitas, KET, nyeri pelvis kronik (gak ada di PPT)","Interpretasi IgG/IgM + avidity toksoplasma"],
+    src:[["Pedoman Nasional Penanganan IMS (Kemenkes)","g","pedoman nasional penanganan infeksi menular seksual Kemenkes 2016"],["Osmosis: vaginitis","yt","Osmosis vaginitis bacterial vaginosis candida trichomonas"]]},
+  r22:{skdi:[["Malformasi kongenital organ reproduksi",1],["Endometriosis",2],["Sistokel & rektokel",1],["Prolaps uterus","3A"],["Fistula (vesiko-, uretero-, rektovagina)",2],["Korpus alienum vagina","3A"]],cek:1,
+    kat:[["Endometriosis & teori Sampson",3],["Prolaps uteri (derajat, prosidensia)",2],["Fistula & tes metilen biru",2]],
+    luar:["Kista coklat = endometrioma ovarium (istilah ini gak ada di PPT)","Tes 3 tampon/metilen biru: bedain vesikovagina vs ureterovagina"],
+    src:[["StatPearls: Endometriosis","sp","endometriosis"],["StatPearls: Pelvic organ prolapse","sp","pelvic organ prolapse"]]},
+  r23:{skdi:[["Abses folikel rambut / kelenjar sebasea",4],["Kista & abses Bartolin","3A"],["Kista Gartner","3A"],["Kista Nabotian","3A"],["Polip endoserviks",2],["Vulnus vulva & vagina","3B"]],
+    kat:[["Abses Bartolin: insisi drainase / Word catheter",2],["Polip serviks (perdarahan pascasanggama)",2],["Kista Nabotian: cukup edukasi",1],["Hidradenitis suppurativa",1],["Vulvitis atrofi: estrogen topikal",1],["Biopsi eksisi lesi vulva",1]],
+    luar:["Word catheter & marsupialisasi untuk Bartolin berulang","Hidradenitis suppurativa (aksila + lipat paha)"],
+    src:[["StatPearls: Bartholin gland cyst","sp","Bartholin gland cyst"],["StatPearls: Cervical polyp","sp","cervical polyp"]]},
+  r24:{skdi:[["Teratoma ovarium / kista dermoid",2],["Kista ovarium",2],["Adenomiosis / mioma",2],["Torsi & ruptur kista","3B"],["Polikistik ovarium (PCOS)",2],["Karsinoma endometrium",2],["Karsinoma ovarium",2],["Koriokarsinoma",2],["Karsinoma serviks",2]],
+    kat:[["Adenomiosis (junctional zone menebal)",2],["Perdarahan pascamenopause → sampel endometrium",2],["Hiperplasia endometrium & faktor risiko (PCOS, obesitas)",3],["Teratoma matur / tumor sel germinal",2],["Staging/grading Ca endometrium & ovarium (FIGO, TP53)",4]],
+    luar:["Perdarahan pascamenopause = biopsi endometrium dulu sampai terbukti bukan kanker","Serous high-grade ovarium: mutasi TP53"],
+    src:[["PNPK Kanker Serviks & Ovarium (Kemenkes)","g","PNPK kanker ovarium kanker serviks Kemenkes pdf"],["Osmosis: endometrial cancer","yt","Osmosis endometrial hyperplasia cancer"],["StatPearls: Adenomyosis","sp","adenomyosis"]]},
+  r25:{kat:[["Adenomiosis (PA)",2],["Ca in situ serviks",1],["Tumor sel germinal penghasil AFP (yolk sac)",1],["FAM & fibrokistik payudara",2],["Serous ovarium high-grade: TP53",1]],
+    luar:["Penanda tumor: AFP (yolk sac), β-hCG (koriokarsinoma), CA-125 (epitel ovarium), LDH (disgerminoma)"],
+    src:[["Robbins Basic Pathology bab genital wanita (buka per topik)","g","Robbins pathology female genital tract chapter summary"],["Osmosis: ovarian tumors","yt","Osmosis ovarian tumors germ cell"]]},
+  r26:{kat:[["Gardnerella (clue cell, Gram, MR+)",3],["Bakteri anaerob: Bacteroides, Fusobacterium, Prevotella",4],["HPV: struktur & patomekanisme",2],["Actinomyces (granul sulfur)",1]],
+    luar:["Faktor virulensi Bacteroides: kapsul (abses), enterotoksin","Kriteria Amsel untuk vaginosis bakterial"],
+    src:[["Osmosis: anaerobic bacteria","yt","Osmosis Bacteroides anaerobes"],["StatPearls: Bacterial vaginosis","sp","bacterial vaginosis Amsel criteria"]]}
+};
+function pdURL(s){ return s[1]==="u" ? s[2] : s[1]==="yt" ? yt(s[2]) : s[1]==="sp" ? "https://www.ncbi.nlm.nih.gov/books/?term="+encodeURIComponent("StatPearls "+s[2]) : "https://www.google.com/search?q="+encodeURIComponent(s[2]); }
+function pendalamanCard(lid, open){
+  const p = PENDALAMAN[lid]; if (!p) return "";
+  const lv = v => { const s = String(v); if (!s) return ""; const c = s==="4" ? "#E8F8EF;color:#127A45" : s[0]==="3" ? "#FFF3D6;color:#8A5A00" : "#EEF0FF;color:#4450A8"; return '<span class="chip" style="background:'+c.split(";")[0]+';'+c.split(";")[1]+';border:0;font-weight:700;padding:2px 8px">'+(s==="4"?"4A":s)+'</span>'; };
+  const sk = p.skdi ? '<div class="stack" style="gap:4px"><b class="small">Level SKDI</b>'+p.skdi.map(x => '<div class="row" style="gap:8px;justify-content:space-between"><span class="small">'+esc(x[0])+'</span>'+lv(x[1])+'</div>').join("")+'<span class="small muted">4A = harus tuntas sendiri (dalamin sampai dosis). 3B/3A = diagnosis + terapi awal + rujuk. 2 = diagnosis lalu rujuk.</span></div>' : '';
+  const kt = '<div class="stack" style="gap:4px"><b class="small">Sering ditanya kating</b>'+p.kat.map(x => '<div class="row" style="gap:8px;justify-content:space-between"><span class="small">'+esc(x[0])+'</span><span class="mono small muted">'+x[1]+'×</span></div>').join("")+'</div>';
+  const lr = '<div class="box key"><b class="lab">'+(p.cek ? 'Ditanya kating, tapi gak ada / kurang di PPT 2026' : 'Dalamin lebih dari PPT')+'</b><ul style="margin:0;padding-left:1.1em">'+p.luar.map(x => '<li class="small">'+esc(x)+'</li>').join("")+'</ul></div>';
+  const sr = '<div class="stack" style="gap:4px"><b class="small">Sumber pendalaman (pilih 1, maks 20 menit)</b>'+p.src.map(s => '<a class="small" href="'+esc(pdURL(s))+'" target="_blank" rel="noopener">'+(s[1]==="yt"?"▶ ":"📄 ")+esc(s[0])+' ↗</a>').join("")+'</div>';
+  return '<details class="card" style="padding:10px 12px"'+(open?' open':'')+'><summary style="cursor:pointer;font-weight:700">🔎 Pendalaman KUL ini</summary><div class="stack" style="margin-top:10px;gap:12px">'+sk+kt+lr+sr+'<span class="small muted">Hal baru dari sini? Jadikan pertanyaan & ulang besok, 3 hari, seminggu lagi.</span></div></details>';
+}
+
 const QUOTES = [
   "Anak-anak bukan orang dewasa kecil. Itu sebabnya dokter anak harus paham yang normal dulu, baru yang sakit.",
   "Satu KUL hari ini = satu pasien kecil yang nanti kamu tangani dengan lebih tenang.",
   "Bingung itu tanda otakmu lagi bikin jalan baru. Jalan baru selalu terasa berbatu di awal.",
   "Dokter yang hebat juga pernah blank di depan kasus. Bedanya, mereka latihan mikir step by step sampai jadi kebiasaan.",
-  "Nggak harus sempurna hari ini. Cukup naik satu milestone.",
+  "Nggak harus sempurna hari ini. Cukup naik satu step.",
   "Nanti ada ibu yang lega karena kamu bisa jelasin penyakit anaknya pakai bahasa sederhana. Latihan itu dimulai dari rangkuman hari ini.",
   "Capek boleh, berhenti jangan. Istirahat 10 menit, lalu lanjut satu step lagi.",
   "Sense klinis itu bukan bakat. Itu kumpulan ratusan kasus yang pernah kamu pikirkan baik-baik."
@@ -3096,7 +3209,7 @@ const MOTIVATION_LINKS = [
 ];
 
 const CHANNELS = [
-  {t:"Ninja Nerd", u:"https://www.youtube.com/@NinjaNerdOfficial", d:"Papan tulis panjang, super runut. Cocok untuk Merangkak (step 3) fisiologi & patofisiologi."},
+  {t:"Ninja Nerd", u:"https://www.youtube.com/@NinjaNerdOfficial", d:"Papan tulis panjang, super runut. Cocok untuk Step 1 (pengantar) fisiologi & patofisiologi."},
   {t:"Osmosis", u:"https://www.youtube.com/@osmosis", d:"Animasi 10 menit per penyakit. Enak buat recall cepat."},
   {t:"Armando Hasudungan", u:"https://www.youtube.com/@armandohasudungan", d:"Gambar tangan berwarna, pas buat yang visual."},
   {t:"Kenhub", u:"https://www.youtube.com/@kenhub", d:"Anatomi per lapis dengan model 3D dan label."}
@@ -3721,6 +3834,19 @@ function merge(base, inc){ const out = Object.assign(freshState(), base, inc); a
 /* KUL baru di LECTURES_DEFAULT ikut masuk ke data lama, kecuali yang pernah dihapus */
 const LEC_REV = 5;
 function addNewLectures(st){
+  /* 5 step lama (Tengkurap..Lari-lari) → 4 step: 1+3→Step 1, 2→Step 2, 4→Step 3, 5→Step 4 */
+  if (st.stepRev !== 2){
+    const mx = (a, b) => a && b ? (a > b ? a : b) : (a || b || null);
+    const mapS = o => { const n = {}; const g = k => (o||{})[k]; const x = g(1), y = g(3);
+      if (x || y) n[1] = {done: !!((x&&x.done)||(y&&y.done)), reps: Math.max((x&&x.reps)||0, (y&&y.reps)||0), last: mx(x&&x.last, y&&y.last), hist: ((x&&x.hist)||[]).concat((y&&y.hist)||[]).slice(-30)};
+      if (g(2)) n[2] = g(2); if (g(4)) n[3] = g(4); if (g(5)) n[4] = g(5); return n; };
+    Object.keys(st.steps||{}).forEach(k => { st.steps[k] = mapS(st.steps[k]); });
+    Object.keys(st.ws||{}).forEach(k => { const o = st.ws[k] || {}, nt = {}; const j = (a, b) => [a, b].filter(Boolean).join("\n"); 
+      const n1 = j(o[1]&&o[1].note, o[3]&&o[3].note); if (n1) nt[1] = {chk:{}, note:n1};
+      [[2,2],[4,3],[5,4]].forEach(m => { if (o[m[0]] && o[m[0]].note) nt[m[1]] = {chk:{}, note:o[m[0]].note}; }); st.ws[k] = nt; });
+    Object.keys(st.slides||{}).forEach(k => { const o = st.slides[k] || {}, a = o[1] && o[1].at ? o[1] : (o[2] || o[5]); st.slides[k] = a ? {2: a} : {}; });
+    st.stepRev = 2;
+  }
   if (!st.seenLec) st.seenLec = (st.lectures||[]).map(l => l.id);
   /* rev 2: KUL 9-24 disamakan dengan nomor PDF 2026 */
   if ((st.lecRev||0) < LEC_REV){
@@ -3820,13 +3946,13 @@ function caseLabel(x){ const l = lecById(x.kul); return (l ? "KUL "+l.no+" · " 
 function yt(q){ return "https://www.youtube.com/results?search_query="+encodeURIComponent(q); }
 function toast(t){ const el = document.createElement("div"); el.className="toast"; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(), 1800); }
 
-/* jadwal milestone bertingkat: Tengkurap dari tanggal KUL, tiap tahap berikutnya = tanggal tahap sebelumnya selesai (atau jadwalnya) + jeda.
+/* jadwal step bertingkat: Step 1 dari tanggal KUL, tiap tahap berikutnya = tanggal tahap sebelumnya selesai (atau jadwalnya) + jeda.
    Yang telat hanya tahap pertama yang belum selesai; tahap sesudahnya ikut bergeser. Lalu diratakan maks maxPerDay per hari. */
 /* MODE RINGAN: 3 tahap per KUL, maks 2 hal per hari, tanpa label "dikejar" */
 const LITE = [
-  {k:1, nm:"Baca & Paham", steps:[1,2,3], color:"var(--s1)", off:0, gap:0, what:"Baca rangkuman KUL ini selama 25 menit dan pahami keseluruhan PPT-nya. Tandai 1–3 hal yang bikin bingung, tanya GPT kalau perlu. Gak harus selesai sekali duduk."},
-  {k:2, nm:"Latsol", steps:[4], color:"var(--s4)", gap:2, what:"Kerjakan latsol KUL ini. Salah itu bagus, justru dari situ nempelnya."},
-  {k:3, nm:"Ulang yang salah", steps:[5], color:"var(--s5)", gap:5, what:"Review ulang materi KUL ini (rangkuman + PPT), lalu buka lagi soal yang tadi salah dan baca bagian rangkumannya."}
+  {k:1, nm:"Step 1–2 · Video & rangkuman", steps:[1,2], color:"var(--s2)", off:0, gap:0, what:"Nonton 1 video pengantar, baca rangkuman 1 kali, lalu GPT tutor ngetes kamu. Tutup, tulis yang kamu inget. Gak harus selesai sekali duduk."},
+  {k:2, nm:"Step 3 · Soal & kasus", steps:[3], color:"var(--s4)", gap:1, what:"Kerjain soal KUL ini (kating kalau udah ada, kalau belum pakai soal buatanku). Salah itu bagus. Tulis 'kenapa' buat yang salah, lalu jelasin 1 kasus keras-keras."},
+  {k:3, nm:"Step 4 · Ulang yang salah", steps:[4], color:"var(--s5)", gap:6, what:"Ulang soal yang tadi salah (kating + soalku), lalu review rangkumannya. Boleh diulang lagi 3 hari sebelum UAB."}
 ];
 function liteDone(lid, k){ return LITE[k-1].steps.every(n => stepOf(lid, n).done); }
 function liteQueue(){
@@ -3853,7 +3979,7 @@ function vBerandaLite(){
     '<p class="small muted" style="margin:0">25 menit fokus itu udah menang. Selesai satu, boleh berhenti tanpa rasa bersalah.</p><a class="btn ghost tiny" href="#nonton">Lagi jenuh? Buka Nonton &amp; Semangat</a></div></div>'+
     engHomeCard()+downloadsCard()+
     '<details class="card"><summary><b>Cara kerja mode ringan</b></summary><div class="stack" style="margin-top:10px"><div class="steps-legend">'+LITE.map(L => '<div class="ms"><div class="ms-top"><div class="dot" style="background:'+L.color+';width:26px;height:26px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800">'+L.k+'</div><b>'+L.nm+'</b></div><p>'+esc(L.what)+'</p></div>').join("")+'</div>'+
-    '<p class="small muted">Yang belum sempat gak hilang dan gak ditandai telat, otomatis antre buat besok. Rangkuman & latsol tiap KUL udah disiapin, jadi gak perlu scanning PPT dari nol.</p><div class="row"><button class="btn tiny" data-act="litetoggle">Pakai mode lengkap (5 milestone)</button></div></div></details>';
+    '<p class="small muted">Yang belum sempat gak hilang dan gak ditandai telat, otomatis antre buat besok. Rangkuman & latsol tiap KUL udah disiapin, jadi gak perlu scanning PPT dari nol.</p><div class="row"><button class="btn tiny" data-act="litetoggle">Pakai mode lengkap (4 step)</button></div></div></details>';
 }
 function vLite(){
   const {lid, lite:k} = ui.ws, l = lecById(lid), L = LITE[k-1], dn = liteDone(lid, k);
@@ -3862,12 +3988,12 @@ function vLite(){
   const pdfN = 'Rangkuman-Repro-KUL-'+l.no+'.pdf', pdf = l.block === "repro" && downloadsCard().includes('files/'+pdfN) ? '<a class="btn tiny view" data-name="'+pdfN+'" data-title="Rangkuman KUL '+l.no+'" href="files/'+pdfN+'">📄 Baca PDF rangkuman</a>' : '';
   if (!sums.length && pdf) sumBtn = pdf.replace('btn tiny view', 'btn solid view');
   let body = '';
-  if (k === 1) body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+'</div>'+
-    '<details class="card" style="padding:10px 12px"><summary style="cursor:pointer;font-weight:700">Bingung? Prompt GPT siap salin</summary><pre class="small" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:200px;overflow:auto">'+esc(promptFor(l)+"\n\nMateri: "+l.title+". Bagian yang aku bingung: ...")+'</pre></details>';
-  else if (k === 2) body = (qz.length ? '<div class="grid2" style="gap:8px">'+qz.map(quizCard).join("")+'</div>' : '<div class="empty small">Latsol KUL ini masih disiapin. Tandai selesai aja dulu, nanti muncul lagi.</div>');
-  else body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+(qz.length?'<a class="btn" href="#latsol" data-act="openquiz" data-id="'+qz[0].id+'">✏️ Latsol ulang</a>':'')+'</div>';
+  if (k === 1) { const vv = vidsOf(lid); body = '<div class="row">'+sumBtn+(vv.length?'<a class="btn tiny" href="'+esc(vv[0].u)+'" target="_blank" rel="noopener">▶ Video pengantar</a>':'')+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+'</div>'+pendalamanCard(lid)+
+    '<details class="card" style="padding:10px 12px"><summary style="cursor:pointer;font-weight:700">Prompt GPT tutor (dia yang nanya)</summary><pre class="small" id="gpl" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:200px;overflow:auto">'+esc(PROMPT_TUTOR+"\n\nMateri: "+l.title+" (PPT terlampir).")+'</pre><button class="btn tiny" data-act="copytxt" data-src="gpl">Salin</button></details>'; }
+  else if (k === 2) body = '<details class="card" style="padding:10px 12px"><summary style="cursor:pointer;font-weight:700">Prompt kasus klinis</summary><pre class="small" id="gpk" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:200px;overflow:auto">'+esc(PROMPT_KASUS+"\n\nTopik: "+l.title)+'</pre><button class="btn tiny" data-act="copytxt" data-src="gpk">Salin</button></details>'+(qz.length ? '<div class="grid2" style="gap:8px">'+qz.map(quizCard).join("")+'</div>' : '<div class="empty small">Latsol KUL ini masih disiapin. Tandai selesai aja dulu, nanti muncul lagi.</div>');
+  else body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+(qz.length?'<a class="btn" href="#latsol" data-act="openquiz" data-id="'+qz[0].id+'">✏️ Latsol ulang</a>':'')+'</div>'+pendalamanCard(lid, true);
   return '<div class="ws-back" data-act="wsclose-bg"><div class="ws" role="dialog" aria-modal="true" aria-label="'+esc(L.nm)+'">'+
-    '<div class="ws-head" style="background:'+L.color+'"><div><span class="eyebrow" style="color:rgba(255,255,255,.85)">KUL '+l.no+' · '+esc(l.title)+'</span><h2 style="color:#fff">'+L.k+'. '+esc(L.nm)+'</h2></div><button class="btn tiny" data-act="wsclose" aria-label="Tutup">✕</button></div>'+
+    '<div class="ws-head" style="background:'+L.color+'"><div><span class="eyebrow" style="color:rgba(255,255,255,.85)">KUL '+l.no+' · '+esc(l.title)+'</span><h2 style="color:#fff">'+esc(L.nm)+'</h2></div><button class="btn tiny" data-act="wsclose" aria-label="Tutup">✕</button></div>'+
     '<div class="ws-body"><p>'+esc(L.what)+'</p><div class="card stack" style="padding:12px;text-align:center"><b class="small">Timer fokus</b><div id="timerDisp" class="mono" style="font-size:2.4rem;font-weight:700">'+timerText()+'</div><div class="row" style="justify-content:center">'+[15,25].map(m => '<button class="btn tiny" data-act="timer" data-m="'+m+'">'+m+' menit</button>').join("")+'</div></div>'+body+'</div>'+
     '<div class="ws-foot">'+(dn ? '<span class="chip aqua">Selesai</span><button class="btn tiny ghost" data-act="liteundo" data-l="'+lid+'" data-k="'+k+'">Batalkan selesai</button>' : '<button class="btn pop" data-act="litedone" data-l="'+lid+'" data-k="'+k+'">Selesai ✓</button><button class="btn tiny" data-act="wsclose">Cukup dulu, lanjut nanti</button>')+'</div>'+
   '</div></div>';
@@ -4054,7 +4180,7 @@ function vBeranda(){
   const todays = sch.filter(x => x.due === t && !x.late && !stepOf(x.lid,x.n).done);
   const late = sch.filter(x => x.late).sort((a,b) => a.orig.localeCompare(b.orig) || a.n-b.n);
   const soon = sch.filter(x => x.due > t && x.due <= addDays(t,2) && !stepOf(x.lid,x.n).done);
-  const total = lecs().length*5, done = lecs().reduce((a,l) => a + STEPS.filter(s => stepOf(l.id,s.n).done).length, 0);
+  const total = lecs().length*STEPS.length, done = lecs().reduce((a,l) => a + STEPS.filter(s => stepOf(l.id,s.n).done).length, 0);
   const dl = b.uab ? diffDays(t, b.uab) : null;
   const q = QUOTES[(new Date().getDate()) % QUOTES.length];
   const tm = S.times[t];
@@ -4064,10 +4190,10 @@ function vBeranda(){
   '<div class="hello">'+
     '<div class="hello-main">'+
       '<span class="eyebrow" style="color:#CFC8F0">'+fmt(t)+' · Blok '+esc(b.name)+'</span>'+
-      '<h2>Halo, Nadia. '+(todays.length? 'Hari ini '+todays.length+' milestone menunggu.' : late.length ? 'Ayo kejar '+Math.min(late.length, S.maxPerDay||4)+' milestone hari ini.' : 'Hari ini santai, belum ada milestone wajib.')+'</h2>'+
+      '<h2>Halo, Nadia. '+(todays.length? 'Hari ini '+todays.length+' step menunggu.' : late.length ? 'Ayo kejar '+Math.min(late.length, S.maxPerDay||4)+' step hari ini.' : 'Hari ini santai, belum ada step wajib.')+'</h2>'+
       '<div class="count">'+
         (dl!=null?'<div><div class="n">'+Math.max(dl,0)+'</div><div class="l">hari ke UAB</div></div>':'')+
-        '<div><div class="n">'+done+'<span style="font-size:1rem;color:#CFC8F0">/'+total+'</span></div><div class="l">milestone selesai</div></div>'+
+        '<div><div class="n">'+done+'<span style="font-size:1rem;color:#CFC8F0">/'+total+'</span></div><div class="l">step selesai</div></div>'+
         '<div><div class="n">'+streak()+'</div><div class="l">hari beruntun</div></div>'+
       '</div>'+
       '<div class="row">'+
@@ -4082,12 +4208,12 @@ function vBeranda(){
   '</div>'+
   engHomeCard()+
   downloadsCard()+
-  '<div class="stack"><div class="row" style="justify-content:space-between"><h3>Milestone hari ini</h3><span class="small muted">'+(b.tentative?'Tanggal KUL masih perkiraan, nanti diganti jadwal asli':'')+'</span></div>'+
-    (todays.length ? todays.map(x => taskRow(x,false)).join("") : '<div class="empty">Tidak ada milestone yang jatuh tempo hari ini. Kejar yang tertunda atau latsol santai.</div>')+
+  '<div class="stack"><div class="row" style="justify-content:space-between"><h3>Step hari ini</h3><span class="small muted">'+(b.tentative?'Tanggal KUL masih perkiraan, nanti diganti jadwal asli':'')+'</span></div>'+
+    (todays.length ? todays.map(x => taskRow(x,false)).join("") : '<div class="empty">Tidak ada step yang jatuh tempo hari ini. Kejar yang tertunda atau latsol santai.</div>')+
   '</div>'+
-  (late.length ? '<details class="more card"'+(todays.length?'':' open')+'><summary>'+late.length+' milestone perlu dikejar (urut dari yang paling lama)</summary><div class="stack" style="margin-top:10px">'+late.slice(0,12).map(x => taskRow(x,true)).join("")+(late.length>12?'<p class="small muted">+'+(late.length-12)+' lainnya di menu Kuliah.</p>':'')+'</div></details>' : '')+
+  (late.length ? '<details class="more card"'+(todays.length?'':' open')+'><summary>'+late.length+' step perlu dikejar (urut dari yang paling lama)</summary><div class="stack" style="margin-top:10px">'+late.slice(0,12).map(x => taskRow(x,true)).join("")+(late.length>12?'<p class="small muted">+'+(late.length-12)+' lainnya di menu Kuliah.</p>':'')+'</div></details>' : '')+
   (soon.length ? '<div class="stack"><h3>2 hari ke depan</h3><div class="grid3">'+soon.map(x => { const l = lecById(x.lid), st = STEPS[x.n-1]; return '<div class="ms"><div class="ms-top">'+msDot(st.n)+'<b>'+esc(st.nm)+'</b></div><p>'+fmt(x.due)+' · KUL '+l.no+' '+esc(l.title)+'</p></div>'; }).join("")+'</div></div>' : '')+
-  '<div class="stack"><h3>5 milestone tiap KUL</h3><p class="muted small">Namanya diambil dari milestone tumbuh kembang bayi, biar sekalian latihan jadi Sp.A.</p><div class="steps-legend">'+STEPS.map(st => '<div class="ms"><div class="ms-top">'+msDot(st.n)+'<b>'+st.nm+'</b></div><p><i>'+st.kid+'</i></p><p>'+st.what+'</p><p class="mono" style="font-size:.72rem">'+(st.n===1?(st.off<0?"H"+st.off:st.off===0?"Hari H":"H+"+st.off)+' dari KUL':'H+'+st.gap+' setelah '+STEPS[st.n-2].nm+' selesai')+'</p></div>').join("")+'</div></div>';
+  '<div class="stack"><h3>4 step tiap KUL</h3><p class="muted small">Disusun dari riset belajar: lebih banyak nginget & latihan soal, lebih sedikit baca ulang.</p><div class="steps-legend">'+STEPS.map(st => '<div class="ms"><div class="ms-top">'+msDot(st.n)+'<b>'+st.nm+'</b></div><p><i>'+esc(st.kid)+'</i></p><p>'+st.what+'</p><p class="mono" style="font-size:.72rem">'+(st.n===1?(st.off<0?"H"+st.off:st.off===0?"Hari H":"H+"+st.off)+' dari KUL':'H+'+st.gap+' setelah '+STEPS[st.n-2].nm)+'</p></div>').join("")+'</div></div>';
 }
 function doodle(){
   return '<svg class="doodle" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="#FF4F8B"/><circle cx="100" cy="92" r="40" fill="#FFE3EE"/><circle cx="86" cy="88" r="5" fill="#241B4B"/><circle cx="114" cy="88" r="5" fill="#241B4B"/><path d="M88,106 Q100,116 112,106" stroke="#241B4B" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60,150 C60,120 140,120 140,150" stroke="#fff" stroke-width="6" fill="none"/><circle cx="140" cy="156" r="10" fill="none" stroke="#FFC83D" stroke-width="6"/></svg>';
@@ -4103,13 +4229,13 @@ function streak(){
 /* ---------- KULIAH ---------- */
 function vKuliah(){
   const b = block(); const sch = schedule(); const t = todayISO();
-  return '<div class="view-head"><span class="eyebrow">Blok '+esc(b.name)+'</span><h2>Kuliah &amp; Milestone</h2>'+(S.lite !== false ? '<p class="small"><span class="chip small">Mode ringan aktif</span> Beranda cuma nampilin maks 2 hal per hari. Daftar lengkap di bawah ini cuma buat dilihat, gak wajib.</p>' : '<p class="small"><button class="btn tiny" data-act="litetoggle">Balik ke mode ringan</button></p>')+'<p>Tiap KUL melewati 5 milestone. Klik kotak milestone untuk membuka ruang kerjanya (langkah, PPT, video, prompt GPT, timer, catatan), tekan "+1" tiap kali kamu mengulang. Tengkurap dijadwalkan dari tanggal KUL, lalu tiap milestone berikutnya dihitung dari milestone sebelumnya selesai (Duduk Manis H+3, Merangkak H+2, Berdiri H+3, Lari-lari H+7), maksimal 4 per hari.'+(S.maxPerDay||4)+' per hari.</p></div>'+
+  return '<div class="view-head"><span class="eyebrow">Blok '+esc(b.name)+'</span><h2>Kuliah &amp; Step</h2>'+(S.lite !== false ? '<p class="small"><span class="chip small">Mode ringan aktif</span> Beranda cuma nampilin maks 2 hal per hari. Daftar lengkap di bawah ini cuma buat dilihat, gak wajib.</p>' : '<p class="small"><button class="btn tiny" data-act="litetoggle">Balik ke mode ringan</button></p>')+'<p>Tiap KUL melewati 4 step. Klik kotak step untuk membuka ruang kerjanya (langkah, video, prompt GPT, timer, catatan), tekan "+1" tiap kali kamu mengulang. Step 1 dijadwalkan dari tanggal KUL (H-1), lalu tiap step berikutnya dihitung dari step sebelumnya selesai (Step 2 H+1, Step 3 H+1, Step 4 H+6), maksimal '+(S.maxPerDay||4)+' per hari.</p></div>'+
   (b.tentative ? '<div class="box key"><b class="lab">Daftar sementara</b><p>23 KUL dari PDF Minggu 1–4 yang kamu kirim. Tanggalnya perkiraan dari folder minggu dan tanggal file PDF. Kirim jadwal aslimu kalau mau dipaskan, atau edit sendiri di tiap kartu.</p></div>' : '')+
-  '<div class="card"><details class="more"><summary>Atur blok, tanggal UAB, dan batas milestone per hari</summary><div class="form" style="margin-top:10px">'+
+  '<div class="card"><details class="more"><summary>Atur blok, tanggal UAB, dan batas step per hari</summary><div class="form" style="margin-top:10px">'+
     '<label>Nama blok<input id="bName" value="'+esc(b.name)+'"></label>'+
     '<label>Mulai blok<input type="date" id="bStart" value="'+esc(b.start||"")+'"></label>'+
     '<label>Hari pertama UAB<input type="date" id="bUab" value="'+esc(b.uab||"")+'"></label>'+
-    '<label>Maks milestone per hari<input type="number" min="2" max="10" id="maxDay" value="'+(S.maxPerDay||4)+'"></label>'+
+    '<label>Maks step per hari<input type="number" min="2" max="10" id="maxDay" value="'+(S.maxPerDay||4)+'"></label>'+
   '</div><div class="row" style="margin-top:10px"><button class="btn solid tiny" data-act="saveblock">Simpan</button></div></details></div>'+
   '<div class="stack">'+lecs().map(l => lecCard(l, sch, t)).join("")+'</div>'+
   '<div class="card"><h3>Tambah KUL</h3><div class="form" style="margin-top:10px">'+
@@ -4127,7 +4253,7 @@ function lecCard(l, sch, t){
       '</div></div>'+
     '<div class="stepbar">'+STEPS.map(st => { const v = stepOf(l.id, st.n); const it = sch.find(x => x.lid===l.id && x.n===st.n)||{}; const due = it.due; const late = !!it.late;
       return '<div class="stp'+(v.done?' done':'')+'" style="'+(v.done?'background:'+st.color:'')+(late?';border-color:#F6C3C5':'')+'">'+
-        '<button style="all:unset;cursor:pointer;display:grid;gap:2px" data-act="ws" data-l="'+l.id+'" data-n="'+st.n+'" aria-pressed="'+v.done+'" title="'+esc(st.what)+'"><span class="nm">'+st.n+'. '+st.nm+'</span><span class="meta">'+(v.done?'✓ '+(v.last?fmt(v.last):''):(due?(late?'telat · ':'')+fmt(due):'—'))+'</span></button>'+
+        '<button style="all:unset;cursor:pointer;display:grid;gap:2px" data-act="ws" data-l="'+l.id+'" data-n="'+st.n+'" aria-pressed="'+v.done+'" title="'+esc(st.what)+'"><span class="nm">'+st.nm+'</span><span class="meta">'+(v.done?'✓ '+(v.last?fmt(v.last):''):(due?(late?'telat · ':'')+fmt(due):'—'))+'</span></button>'+
         '<div class="stp-actions"><button class="btn tiny ghost" style="'+(v.done?'color:#fff;border-color:rgba(255,255,255,.6)':'')+'" data-act="rep" data-l="'+l.id+'" data-n="'+st.n+'" title="Tandai sudah diulang sekali lagi">+1</button><span class="meta">'+(v.reps?'diulang '+v.reps+'×':'')+'</span></div></div>'; }).join("")+'</div>'+
     slideRow(l)+
     '<div class="row" style="justify-content:space-between"><div class="conf"><span class="small muted">Seberapa paham?</span>'+[1,2,3,4,5].map(n => '<button class="'+(c===n?'on':'')+'" data-act="conf" data-l="'+l.id+'" data-v="'+n+'" aria-label="Paham '+n+' dari 5">'+n+'</button>').join("")+'</div>'+
@@ -4143,16 +4269,16 @@ function lecCard(l, sch, t){
 }
 
 function slideOf(lid, n){ return ((S.slides||{})[lid]||{})[n] || {}; }
-function slideHint(lid, n){ if (![1,2,5].includes(n)) return ""; const b = slideOf(lid, n); return b.at ? ' · lanjut dari slide '+(+b.at+1)+(b.total?'/'+b.total:'') : ''; }
+function slideHint(lid, n){ if (n !== 2) return ""; const b = slideOf(lid, n); return b.at ? ' · lanjut dari slide '+(+b.at+1)+(b.total?'/'+b.total:'') : ''; }
 function slideRow(l){
-  const rows = [1,2,5].map(n => { const st = STEPS[n-1], b = slideOf(l.id, n); const p = b.total ? Math.min(100, Math.round((b.at||0)/b.total*100)) : 0;
+  const rows = [2].map(n => { const st = STEPS[n-1], b = slideOf(l.id, n); const p = b.total ? Math.min(100, Math.round((b.at||0)/b.total*100)) : 0;
     return '<div class="row" style="gap:6px"><span class="dot" style="background:'+st.color+';width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:.72rem;font-family:var(--f-mono)">'+n+'</span><span class="small" style="min-width:86px">'+st.nm+'</span><span class="small muted">sampai slide</span><input type="number" min="0" inputmode="numeric" style="width:70px;padding:4px 6px" data-slide="at" data-l="'+l.id+'" data-n="'+n+'" value="'+(b.at||"")+'" aria-label="Slide terakhir '+st.nm+'"><span class="small muted">dari</span><input type="number" min="1" inputmode="numeric" style="width:70px;padding:4px 6px" data-slide="total" data-l="'+l.id+'" data-n="'+n+'" value="'+(b.total||"")+'" aria-label="Total slide"><div class="meter" style="flex:1;min-width:60px"><i style="width:'+p+'%;background:'+st.color+'"></i></div><span class="mono small">'+(b.total?p+'%':'')+'</span></div>'; }).join("");
-  const any = [1,2,5].some(n => slideOf(l.id,n).at);
+  const any = [2].some(n => slideOf(l.id,n).at);
   return '<details class="more"'+(any?' open':'')+'><summary>Penanda slide (biar bisa lanjut dari terakhir baca)</summary><div class="stack" style="gap:6px;margin-top:8px">'+rows+'</div></details>';
 }
 
 /* ============================================================
-   RUANG KERJA MILESTONE (terbuka saat milestone diklik)
+   RUANG KERJA MILESTONE (terbuka saat step diklik)
    ============================================================ */
 const VIDEOS = {
   k1:[{t:"Genus Neisseria (morfologi, biakan, biokimia)", id:"edB-Gtu0h1Q"},{t:"Neisseria meningitidis vs Neisseria gonorrhoeae", id:"RWxwO9azuGM"},{t:"Pseudomonas aeruginosa: bacteriology, nosocomial transmission & treatment", id:"gmyDiKUJOjs"},{t:"Acinetobacter baumannii: structure, culture media, biochemical tests", id:"hj6qIpIh-aY"},{t:"Spirochetes microbiology (animasi)", id:"W70l5UE6Om4"},{t:"Treponema pallidum microbiology", id:"-6PXWbGIo0w"},{t:"Leptospirosis: microbiology, diagnosis, treatment & prevention", id:"2-JEDI7Cfgw"},{t:"Borrelia: the tick-borne spirochete", id:"0q2aSsQMFek"}],
@@ -4169,17 +4295,16 @@ function wsData(lid, n){ S.ws = S.ws||{}; S.ws[lid] = S.ws[lid]||{}; S.ws[lid][n
 function wsPeek(lid, n){ return ((S.ws||{})[lid]||{})[n] || {chk:{}, note:""}; }
 
 const WS_TASKS = {
-  1:["Lihat sekilas semua slide","Tandai yang bingung","Tanya GPT yang bingung","Pahami keseluruhan PPT"],
-  2:["Baca sampai paham","Tutup, tulis ulang sendiri","Cocokkan, lengkapi"],
-  3:["Tonton 1 video","Jelaskan ulang 2 menit","Cek ke rangkuman"],
-  4:["Kerjakan 20 soal","Baca pembahasan","Catat jebakan"],
-  5:["Baca bagian Ringkas & Jebakan","Ulang soal yang salah","Nilai pahammu (1–5)","Review ulang semua materi"]
+  1:["Nonton 1 video","Lihat judul-judul slide"],
+  2:["Baca rangkuman 1 kali","GPT tutor ngetes kamu","Tutup, tulis yang kamu inget","Cocokkan, lengkapi"],
+  3:["Kerjakan soal (kating / soalku)","Tulis 'kenapa' yang salah","Jelasin 1 kasus keras-keras"],
+  4:["Ulang soal yang salah","Review rangkuman","Nilai pahammu (1–5)","3 hari sebelum UAB: ulang lagi"]
 };
 function wsHint(l, n){
-  if (l.block === "repro") return n === 1 ? (discOf(l) === "radiologi" ? "mis. kenapa usia kehamilan trimester 1 paling akurat dari CRL?" : "mis. kenapa solusio plasenta nyeri tapi plasenta previa tidak?") : n === 4 ? "mis. tertukar abortus insipiens vs inkomplet" : WS_NOTE[n][1];
+  if (l.block === "repro") return n === 1 ? (discOf(l) === "radiologi" ? "mis. kenapa usia kehamilan trimester 1 paling akurat dari CRL?" : "mis. kenapa solusio plasenta nyeri tapi plasenta previa tidak?") : n === 3 ? "mis. tertukar abortus insipiens vs inkomplet" : WS_NOTE[n][1];
   return n === 1 ? DISC[discOf(l)].note : WS_NOTE[n][1];
 }
-const WS_NOTE = {1:["Yang masih bikin bingung","mis. kenapa nitrit positif cuma di bakteri gram negatif?"], 2:["Yang terlewat saat close book","mis. lupa urutan pemeriksaan"], 3:["Recall tanpa lihat catatan","Tulis sebisanya dulu, jangan buka apa-apa…"], 4:["Jebakan yang bikin aku salah","mis. tertukar podosin vs nefrin"], 5:["Catatan terakhir sebelum UAB","Hal yang masih harus diulang besok…"]};
+const WS_NOTE = {1:["Yang bikin penasaran","mis. kenapa nitrit positif cuma di bakteri gram negatif?"], 2:["Yang terlewat saat close book","mis. lupa urutan pemeriksaan"], 3:["Jebakan yang bikin aku salah","mis. tertukar podosin vs nefrin"], 4:["Catatan terakhir sebelum UAB","Hal yang masih harus diulang besok…"]};
 
 const PROMPT_TENGKURAP = "Aku akan mengirimkan PPT kedokteran yang belum kupelajari. Jadilah pengajar yang membimbingku dari nol hingga benar-benar paham, bukan sekadar menghafal.\n\nBaca dan analisis seluruh PPT terlebih dahulu, termasuk teks, tabel, gambar, diagram, algoritma, dan kasus klinis. Sebelum menjelaskan, pelajari guideline nasional atau internasional resmi dan jurnal ilmiah kredibel yang relevan. Jangan gunakan artikel abal-abal. Cantumkan sumber dan tahun, jangan mengarang referensi, serta jelaskan jika isi PPT berbeda dari bukti atau guideline terbaru.\n\nWAJIB menggunakan BAHASA BAYI, tetapi pembahasannya harus mendalam, bukan superficial! Jelaskan seolah-olah aku baru pertama kali mempelajari materi tersebut. Setiap istilah ilmiah dan singkatan harus dijelaskan artinya. Gunakan analogi sederhana, tetapi tetap uraikan mekanisme ilmiah sebenarnya sampai tingkat seluler dan molekuler jika relevan.\n\nJelaskan fisiologi normal terlebih dahulu, kemudian patofisiologi secara runtut: pemicu → molekul/reseptor/enzim → jalur sinyal → respons sel → perubahan jaringan atau organ → gejala klinis. Terangkan mengapa dan bagaimana setiap tahap terjadi, bukan hanya menyebutkan fakta.\n\nBahas setiap penyakit dan mikroorganisme satu per satu dengan struktur: definisi, epidemiologi, etiologi, klasifikasi, faktor risiko, patofisiologi, manifestasi klinis (beserta alasannya), alur penegakan diagnosis, diagnosis banding, pemeriksaan penunjang, tatalaksana farmakologis dan non-farmakologis berdasarkan guideline, KIE, pencegahan, komplikasi, serta contoh klinis sesuai relevansi. Subjudul ditulis sebagai judul biasa, bukan dalam bentuk pertanyaan.\n\nJelaskan SEMUA gambar, tabel, diagram, dan algoritma dalam PPT, termasuk arti setiap bagian, cara membacanya, mekanisme yang ditunjukkan, dan relevansi klinisnya. Jangan melewatkan gambar hanya karena keterangannya sedikit.\n\nGunakan penomoran hierarkis yang konsisten (1., 1.1., 1.1.1., dst.), mulai dari konsep paling dasar. Setiap penyakit memiliki penomoran baru sesuai struktur pembahasan. Jika berlanjut di chat lain, teruskan nomor terakhir yang relevan tanpa mengulang atau melompat.\n\nJangan membahas terlalu banyak slide sekaligus. Ajarkan sedikit demi sedikit dengan banyak pergantian baris, bukan paragraf panjang. Tambahkan tips menghafal, analogi, contoh, dan jebakan ujian bila relevan.\n\nSetelah satu subbab selesai, berikan 3–5 poin inti dan 3–5 pertanyaan untuk menguji pemahamanku. Jangan berikan kunci jawaban sebelum aku menjawab. Koreksi kesalahanku dan jelaskan ulang dengan cara berbeda jika aku belum paham. Tunggu sampai aku memahami bagian tersebut sebelum melanjutkan.\n\nPrioritas utama: bahasa sesederhana mungkin, penjelasan sedalam yang diperlukan, akurat secara ilmiah, bertahap, dan tidak melewatkan materi penting.";
 /* Jenis ilmu tiap KUL: menentukan struktur rangkuman, prompt GPT, kotak close book, dan pertanyaan recall */
@@ -4242,10 +4367,13 @@ function promptFor(l){
   const d = DISC[discOf(l)]; if (discOf(l) === "penyakit") return PROMPT_TENGKURAP;
   return PROMPT_TENGKURAP.replace("Bahas setiap penyakit dan mikroorganisme satu per satu dengan struktur: definisi, epidemiologi, etiologi, klasifikasi, faktor risiko, patofisiologi, manifestasi klinis (beserta alasannya), alur penegakan diagnosis, diagnosis banding, pemeriksaan penunjang, tatalaksana farmakologis dan non-farmakologis berdasarkan guideline, KIE, pencegahan, komplikasi, serta contoh klinis sesuai relevansi. Subjudul ditulis sebagai judul biasa, bukan dalam bentuk pertanyaan.", "Ini materi " + d.nm.toUpperCase() + ", jadi fokus ke ilmu " + d.nm + ", bukan langsung ke penyakitnya. Bahas " + d.unit + " satu per satu dengan struktur: " + d.st.map((x,i) => (i+1)+") "+x).join("; ") + ". Penyakit/klinis hanya dibahas sejauh dibutuhkan ilmu ini. Subjudul ditulis sebagai judul biasa, bukan dalam bentuk pertanyaan.");
 }
+const PROMPT_TUTOR = "Kamu tutor kedokteranku. Ini PPT kuliahku. Jangan jelasin dulu. Tanya aku 1 pertanyaan per bagian, urut dari slide awal sampai akhir, campur pertanyaan \"kenapa\" dan kasus singkat. Tunggu jawabanku. Kalau aku benar, lanjut. Kalau salah atau aku jawab \"gak tau\", baru jelasin singkat pakai bahasa yang gampang, lalu tanya ulang bagian itu 2-3 pertanyaan kemudian. Di akhir, kasih daftar bagian yang aku salah.";
+const PROMPT_KASUS = "Kasih aku 1 kasus klinis singkat (vignette ala UAB) dari topik ini, tanpa jawabannya. Tunggu aku jawab dulu: diagnosis kerja, alasannya, pemeriksaan penunjang, dan terapi. Setelah itu koreksi jawabanku step by step, tunjukkan clue yang aku lewatin, dan jelaskan kenapa diagnosis banding lain salah. Lalu kasih 1 kasus baru yang mirip tapi jawabannya beda.";
 function gptPrompts(l){
   return [
-    ["Prompt utama Tengkurap (bimbing dari nol)", promptFor(l) + "\n\nMateri: " + l.title + " (PPT terlampir). Mulai dari slide " + ((slideOf(l.id,1).at||0)+1) + "."],
+    ["GPT tutor: dia yang nanya, kamu yang jawab", PROMPT_TUTOR + "\n\nMateri: " + l.title + " (PPT terlampir). Mulai dari slide " + ((slideOf(l.id,2).at||0)+1) + "."],
     ["Lanjut di chat baru", "Lanjutkan bimbingan materi \"" + l.title + "\" dengan aturan yang sama seperti sebelumnya. Terakhir kita sampai nomor [TULIS NOMOR TERAKHIR] dan slide " + (slideOf(l.id,1).at||"[NOMOR SLIDE]") + ". Teruskan penomoran tanpa mengulang atau melompat."],
+    ["Kalau masih bingung banget: jelasin dari nol", promptFor(l) + "\n\nMateri: " + l.title + " (PPT terlampir)."],
     ["Aku masih bingung", "Aku masih bingung di bagian ini: [TULIS BAGIAN YANG BINGUNG]. Jelaskan ulang dengan cara berbeda: pakai analogi sehari-hari dulu, lalu versi medisnya sampai tingkat sel/molekul, lalu beri 3 pertanyaan cek pemahaman tanpa kunci jawaban."]
   ];
 }
@@ -4261,42 +4389,41 @@ function vWS(){
   let body = "";
   const sumBtn = sums.length ? '<a class="btn tiny" href="#rangkuman" data-act="opensum" data-id="'+sums[0].id+'">Buka rangkuman</a>' : '<span class="chip">Rangkuman KUL ini menyusul</span>';
   const pptBtn = l.ppt ? '<a class="btn tiny solid" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">Buka PPT ↗</a>' : '<span class="row" style="gap:6px"><input id="wsPpt" placeholder="Tempel link PPT (Drive)" style="width:220px"><button class="btn tiny" data-act="wsppt">Simpan</button></span>';
-  const slideBox = '<div class="card stack" style="padding:12px"><b class="small">Penanda slide</b>'+slideRowsFor(l, [n].filter(x => [1,2,5].includes(x)).length ? [n] : [1])+'</div>';
+  const slideBox = '<div class="card stack" style="padding:12px"><b class="small">Penanda slide</b>'+slideRowsFor(l, [2])+'</div>';
   if (n === 1) {
-    body = '<div class="row">'+pptBtn+'</div>'+slideBox+
-      '<div class="card stack" style="padding:12px"><b class="small">Kode warna coret-coret</b><div class="row">'+[["#FFD84D","Definisi & istilah"],["#FF8FB1","Mekanisme / patofisiologi"],["#8FA2FF","Diagnosis & pemeriksaan"],["#5ED3B6","Terapi & dosis"]].map(c => '<span class="chip" style="border-color:'+c[0]+'"><span style="width:12px;height:12px;border-radius:3px;background:'+c[0]+';display:inline-block"></span>'+c[1]+'</span>').join("")+'</div></div>'+
-      '<div class="stack"><b>Prompt GPT siap pakai</b>'+gptPrompts(l).map((p,i) => '<details class="card" style="padding:10px 12px"'+(i===0?' open':'')+'><summary style="cursor:pointer;font-weight:700">'+esc(p[0])+'</summary><pre class="small" id="gp'+i+'" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:240px;overflow:auto">'+esc(p[1])+'</pre><button class="btn tiny" data-act="copytxt" data-src="gp'+i+'">Salin</button></details>').join("")+'</div>';
-  } else if (n === 2) {
-    body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+'</div>'+slideBox+
-      '<div class="card stack" style="padding:12px;text-align:center"><b class="small">Timer close book</b><div id="timerDisp" class="mono" style="font-size:2.4rem;font-weight:700">'+timerText()+'</div><div class="row" style="justify-content:center">'+[15,25,40].map(m => '<button class="btn tiny" data-act="timer" data-m="'+m+'">'+m+' menit</button>').join("")+'<button class="btn tiny ghost" data-act="timerstop">Stop</button></div></div>'+
-      '<div class="stack"><b>Tulis di buku pakai 4 kotak ini</b><span class="small muted">Disesuaikan untuk ilmu '+DISC[discOf(l)].nm+'.</span><div class="grid2" style="gap:8px">'+DISC[discOf(l)].box.map((b,i) => [b[0], b[1], ["var(--peri-soft)","var(--pop-soft)","var(--sun-soft)","var(--aqua-soft)"][i]]).map(b => '<div class="box" style="background:'+b[2]+'"><b>'+b[0]+'</b><span class="small muted">'+b[1]+'</span></div>').join("")+'</div></div>';
-  } else if (n === 3) {
     const vids = vidsOf(lid); const w = ((S.vidW||{})[lid])||{};
-    body = '<div class="stack"><b>Video untuk KUL ini</b>'+(vids.length ? vids.map(x => '<div class="task" style="grid-template-columns:auto 1fr auto"><a href="'+esc(x.u)+'" target="_blank" rel="noopener" class="dot" style="background:#FF4F8B;text-decoration:none" aria-label="Putar">▶</a><div class="t"><a href="'+esc(x.u)+'" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none;display:block">'+esc(x.t)+'</a><span>YouTube ↗'+(x.mine!=null?' · tambahanmu':'')+' · <a href="'+yt(x.t)+'" target="_blank" rel="noopener">tidak bisa dibuka? cari judulnya</a></span></div><button class="btn tiny '+(w[x.key]?'pop':'')+'" data-act="vidw" data-l="'+lid+'" data-k="'+x.key+'">'+(w[x.key]?'✓ Ditonton':'Sudah?')+'</button></div>').join("") : '<div class="empty">Belum ada video. Tambahkan di bawah.</div>')+
+    body = '<div class="row">'+pptBtn+'</div><div class="stack"><b>Video pengantar (pilih 1, ±15 menit)</b>'+(vids.length ? vids.map(x => '<div class="task" style="grid-template-columns:auto 1fr auto"><a href="'+esc(x.u)+'" target="_blank" rel="noopener" class="dot" style="background:#FF4F8B;text-decoration:none" aria-label="Putar">▶</a><div class="t"><a href="'+esc(x.u)+'" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:none;display:block">'+esc(x.t)+'</a><span>YouTube ↗'+(x.mine!=null?' · tambahanmu':'')+' · <a href="'+yt(x.t)+'" target="_blank" rel="noopener">tidak bisa dibuka? cari judulnya</a></span></div><button class="btn tiny '+(w[x.key]?'pop':'')+'" data-act="vidw" data-l="'+lid+'" data-k="'+x.key+'">'+(w[x.key]?'✓ Ditonton':'Sudah?')+'</button></div>').join("") : '<div class="empty">Belum ada video. Tambahkan di bawah.</div>')+
       '<div class="row"><input id="myVidT" placeholder="Judul video" style="flex:1;min-width:140px"><input id="myVidU" placeholder="https://youtu.be/…" style="flex:1;min-width:140px"><button class="btn tiny" data-act="addvid" data-l="'+lid+'">Tambah video</button></div>'+
       '<p class="small muted">Mau cari yang lain? <a href="'+yt("Ninja Nerd "+enOf(l))+'" target="_blank" rel="noopener">Ninja Nerd</a> · <a href="'+yt("Osmosis "+enOf(l))+'" target="_blank" rel="noopener">Osmosis</a> · <a href="'+yt(l.title+" kuliah kedokteran")+'" target="_blank" rel="noopener">Bahasa Indonesia</a></p></div>'+
-      '<div class="box key"><b class="lab">Pertanyaan recall (jawab dengan suara)</b><ul style="margin:0;padding-left:1.1em">'+DISC[discOf(l)].rc.map(x => '<li>'+esc(x)+'</li>').join("")+''+(wsPeek(lid,1).note?'<li>Dulu kamu bingung: <i>'+esc(wsPeek(lid,1).note.slice(0,160))+'</i>. Sudah bisa jelaskan?</li>':'')+'</ul></div>';
-  } else if (n === 4) {
+      '<p class="small muted">Lalu lihat judul-judul slide aja. Belum perlu paham semua.</p>';
+  } else if (n === 2) {
+    body = '<div class="row">'+sumBtn+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+'</div>'+pendalamanCard(lid)+slideBox+
+      '<div class="card stack" style="padding:12px;text-align:center"><b class="small">Timer close book</b><div id="timerDisp" class="mono" style="font-size:2.4rem;font-weight:700">'+timerText()+'</div><div class="row" style="justify-content:center">'+[15,25,40].map(m => '<button class="btn tiny" data-act="timer" data-m="'+m+'">'+m+' menit</button>').join("")+'<button class="btn tiny ghost" data-act="timerstop">Stop</button></div></div>'+
+      '<div class="stack"><b>Tulis di buku pakai 4 kotak ini</b><span class="small muted">Disesuaikan untuk ilmu '+DISC[discOf(l)].nm+'.</span><div class="grid2" style="gap:8px">'+DISC[discOf(l)].box.map((b,i) => [b[0], b[1], ["var(--peri-soft)","var(--pop-soft)","var(--sun-soft)","var(--aqua-soft)"][i]]).map(b => '<div class="box" style="background:'+b[2]+'"><b>'+b[0]+'</b><span class="small muted">'+b[1]+'</span></div>').join("")+'</div></div>'+
+      '<div class="stack"><b>GPT tutor (dia yang nanya, kamu yang jawab)</b>'+gptPrompts(l).map((p,i) => '<details class="card" style="padding:10px 12px"'+(i===0?' open':'')+'><summary style="cursor:pointer;font-weight:700">'+esc(p[0])+'</summary><pre class="small" id="gp'+i+'" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:240px;overflow:auto">'+esc(p[1])+'</pre><button class="btn tiny" data-act="copytxt" data-src="gp'+i+'">Salin</button></details>').join("")+'</div>';
+  } else if (n === 3) {
     const kat = qz.filter(q => q.source === "kating"), mine = qz.filter(q => q.source !== "kating"), umum = blockQuizzes().filter(q => !q.lecture && q.source !== "kating");
-    body = '<div class="stack"><b>1. Soal UAB kakak tingkat</b>'+(kat.length ? '<div class="grid2" style="gap:8px">'+kat.map(quizCard).join("")+'</div>' : '<div class="empty small">Belum ada soal kating untuk KUL ini. Kirim filenya, nanti aku pilah ke sini.</div>')+'</div>'+
+    body = '<div class="stack"><b>1. Soal UAB kakak tingkat</b>'+(kat.length ? '<div class="grid2" style="gap:8px">'+kat.map(quizCard).join("")+'</div>' : '<div class="empty small">Belum ada soal kating untuk KUL ini (biasanya baru dibagi ±H-14 UAB). Kerjain soal buatanku dulu, kating nyusul.</div>')+'</div>'+
       '<div class="stack"><b>2. Soal latihan UAB (buatanku)</b>'+(mine.length ? '<div class="grid2" style="gap:8px">'+mine.map(quizCard).join("")+'</div>' : '<div class="empty small">20 soal KUL ini sedang aku buat dari PPT-mu.</div>')+
       (umum.length ? '<span class="small muted">Set umum (dasar anat-fisio):</span><div class="grid2" style="gap:8px">'+umum.map(quizCard).join("")+'</div>' : '')+
       '</div><div class="stack">'+
-      '<details class="card" style="padding:10px 12px"><summary style="cursor:pointer;font-weight:700">Prompt soal untuk KUL ini</summary><pre class="small" id="gpq" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:200px;overflow:auto">'+esc(PROMPT_SOAL.replace("[MASUKKAN MATERI DI SINI]", l.title+" (lampirkan PPT)"))+'</pre><button class="btn tiny" data-act="copytxt" data-src="gpq">Salin</button></details></div>';
+      '<details class="card" style="padding:10px 12px"><summary style="cursor:pointer;font-weight:700">Prompt soal untuk KUL ini</summary><pre class="small" id="gpq" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:200px;overflow:auto">'+esc(PROMPT_SOAL.replace("[MASUKKAN MATERI DI SINI]", l.title+" (lampirkan PPT)"))+'</pre><button class="btn tiny" data-act="copytxt" data-src="gpq">Salin</button></details></div>'+
+      '<div class="box key"><b class="lab">Jelasin keras-keras tanpa lihat catatan</b><ul style="margin:0;padding-left:1.1em">'+DISC[discOf(l)].rc.map(x => '<li>'+esc(x)+'</li>').join("")+''+(wsPeek(lid,1).note?'<li>Dulu kamu penasaran: <i>'+esc(wsPeek(lid,1).note.slice(0,160))+'</i>. Sudah bisa jelaskan?</li>':'')+'</ul></div>'+
+      '<details class="card" style="padding:10px 12px"><summary style="cursor:pointer;font-weight:700">Prompt kasus klinis (GPT bikin kasus, kamu jawab)</summary><pre class="small" id="gpk" style="white-space:pre-wrap;margin:8px 0;background:var(--soft);padding:10px;border-radius:8px;max-height:200px;overflow:auto">'+esc(PROMPT_KASUS+"\n\nTopik: "+l.title)+'</pre><button class="btn tiny" data-act="copytxt" data-src="gpk">Salin</button></details>';
   } else {
-    const notes = [[1,"Dulu bingung"],[2,"Terlewat saat close book"],[3,"Recall"],[4,"Jebakan"]].map(x => [x[1], wsPeek(lid,x[0]).note]).filter(x => x[1]);
-    body = '<div class="row">'+sumBtn+(qz.length?'<a class="btn tiny" href="#latsol" data-act="openquiz" data-id="'+qz[0].id+'">Latsol ulang</a>':'')+'</div>'+slideBox+
-      '<div class="stack"><b>Catatanmu dari milestone sebelumnya</b>'+(notes.length ? notes.map(x => '<div class="box" style="background:var(--soft)"><b class="lab">'+x[0]+'</b><p class="small" style="white-space:pre-line">'+esc(x[1])+'</p></div>').join("") : '<div class="empty small">Belum ada catatan. Isi kotak catatan di tiap milestone supaya terkumpul di sini.</div>')+'</div>'+
+    const notes = [[1,"Penasaran"],[2,"Terlewat saat close book"],[3,"Jebakan"]].map(x => [x[1], wsPeek(lid,x[0]).note]).filter(x => x[1]);
+    body = '<div class="row">'+sumBtn+(qz.length?'<a class="btn tiny" href="#latsol" data-act="openquiz" data-id="'+qz[0].id+'">Latsol ulang</a>':'')+'</div>'+pendalamanCard(lid, true)+
+      '<div class="stack"><b>Catatanmu dari step sebelumnya</b>'+(notes.length ? notes.map(x => '<div class="box" style="background:var(--soft)"><b class="lab">'+x[0]+'</b><p class="small" style="white-space:pre-line">'+esc(x[1])+'</p></div>').join("") : '<div class="empty small">Belum ada catatan. Isi kotak catatan di tiap step supaya terkumpul di sini.</div>')+'</div>'+
       '<div class="conf"><span class="small muted">Seberapa paham sekarang?</span>'+[1,2,3,4,5].map(k => '<button class="'+((S.conf[lid]||0)===k?'on':'')+'" data-act="conf" data-l="'+lid+'" data-v="'+k+'">'+k+'</button>').join("")+'</div>';
   }
   return '<div class="ws-back" data-act="wsclose-bg"><div class="ws" role="dialog" aria-modal="true" aria-label="'+esc(st.nm)+'">'+
-    '<div class="ws-head" style="background:'+st.color+'"><div><span class="eyebrow" style="color:rgba(255,255,255,.85)">KUL '+l.no+' · '+esc(l.title)+' · '+DISC[discOf(l)].nm+'</span><h2 style="color:#fff">'+st.n+'. '+st.nm+'</h2><span class="small" style="color:rgba(255,255,255,.9)"><i>'+st.kid+'</i> · '+(v.done?'selesai '+fmt(v.last):it.due?'jadwal '+fmt(it.due)+(it.late?' (dikejar)':''):'')+'</span></div><button class="btn tiny" style="background:#fff;border-color:#fff" data-act="wsclose">Tutup ✕</button></div>'+
+    '<div class="ws-head" style="background:'+st.color+'"><div><span class="eyebrow" style="color:rgba(255,255,255,.85)">KUL '+l.no+' · '+esc(l.title)+' · '+DISC[discOf(l)].nm+'</span><h2 style="color:#fff">'+st.nm+'</h2><span class="small" style="color:rgba(255,255,255,.9)"><i>'+esc(st.kid)+'</i> · '+(v.done?'selesai '+fmt(v.last):it.due?'jadwal '+fmt(it.due)+(it.late?' (dikejar)':''):'')+'</span></div><button class="btn tiny" style="background:#fff;border-color:#fff" data-act="wsclose">Tutup ✕</button></div>'+
     '<div class="ws-body"><p>'+esc(st.what)+'</p>'+
       '<div class="stack" style="gap:6px"><div class="row" style="justify-content:space-between"><b>Langkah</b><span class="mono small">'+doneCount+'/'+tasks.length+'</span></div>'+tasks.map((t,i) => '<label class="layer" style="grid-template-columns:auto 1fr;cursor:pointer"><input type="checkbox" data-wschk="'+i+'" '+(d.chk[i]?'checked':'')+' style="width:20px;height:20px;accent-color:'+st.color+'"><span>'+esc(t)+'</span></label>').join("")+'</div>'+
       body+
       '<div class="stack" style="gap:6px"><label for="wsNote"><b>'+WS_NOTE[n][0]+'</b></label><textarea id="wsNote" data-wsnote="1" placeholder="'+esc(wsHint(l, n))+'">'+esc(d.note||"")+'</textarea></div>'+
     '</div>'+
-    '<div class="ws-foot">'+(v.done ? '<span class="chip aqua">Selesai'+(v.reps?' · diulang '+v.reps+'×':'')+'</span><button class="btn tiny" data-act="rep" data-l="'+lid+'" data-n="'+n+'">Ulang lagi +1</button><button class="btn tiny ghost" data-act="wsundo">Batalkan selesai</button>' : '<button class="btn pop" data-act="wsdone">Milestone '+st.nm+' selesai</button>'+(doneCount<tasks.length?'<span class="small muted">'+(tasks.length-doneCount)+' langkah belum dicentang</span>':''))+(n<5?'<button class="btn tiny ghost" data-act="wsnext">Lanjut ke '+STEPS[n].nm+' →</button>':'')+'</div>'+
+    '<div class="ws-foot">'+(v.done ? '<span class="chip aqua">Selesai'+(v.reps?' · diulang '+v.reps+'×':'')+'</span><button class="btn tiny" data-act="rep" data-l="'+lid+'" data-n="'+n+'">Ulang lagi +1</button><button class="btn tiny ghost" data-act="wsundo">Batalkan selesai</button>' : '<button class="btn pop" data-act="wsdone">Step '+st.nm+' selesai</button>'+(doneCount<tasks.length?'<span class="small muted">'+(tasks.length-doneCount)+' langkah belum dicentang</span>':''))+(n<STEPS.length?'<button class="btn tiny ghost" data-act="wsnext">Lanjut ke '+STEPS[n].nm+' →</button>':'')+'</div>'+
   '</div></div>';
 }
 function slideRowsFor(l, ns){ return ns.map(n => { const st = STEPS[n-1], b = slideOf(l.id, n); const p = b.total ? Math.min(100, Math.round((b.at||0)/b.total*100)) : 0;
@@ -4746,7 +4873,7 @@ function vRangkuman(){
     downloadsCard()+
     '<div class="grid3">'+list.map(s => { return '<button class="card" style="text-align:left;display:grid;gap:6px;align-content:start" data-act="opensum" data-id="'+s.id+'"><span class="eyebrow">'+(kNo(s)!=null?'Rangkuman KUL '+kNo(s):'Rangkuman umum')+'</span><h3>'+esc(s.title)+'</h3><span class="small muted">'+(s.sections||[]).length+' bagian · '+Object.keys(s.glossary||{}).length+' istilah · '+(s.refs||[]).length+' referensi</span></button>'; }).join("")+
     '<div class="card flat" style="border-style:dashed;display:grid;gap:6px"><h3>Rangkuman lainnya</h3><p class="small muted">Kirim PPT tiap KUL ke aku di chat. Rangkumannya akan muncul di sini otomatis, tanpa perlu buka file lain.</p></div></div>'+
-    '<div class="stack"><h3>Pilih KUL, langsung buka milestone-nya</h3><p class="small muted">Tengkurap untuk baca PPT + prompt GPT, Duduk Manis untuk close book, Lari-lari untuk mengulang.</p>'+kulGrid([1,2,5], l => { const n = list.filter(x => x.lecture===l.id).length; return n ? 'Rangkuman siap' : (l.block === "repro" ? 'Rangkuman PDF siap, unduh di atas' : 'Rangkuman menyusul'); })+'</div>'+
+    '<div class="stack"><h3>Pilih KUL, langsung buka step-nya</h3><p class="small muted">Step 2 untuk baca rangkuman + GPT tutor, Step 4 untuk mengulang.</p>'+kulGrid([2,4], l => { const n = list.filter(x => x.lecture===l.id).length; return n ? 'Rangkuman siap' : (l.block === "repro" ? 'Rangkuman PDF siap, unduh di atas' : 'Rangkuman menyusul'); })+'</div>'+
     '<div class="card stack"><h3>Struktur rangkuman sesuai ilmunya</h3><p class="small muted">Tiap KUL dirangkum mengikuti ilmunya. Mikrobiologi fokus ke kumannya, PA ke gambaran jaringannya, farmako ke obatnya. Struktur penyakit lengkap dipakai untuk KUL klinik.</p><div class="subtabs">'+Object.keys(DISC).map(k => '<button class="'+(k===(ui.discTab||"mikro")?'on':'')+'" data-act="disctab" data-id="'+k+'">'+DISC[k].nm+'</button>').join("")+'</div><div class="flow">'+DISC[ui.discTab||"mikro"].st.map((x,i,a) => '<span class="node"><span class="small muted">'+(i+1)+'</span> '+esc(x)+'</span>'+(i<a.length-1?'<span class="arr">→</span>':'')).join("")+'</div></div>';
   }
   const full = (cur.sections||[]).map(s => s.h + ". " + s.html.replace(/<[^>]+>/g," ").replace(/\[\[|\]\]/g,"")).join(". ");
@@ -4756,7 +4883,7 @@ function vRangkuman(){
     (cur.sections||[]).map((s,i) => '<h3 id="sec-'+i+'"><span class="lvl">'+esc(s.lvl||"")+'</span>'+esc(s.h)+'</h3>'+termify(subify(s.html), cur.glossary||{})).join("")+
     '<h3><span class="lvl">Sumber</span>Referensi</h3><ol class="refs">'+(cur.refs||[]).map(r => '<li>'+esc(r)+'</li>').join("")+'</ol></article>'+
   '<aside class="side">'+((cur.sections||[]).length>2?'<div class="card stack toc toc-d"><h3>Daftar isi</h3>'+(cur.sections||[]).map((s,i) => '<button data-act="gosec" data-id="'+i+'">'+esc(s.h)+'</button>').join("")+'</div>':'')+'<div class="card stack"><h3>Glosarium</h3><div class="gloss">'+Object.keys(cur.glossary||{}).sort().map(k => '<div><b>'+esc(k)+'</b>'+esc(cur.glossary[k])+'</div>').join("")+'</div></div>'+
-  '<div class="card stack"><h3>Sudah baca?</h3><p class="small muted">Lanjut ke milestone Duduk Manis: tutup layar, tulis ulang di buku.</p>'+(cur.lecture?'<button class="btn tiny pop" data-act="done" data-l="'+cur.lecture+'" data-n="2">Tandai Duduk Manis selesai</button>':'')+'</div></aside></div>';
+  '<div class="card stack"><h3>Sudah baca?</h3><p class="small muted">Lanjut: tutup layar, tulis yang kamu inget, cocokkan.</p>'+(cur.lecture?'<button class="btn tiny pop" data-act="done" data-l="'+cur.lecture+'" data-n="2">Tandai Step 2 selesai</button>':'')+'</div></aside></div>';
 }
 function termify(html, g){
   const span = (k, t) => '<span class="term" tabindex="0" data-g="'+esc(g[k])+'" data-t="'+esc(k)+'">'+t+'</span>';
@@ -4783,7 +4910,7 @@ function vLatsol(){
   const list = blockQuizzes(); const cur = allQuizzes().find(q => q.id === ui.quizId);
   if (!cur) {
     return '<div class="view-head"><span class="eyebrow">Ala UAB</span><h2>Latsol</h2><p>20 soal per set mengikuti prompt soalmu: clinical vignette, materi dan jenis pertanyaan diacak, distraktor mirip, ada soal bergambar. Kunci dan pembahasan baru terbuka setelah kamu kumpulkan jawaban.</p></div>'+
-    '<div class="stack"><h3>Pilih KUL, langsung buka milestone Berdiri</h3><p class="small muted">Di dalamnya ada soal kating dan soal latihan untuk KUL itu, dipisah.</p>'+kulGrid([4,5], l => { const k = list.filter(q => q.lecture===l.id && q.source==="kating").length, m = list.filter(q => q.lecture===l.id && q.source!=="kating").length; return 'Soal kating: '+(k?k+' set':'belum ada')+' · Soal latihan: '+(m?m+' set':'menyusul'); })+'</div>'+
+    '<div class="stack"><h3>Pilih KUL, langsung buka Step 3</h3><p class="small muted">Di dalamnya ada soal kating dan soal latihan untuk KUL itu, dipisah.</p>'+kulGrid([3], l => { const k = list.filter(q => q.lecture===l.id && q.source==="kating").length, m = list.filter(q => q.lecture===l.id && q.source!=="kating").length; return 'Soal kating: '+(k?k+' set':'belum ada')+' · Soal latihan: '+(m?m+' set':'menyusul'); })+'</div>'+
     '<div class="stack"><div class="row" style="justify-content:space-between"><h3>1. Soal UAB kakak tingkat</h3><span class="chip sun">asli, dipilah per KUL</span></div>'+
       (list.some(q => q.source === "kating") ? quizGroups(list.filter(q => q.source === "kating")) : '<div class="empty">Kirim file soal kating ke aku. Soalnya aku pilah per KUL dan taruh di sini, tidak dicampur dengan soal latihan.</div>')+'</div>'+
     '<div class="stack"><div class="row" style="justify-content:space-between"><h3>2. Soal latihan UAB (buatanku)</h3><span class="chip peri">dari PPT + promptmu</span></div>'+quizGroups(list.filter(q => q.source !== "kating"))+'</div>'+
@@ -4795,7 +4922,7 @@ function vLatsol(){
   if (graded) {
     const ns = nScored(cur), sc = qs.filter((q,i) => q.a != null && draft[i]===q.a).length;
     const by = {}; qs.forEach((q,i) => { if (q.a == null || !(q.o||[]).length) return; by[q.topic] = by[q.topic] || {c:0,n:0}; by[q.topic].n++; if (draft[i]===q.a) by[q.topic].c++; });
-    head += '<div class="card grid2"><div class="stack"><span class="eyebrow">Nilai</span><div class="score">'+sc+'<span style="font-size:1.4rem;color:var(--muted)">/'+ns+'</span></div>'+(ns<qs.length?'<p class="small muted">'+(qs.length-ns)+' soal tanpa kunci pasti/tanpa pilihan tidak dihitung.</p>':'')+'<p class="small muted">'+(sc/ns>=0.8?'Mantap, siap lari!':sc/ns>=0.6?'Lumayan. Fokus ke topik merah di samping.':'Tidak apa-apa. Ini bahan bakar untuk milestone Lari-lari.')+'</p><div class="row"><button class="btn tiny solid" data-act="retry">Kerjakan ulang</button>'+(cur.lecture?'<button class="btn tiny pop" data-act="done" data-l="'+cur.lecture+'" data-n="4">Tandai Berdiri selesai</button>':'')+'</div></div><div class="bars">'+Object.keys(by).map(t => { const p = Math.round(by[t].c/by[t].n*100); return '<div class="bar"><span>'+esc(t)+'</span><div class="meter"><i style="width:'+p+'%;background:'+(p>=70?'var(--ok)':p>=50?'var(--warn)':'var(--bad)')+'"></i></div><span class="mono small">'+by[t].c+'/'+by[t].n+'</span></div>'; }).join("")+'</div></div>';
+    head += '<div class="card grid2"><div class="stack"><span class="eyebrow">Nilai</span><div class="score">'+sc+'<span style="font-size:1.4rem;color:var(--muted)">/'+ns+'</span></div>'+(ns<qs.length?'<p class="small muted">'+(qs.length-ns)+' soal tanpa kunci pasti/tanpa pilihan tidak dihitung.</p>':'')+'<p class="small muted">'+(sc/ns>=0.8?'Mantap, siap lari!':sc/ns>=0.6?'Lumayan. Fokus ke topik merah di samping.':'Tidak apa-apa. Ini bahan bakar untuk step Lari-lari.')+'</p><div class="row"><button class="btn tiny solid" data-act="retry">Kerjakan ulang</button>'+(cur.lecture?'<button class="btn tiny pop" data-act="done" data-l="'+cur.lecture+'" data-n="4">Tandai Berdiri selesai</button>':'')+'</div></div><div class="bars">'+Object.keys(by).map(t => { const p = Math.round(by[t].c/by[t].n*100); return '<div class="bar"><span>'+esc(t)+'</span><div class="meter"><i style="width:'+p+'%;background:'+(p>=70?'var(--ok)':p>=50?'var(--warn)':'var(--bad)')+'"></i></div><span class="mono small">'+by[t].c+'/'+by[t].n+'</span></div>'; }).join("")+'</div></div>';
   }
   const body = qs.map((q,i) => {
     const a = draft[i];
@@ -4842,10 +4969,10 @@ function quizCard(q){ const h = (S.quiz[q.id]||{}).hist||[]; const best = h.leng
 
 /* ---------- NONTON & SEMANGAT ---------- */
 function vNonton(){
-  return '<div class="view-head"><span class="eyebrow">Untuk milestone Merangkak & saat jenuh</span><h2>Nonton &amp; Semangat</h2><p>Tiap KUL sudah punya video pilihan. Video yang sama juga muncul di milestone Merangkak, lengkap dengan pertanyaan recall-nya.</p></div>'+
-  '<div class="stack"><h3>Pilih KUL, langsung buka milestone Merangkak</h3><p class="small muted">Di dalamnya ada video KUL itu, tombol "sudah ditonton", dan pertanyaan recall.</p>'+kulGrid([3], l => { const v = vidsOf(l.id), w = ((S.vidW||{})[l.id])||{}; return v.length+' video · '+v.filter(x => w[x.key]).length+' sudah ditonton'; })+'</div>'+
+  return '<div class="view-head"><span class="eyebrow">Untuk Step 1 & saat jenuh</span><h2>Nonton &amp; Semangat</h2><p>Tiap KUL sudah punya video pilihan. Video yang sama juga muncul di Step 1.</p></div>'+
+  '<div class="stack"><h3>Pilih KUL, langsung buka Step 1</h3><p class="small muted">Di dalamnya ada video KUL itu dan tombol "sudah ditonton".</p>'+kulGrid([1], l => { const v = vidsOf(l.id), w = ((S.vidW||{})[l.id])||{}; return v.length+' video · '+v.filter(x => w[x.key]).length+' sudah ditonton'; })+'</div>'+
   '<div class="grid2"><div class="card stack"><h3>Channel andalan</h3>'+CHANNELS.map(c => '<div><a href="'+c.u+'" target="_blank" rel="noopener"><b>'+esc(c.t)+'</b></a><p class="small muted">'+esc(c.d)+'</p></div>').join("")+'</div>'+
-  '<div class="card stack" style="background:var(--pop-soft);border-color:transparent"><h3>Kalau lagi jenuh</h3><p class="small">Pilih satu, tonton 10–15 menit, lalu balik ke satu milestone kecil.</p><div class="stack">'+MOTIVATION_LINKS.map(m => '<a class="btn ghost" style="justify-content:space-between;background:var(--paper)" href="'+yt(m.q)+'" target="_blank" rel="noopener">'+esc(m.t)+' <span class="mono small">↗</span></a>').join("")+'</div></div></div>'+
+  '<div class="card stack" style="background:var(--pop-soft);border-color:transparent"><h3>Kalau lagi jenuh</h3><p class="small">Pilih satu, tonton 10–15 menit, lalu balik ke satu step kecil.</p><div class="stack">'+MOTIVATION_LINKS.map(m => '<a class="btn ghost" style="justify-content:space-between;background:var(--paper)" href="'+yt(m.q)+'" target="_blank" rel="noopener">'+esc(m.t)+' <span class="mono small">↗</span></a>').join("")+'</div></div></div>'+
   '<div class="grid2"><div class="card stack"><h3>Kenapa aku mau jadi dokter anak</h3><p class="small muted">Tulis alasanmu sendiri. Baca lagi kalau lagi capek.</p><textarea id="whyBox" placeholder="Karena aku ingin…">'+esc(S.why||"")+'</textarea><div class="row"><button class="btn tiny solid" data-act="savewhy">Simpan</button></div></div>'+
   '<div class="card stack"><h3>Toples kemenangan kecil</h3><p class="small muted">Catat hal kecil yang berhasil hari ini, sekecil apa pun.</p><div class="row"><input id="winIn" placeholder="mis. akhirnya paham '+(isRepro()?'mekanisme persalinan':'RAAS')+'" style="flex:1"><button class="btn tiny pop" data-act="addwin">Masukkan</button></div><div class="stack">'+(S.wins||[]).slice(-8).reverse().map(w => '<div class="small"><span class="mono muted">'+fmt(w.d)+'</span> · '+esc(w.text)+'</div>').join("")+'</div></div></div>';
 }
@@ -4853,7 +4980,7 @@ function vNonton(){
 /* ---------- PROGRES ---------- */
 function readiness(){
   const L = lecs(); if (!L.length) return {score:0, steps:0, quiz:0, conf:0};
-  const steps = L.reduce((a,l) => a + STEPS.filter(s => stepOf(l.id,s.n).done).length, 0) / (L.length*5);
+  const steps = L.reduce((a,l) => a + STEPS.filter(s => stepOf(l.id,s.n).done).length, 0) / (L.length*STEPS.length);
   const qsc = []; blockQuizzes().forEach(q => { const h = (S.quiz[q.id]||{}).hist||[]; if (h.length) qsc.push(h[h.length-1].score/(q.qs||[]).length); });
   const quiz = qsc.length ? qsc.reduce((a,b)=>a+b,0)/qsc.length : 0;
   const cs = L.map(l => S.conf[l.id]||0).filter(Boolean); const conf = cs.length ? cs.reduce((a,b)=>a+b,0)/cs.length/5 : 0;
@@ -4869,14 +4996,14 @@ function vProgres(){
   const weak = [];
   lecs().forEach(l => { const c = S.conf[l.id]; const lateN = sch.filter(x => x.lid===l.id && x.late).length;
     if (c && c <= 2) weak.push({t:"KUL "+l.no+" "+l.title, why:"kamu nilai paham "+c+"/5", go:"#kuliah"});
-    else if (lateN >= 3) weak.push({t:"KUL "+l.no+" "+l.title, why:lateN+" milestone tertunda", go:"#kuliah"}); });
+    else if (lateN >= 3) weak.push({t:"KUL "+l.no+" "+l.title, why:lateN+" step tertunda", go:"#kuliah"}); });
   Object.keys(ts).forEach(k => { const p = ts[k].c/ts[k].n; if (p < 0.6) weak.push({t:"Topik "+k, why:"latsol "+ts[k].c+"/"+ts[k].n+" benar", go:"#latsol"}); });
-  return '<div class="view-head"><span class="eyebrow">Menuju UAB</span><h2>Progres UAB</h2><p>Kesiapan dihitung dari milestone selesai (55%), nilai latsol terakhir (30%), dan seberapa paham menurutmu (15%).</p></div>'+
+  return '<div class="view-head"><span class="eyebrow">Menuju UAB</span><h2>Progres UAB</h2><p>Kesiapan dihitung dari step selesai (55%), nilai latsol terakhir (30%), dan seberapa paham menurutmu (15%).</p></div>'+
   '<div class="grid3"><div class="card stack"><span class="eyebrow">Kesiapan UAB</span><div class="score">'+r.score+'<span style="font-size:1.3rem;color:var(--muted)">%</span></div><div class="meter"><i style="width:'+r.score+'%"></i></div></div>'+
-  '<div class="card stack"><span class="eyebrow">Milestone</span><div class="score" style="font-size:2.2rem">'+Math.round(r.steps*100)+'%</div><div class="meter"><i style="width:'+Math.round(r.steps*100)+'%;background:var(--peri)"></i></div></div>'+
+  '<div class="card stack"><span class="eyebrow">Step</span><div class="score" style="font-size:2.2rem">'+Math.round(r.steps*100)+'%</div><div class="meter"><i style="width:'+Math.round(r.steps*100)+'%;background:var(--peri)"></i></div></div>'+
   '<div class="card stack"><span class="eyebrow">Rata-rata latsol</span><div class="score" style="font-size:2.2rem">'+Math.round(r.quiz*100)+'%</div><div class="meter"><i style="width:'+Math.round(r.quiz*100)+'%;background:var(--aqua)"></i></div></div></div>'+
   '<div class="card stack"><h3>Yang perlu diperhatikan</h3>'+(weak.length ? '<div class="stack">'+weak.map(w => '<a href="'+w.go+'" class="task" style="text-decoration:none;color:inherit"><div class="dot" style="background:var(--bad)">!</div><div class="t"><b>'+esc(w.t)+'</b><span>'+esc(w.why)+'</span></div><span class="btn tiny">Buka</span></a>').join("")+'</div>' : '<div class="empty">Belum ada topik lemah yang terdeteksi. Isi "seberapa paham" di tiap KUL dan kerjakan latsol supaya bagian ini terisi.</div>')+'</div>'+
-  '<div class="card stack"><h3>Peta milestone per KUL</h3><div class="tbl"><table class="heat"><tr><th></th>'+STEPS.map(s => '<th title="'+esc(s.nm)+'" class="mono small">'+s.n+'</th>').join("")+'<th class="small">Paham</th></tr>'+lecs().map(l => '<tr><th class="small">KUL '+l.no+' <span class="muted">'+esc(l.title.length>28?l.title.slice(0,28)+"…":l.title)+'</span></th>'+STEPS.map(s => { const v = stepOf(l.id,s.n); const late = !!(sch.find(x => x.lid===l.id && x.n===s.n)||{}).late; return '<td><span class="c" style="background:'+(v.done?s.color:late?'#FFD5D7':'var(--soft)')+'">'+(v.reps?v.reps:"")+'</span></td>'; }).join("")+'<td class="mono small" style="padding-left:6px">'+(S.conf[l.id]?S.conf[l.id]+"/5":"–")+'</td></tr>').join("")+'</table></div><p class="small muted">Kotak berwarna = selesai, merah muda = telat, angka = berapa kali diulang.</p></div>'+
+  '<div class="card stack"><h3>Peta step per KUL</h3><div class="tbl"><table class="heat"><tr><th></th>'+STEPS.map(s => '<th title="'+esc(s.nm)+'" class="mono small">'+s.n+'</th>').join("")+'<th class="small">Paham</th></tr>'+lecs().map(l => '<tr><th class="small">KUL '+l.no+' <span class="muted">'+esc(l.title.length>28?l.title.slice(0,28)+"…":l.title)+'</span></th>'+STEPS.map(s => { const v = stepOf(l.id,s.n); const late = !!(sch.find(x => x.lid===l.id && x.n===s.n)||{}).late; return '<td><span class="c" style="background:'+(v.done?s.color:late?'#FFD5D7':'var(--soft)')+'">'+(v.reps?v.reps:"")+'</span></td>'; }).join("")+'<td class="mono small" style="padding-left:6px">'+(S.conf[l.id]?S.conf[l.id]+"/5":"–")+'</td></tr>').join("")+'</table></div><p class="small muted">Kotak berwarna = selesai, merah muda = telat, angka = berapa kali diulang.</p></div>'+
   (Object.keys(ts).length ? '<div class="card stack"><h3>Akurasi per topik (latsol)</h3><div class="bars">'+Object.keys(ts).map(k => { const p = Math.round(ts[k].c/ts[k].n*100); return '<div class="bar"><span>'+esc(k)+'</span><div class="meter"><i style="width:'+p+'%;background:'+(p>=70?'var(--ok)':p>=50?'var(--warn)':'var(--bad)')+'"></i></div><span class="mono small">'+p+'%</span></div>'; }).join("")+'</div></div>' : '');
 }
 
@@ -5007,8 +5134,8 @@ function checkReminder(){
   const now = new Date(); const hm = String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
   if (hm >= tm && !$("#bannerHost").innerHTML) {
     const n = schedule().filter(x => x.due <= t && !stepOf(x.lid,x.n).done).length;
-    $("#bannerHost").innerHTML = '<div class="banner" role="alert"><div style="flex:1"><b>Jam '+esc(tm)+': waktunya belajar, Nadia.</b><div class="small" style="color:#CFC8F0">'+n+' milestone menunggu.</div></div><button class="btn tiny" data-act="snooze">15 menit lagi</button><button class="btn tiny pop" data-act="ackbanner">Mulai</button></div>';
-    try { if (window.Notification && Notification.permission === "granted") new Notification("Waktunya belajar, Nadia", {body:n+" milestone menunggu"}); } catch(e){}
+    $("#bannerHost").innerHTML = '<div class="banner" role="alert"><div style="flex:1"><b>Jam '+esc(tm)+': waktunya belajar, Nadia.</b><div class="small" style="color:#CFC8F0">'+n+' step menunggu.</div></div><button class="btn tiny" data-act="snooze">15 menit lagi</button><button class="btn tiny pop" data-act="ackbanner">Mulai</button></div>';
+    try { if (window.Notification && Notification.permission === "granted") new Notification("Waktunya belajar, Nadia", {body:n+" step menunggu"}); } catch(e){}
   }
 }
 
