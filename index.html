@@ -3175,13 +3175,85 @@ const PENDALAMAN = {
     luar:["Faktor virulensi Bacteroides: kapsul (abses), enterotoksin","Kriteria Amsel untuk vaginosis bakterial"],
     src:[["Osmosis: anaerobic bacteria","yt","Osmosis Bacteroides anaerobes"],["StatPearls: Bacterial vaginosis","sp","bacterial vaginosis Amsel criteria"]]}
 };
+/* ----- Blok Uro: level SKDI dari SKDI 2012 resmi (Perkonsil KKI 11/2012); topik kating dari bedah soal di Rangkuman Blok Uro ----- */
+Object.assign(PENDALAMAN, {
+  k1:{skdi:[["Gonore",4],["Sifilis","3A"]],kat:[["Neisseria vs Moraxella (oksidase, fermentasi)"],["Pseudomonas: koloni & pigmen"],["T. pallidum: endoflagel, lapangan gelap"],["Leptospira, Acinetobacter (nosokomial, biofilm)"]],cek:2,
+    luar:["Terapi gonore terbaru (CDC 2021): seftriakson 500 mg IM dosis tunggal, azitromisin tidak rutin lagi (regimen lama masih sering muncul di soal)","Acinetobacter itu oksidase NEGATIF (PPT salah tulis positif)"],
+    src:[["CDC STI Treatment Guidelines","u","https://www.cdc.gov/std/treatment-guidelines/default.htm"],["Osmosis: Neisseria","yt","Osmosis Neisseria gonorrhoeae meningitidis"],["StatPearls: Acinetobacter","sp","Acinetobacter baumannii"]]},
+  k2:{skdi:[["Sindrom duh genital (gonore & non-gonore)",4]],kat:[["Ureaplasma (butuh urea) & Mycoplasma (fried egg)"],["Trichomonas: trofozoit, undulating membrane"],["Schistosoma haematobium: telur lateral knob, hematuria"]],cek:2,
+    luar:["Terapi M. genitalium bertahap: doksisiklin lalu moksifloksasin (resisten makrolid)","Trikomoniasis perempuan: metronidazol 2×500 mg 7 hari (lebih efektif dari 2 g tunggal)"],
+    src:[["CDC STI Treatment Guidelines","u","https://www.cdc.gov/std/treatment-guidelines/default.htm"],["Osmosis: Trichomonas","yt","Osmosis Trichomonas vaginalis"],["StatPearls: Schistosomiasis","sp","schistosomiasis haematobium"]]},
+  k3:{skdi:[["Kolik renal","3A"],["Batu saluran kemih tanpa kolik","3A"],["Ruptur ginjal / buli / uretra","3B"],["Striktura uretra",2]],kat:[["Pilih modalitas: CT stonografi, USG, BNO-IVP"],["Trauma uretra: uretrografi"],["Pielografi antegrad vs retrograd"],["Doppler renal (hipertensi renovaskular)"]],
+    luar:["Beberapa kunci kating KUL ini diragukan (CT stonografi untuk trauma tumpul, panendoskopi), cek tanda 'kunci kating' di rangkuman","Trauma uretra: uretrografi retrograd SEBELUM pasang kateter"],
+    src:[["Radiopaedia: urinary tract imaging","u","https://radiopaedia.org/articles/urinary-tract-imaging"],["Osmosis: kidney stones","yt","Osmosis kidney stones imaging"]]},
+  k4:{skdi:[["Penyakit ginjal kronik",2],["Acute kidney injury",2]],kat:[["Rumus eGFR (Schwartz untuk anak)"],["Penanda fungsi ginjal: kreatinin, sistatin C"],["Klirens kreatinin & kelemahannya"],["Proteinuria pada anak"]],cek:2,
+    luar:["KDIGO 2024: pakai CKD-EPI 2021 tanpa ras, kombinasi kreatinin + sistatin C bila perlu; MDRD tidak dianjurkan"],
+    src:[["KDIGO Guidelines","u","https://kdigo.org/guidelines/"],["Ninja Nerd: GFR","yt","Ninja Nerd glomerular filtration rate"]]},
+  k5:{skdi:[["Penyakit ginjal kronik",2],["Acute kidney injury",2]],kat:[["Diet PGK: rendah protein, K, garam"],["Cairan pasien HD (urin 24 jam + 500)"],["Fruktosa & hiperurisemia"],["Pencegahan batu asam urat"]],cek:2,
+    luar:["Protein pada AKI sekarang tidak dibatasi ketat: 0,8–1 g/kg tanpa dialisis (0,5 g/kg itu kunci soal lama)"],
+    src:[["KDIGO: nutrisi CKD","u","https://kdigo.org/guidelines/"],["Pedoman diet ginjal (PERNEFRI)","g","pedoman diet penyakit ginjal kronik PERNEFRI"]]},
+  k6:{skdi:[["Karsinoma sel renal",2],["Tumor Wilms",2],["Karsinoma urotelial",2],["Seminoma testis",1],["Teratoma testis",1],["Hiperplasia prostat jinak",2],["Karsinoma prostat",2],["Kondiloma akuminatum","3A"]],kat:[["Zona prostat tersering Ca (perifer)"],["Germ cell vs non germ cell testis"],["Penanda: yolk sac (AFP, Schiller-Duval)"],["Clear cell RCC, keratin pearl, kondiloma"]],cek:2,
+    luar:["Faktor risiko Ca buli: amina aromatik (bukan 'aromaterapi'), siklofosfamid, radiasi, Schistosoma → SCC"],
+    src:[["Robbins: ginjal, buli, prostat, testis","g","Robbins pathology renal cell carcinoma testicular germ cell tumor summary"],["Osmosis: testicular cancer","yt","Osmosis testicular cancer germ cell tumors"]]},
+  k7:{skdi:[["Hiperplasia prostat jinak",2],["Infeksi saluran kemih",4],["Gonore",4],["Sifilis","3A"]],kat:[["α1-bloker: tamsulosin, efek samping"],["Finasterid: mekanisme DHT, efek samping"],["Antimuskarinik (oksibutinin), vibegron (β3)"],["Sildenafil: risiko priapismus, kontraindikasi nitrat"]],cek:2,
+    luar:["Dosis benar: finasterid 5 mg, dutasterid 0,5 mg (di PPT tertukar)","Azitromisin 2 g itu ORAL; neurosifilis pakai penisilin G kristal IV (bukan benzatin); doksisiklin 28 hari hanya sifilis laten lanjut"],
+    src:[["Ninja Nerd: BPH drugs","yt","Ninja Nerd BPH alpha blockers 5-alpha reductase inhibitors"],["EAU: male LUTS","u","https://uroweb.org/guidelines/management-of-non-neurogenic-male-luts"]]},
+  k8:{kat:[["Euthanasia aktif vs pasif (contoh kasus)"],["Euthanasia & syariah (hifz an-nafs)"],["Pasien terminal & alat bantu hidup"]],cek:2,
+    luar:["Sejak 2 Jan 2026 KUHP baru berlaku (UU 1/2023): padanan Ps. 344 = Ps. 461 (maks 9 tahun). Ujian: ikuti pasal yang diajarkan dosen, tapi tahu padanannya","Permenkes 37/2014: mati batang otak = mati, penghentian terapi sia-sia diputus tim dokter + keluarga"],
+    src:[["Permenkes 37/2014","g","Permenkes 37 tahun 2014 penentuan kematian pemanfaatan organ donor"],["KUHP baru Pasal 461","g","UU 1 2023 KUHP pasal 461 menghilangkan nyawa atas permintaan"]]},
+  k9:{skdi:[["Infeksi saluran kemih",4],["Pielonefritis tanpa komplikasi",4],["Infeksi saluran kemih bagian bawah",4]],kat:[["Sistitis anak: kotrimoksazol"],["ISK pada kehamilan (bakteriuria asimtomatik, pielonefritis)"],["ISK complicated: laki-laki, batu, ESBL"],["Pielonefritis: E. coli, nitrit (+)"]],cek:2,
+    luar:["EAU 2026 menekankan penilaian risiko pasien, bukan cuma label complicated/uncomplicated (di soal lama 'laki-laki = complicated' masih dipakai)"],
+    src:[["EAU: urological infections","u","https://uroweb.org/guidelines/urological-infections"],["Osmosis: UTI","yt","Osmosis urinary tract infection"],["StatPearls: UTI in pregnancy","sp","urinary tract infection pregnancy"]]},
+  k10:{skdi:[["Epididimitis",2],["Prostatitis","3A"]],kat:[["Prostatitis: terapi antibiotik"],["Tanda infeksi testis (nyeri bertahap)"],["Epididimo-orkitis: urinalisis + kultur"]],cek:2,
+    luar:["EAU 2025: prostatitis akut 2–4 minggu, kronik fluorokuinolon 4–6 minggu (angka PPT lebih panjang; ikuti dosen)","Fournier: piperasilin-tazobaktam + vankomisin/linezolid, debridement segera kunci utama"],
+    src:[["EAU: urological infections","u","https://uroweb.org/guidelines/urological-infections"],["StatPearls: Fournier gangrene","sp","Fournier gangrene"]]},
+  k11:{skdi:[["Gonore",4],["Sindrom duh genital",4],["Servisitis","3A"],["Penyakit radang panggul","3A"]],kat:[["Gram gonore: diplokokus intrasel + PMN"],["Komplikasi gonore (bartolinitis, epididimitis, artritis)"],["Trikomoniasis: strawberry cervix"],["Uretritis non-gonore: Chlamydia, doksisiklin"]],cek:2,
+    luar:["Gonore: seftriakson 500 mg IM (WHO 2024: 1 g), sefiksim & kanamisin bukan lini pertama lagi","Klamidia: doksisiklin 7 hari lini pertama (azitromisin alternatif/hamil)"],
+    src:[["CDC STI Treatment Guidelines","u","https://www.cdc.gov/std/treatment-guidelines/default.htm"],["Pedoman Nasional IMS Kemenkes","g","pedoman nasional penanganan infeksi menular seksual Kemenkes 2016"],["Osmosis: STIs","yt","Osmosis sexually transmitted infections chlamydia gonorrhea"]]},
+  k12:{skdi:[["Sifilis (stadium 1–2)",4],["Chancroid","3A"],["Herpes genital (HSV)",2],["Kondiloma akuminatum","3A"]],kat:[["Sifilis: ulkus tidak nyeri, VDRL/TPHA, benzatin penisilin"],["Chancroid: nyeri, seftriakson/azitromisin"],["Kondiloma: HPV 6/11, tes asetowhite, TCA/krioterapi"],["Sifilis kehamilan & kontrol terapi VDRL"]],cek:2,
+    luar:["Herpes genital primer saat persalinan: risiko tular ke bayi 30–50% → pertimbangkan SC; rekuren <3%"],
+    src:[["CDC: syphilis","u","https://www.cdc.gov/std/treatment-guidelines/syphilis.htm"],["DermNet: genital ulcers","u","https://dermnetnz.org/topics/genital-ulcers"],["Osmosis: syphilis","yt","Osmosis syphilis stages"]]},
+  k13:{skdi:[["Glomerulonefritis akut","3A"],["Glomerulonefritis kronik","3A"],["Sindrom nefrotik",2]],kat:[["Sindrom nefritik: oliguria, hematuria, hipertensi"],["Sindrom nefrotik: edema, hipoalbumin, hiperlipidemia"],["RPGN: crescent"],["C3 turun pada GN pascastreptokokus"]],cek:2,
+    luar:["Sindrom nefrotik anak (IDAI/KDIGO): prednison 60 mg/m²/hari 4–6 minggu tanpa biopsi","CKD proteinuria: tambahan SGLT2 inhibitor (KDIGO 2024)"],
+    src:[["KDIGO guidelines","u","https://kdigo.org/guidelines/"],["Ninja Nerd: nephrotic vs nephritic","yt","Ninja Nerd nephrotic nephritic syndrome"]]},
+  k14:{skdi:[["Hipospadia",2],["Epispadia",2],["Fimosis",4],["Parafimosis",4],["Priapismus","3B"],["Striktura uretra",2]],kat:[["Hipospadia: trias, klasifikasi, uretroplasti"],["Fimosis & sirkumsisi (kontraindikasi, teknik)"],["Priapismus iskemik: aspirasi + fenilefrin"],["Kateter & sistostomi (retensi)"]],
+    luar:["Fimosis & parafimosis itu 4A: kamu harus bisa menangani sendiri (reduksi manual, sirkumsisi)","Priapismus iskemik = kedaruratan (<4–6 jam)"],
+    src:[["EAU: pediatric urology","u","https://uroweb.org/guidelines/paediatric-urology"],["Osmosis: priapism","yt","Osmosis priapism"]]},
+  k15:{skdi:[["Testis tidak turun",2],["Retraktil testis",2],["Varikokel",2],["Hidrokel",2],["Spermatokel",2],["Torsio testis","3B"]],kat:[["Kriptorkismus: lokasi, komplikasi, kariotipe"],["Testis retraktil vs UDT"],["Hidrokel vs spermatokel vs varikokel"],["Akut skrotum: torsio"]],cek:2,
+    luar:["Skor TWIST ≥5 → langsung eksplorasi tanpa menunggu USG"],
+    src:[["StatPearls: testicular torsion","sp","testicular torsion TWIST score"],["Osmosis: scrotal swellings","yt","Osmosis testicular torsion varicocele hydrocele"]]},
+  k16:{skdi:[["Gangguan ereksi",2],["Gangguan ejakulasi",2],["Hipogonadisme",2],["Infertilitas","3A"]],kat:[["DE psikogenik vs organik (NPT)"],["Terapi DE: PDE5i, injeksi intrakavernosa, protesis"],["Ejakulasi retrograd: efedrin"],["Hipogonadisme & infertilitas"]],
+    luar:["Urutan terapi DE: lini 1 PDE5i + gaya hidup/konseling, lini 2 injeksi intrakavernosa/vakum, lini 3 protesis"],
+    src:[["EAU: sexual & reproductive health","u","https://uroweb.org/guidelines/sexual-and-reproductive-health"],["Osmosis: erectile dysfunction","yt","Osmosis erectile dysfunction"]]},
+  k17:{skdi:[["Hiperplasia prostat jinak",2],["Karsinoma prostat",2],["Seminoma testis",1],["Teratoma testis",1]],kat:[["BPH: IPSS + PSA + TRUS"],["Penanda tumor testis: β-hCG, LDH, AFP"],["UDT intraabdomen → tumor testis, orkidektomi radikal"],["Ca penis: terapi & penunjang"]],cek:2,
+    luar:["EAU-ASCO 2023: margin sayatan Ca penis bisa ±5 mm bila bebas tumor (ujian: tetap 2 cm sesuai PPT)"],
+    src:[["EAU guidelines","u","https://uroweb.org/guidelines"],["Osmosis: prostate cancer","yt","Osmosis prostate cancer PSA"]]},
+  k18:{skdi:[["Ginjal tapal kuda",1],["Ginjal polikistik simtomatik",2]],kat:[["Duplikasi ureter: hukum Weigert-Meyer"],["Ureter ektopik: inkontinensia"],["Ureterokel: terapi"]],cek:2,
+    luar:["Bosniak v2019: MRI boleh dipakai, tebal dinding/sekat didefinisikan tegas (≤2 mm, 3 mm, ≥4 mm)"],
+    src:[["Radiopaedia: Bosniak","u","https://radiopaedia.org/articles/bosniak-classification-of-cystic-renal-masses"],["Osmosis: kelainan bawaan ginjal","yt","Osmosis horseshoe kidney duplicated ureter"]]},
+  k19:{skdi:[["Karsinoma sel renal",2],["Tumor Wilms",2],["Karsinoma urotelial",2]],kat:[["Trias tumor buli: hematuria tanpa nyeri, intermiten"],["Wilms: usia 2–5 tahun, Beckwith-Wiedemann"],["RCC: Grawitz, clear cell"],["Neuroblastoma vs Wilms"]],cek:2,
+    luar:["Staging RCC pakai TNM AJCC 8 (T1 ≤7 cm, T3 vena/lemak perirenal dalam Gerota, T4 tembus Gerota)","RCC metastatik: lini 1 kombinasi imunoterapi; buli metastatik: enfortumab vedotin + pembrolizumab"],
+    src:[["EAU guidelines","u","https://uroweb.org/guidelines"],["Osmosis: Wilms tumor","yt","Osmosis Wilms tumor nephroblastoma"]]},
+  k20:{skdi:[["Acute kidney injury",2],["Penyakit ginjal kronik",2],["Nekrosis tubular akut",2],["Dialisis ginjal (keterampilan)",2]],kat:[["AKI prerenal: oliguria, hipotensi"],["CKD: anemia (eritropoietin), stadium 5 GFR <15"],["Penyebab tersering CKD: DM"],["Indikasi/pilihan terapi pengganti ginjal"]],cek:2,
+    luar:["Draf KDIGO 2026 (belum final): sistatin C masuk definisi AKI. Anggap bacaan tambahan, bukan buat ujian"],
+    src:[["KDIGO: AKI & CKD","u","https://kdigo.org/guidelines/"],["Ninja Nerd: AKI","yt","Ninja Nerd acute kidney injury"]]},
+  k21:{skdi:[["Kolik renal","3A"],["Batu saluran kemih tanpa kolik","3A"]],kat:[["Batu non-opak (sistin) dan jenis batu"],["Terapi batu: ESWL/PCNL/RIRS"],["ISK tidak membaik + batu → operasi"]],cek:2,
+    luar:["EAU 2025: batu ureter ≤5–6 mm sering keluar sendiri, observasi/MET sampai 4–6 minggu bila nyeri terkontrol (ujian: ikuti angka PPT)"],
+    src:[["EAU: urolithiasis","u","https://uroweb.org/guidelines/urolithiasis"],["Osmosis: kidney stones","yt","Osmosis nephrolithiasis kidney stones"]]},
+  k22:{skdi:[["Parafilia",2]],kat:[["Pedofilia, ekshibisionisme, voyeurisme"],["Sexual sadism, inses, nekrofilia"],["SSRI untuk menurunkan dorongan (sertralin)"],["Hukum Megan"]],cek:2,
+    luar:["DSM-5-TR: kriteria tidak lagi membatasi jenis kelamin/orientasi (itu DSM-IV); terapi WFSBP 2020 bertingkat: CBT, SSRI, antiandrogen, GnRH"],
+    src:[["DSM-5-TR parafilia (ringkasan)","g","DSM-5-TR paraphilic disorders summary"],["StatPearls: paraphilic disorders","sp","paraphilic disorders"]]},
+  k23:{skdi:[["Parafilia",2]],kat:[["Koprofilia, klismafilia, skatologia"],["Zoofilia vs bestialitas"],["Fetisisme vs fetisisme transvestik"],["Psikodinamika transvestik"]],cek:2,
+    luar:["Hipoksifilia (asphyxiophilia) di DSM-5-TR = spesifier masokisme, bukan sadisme","Orientasi seksual BUKAN gangguan jiwa (DSM-5-TR, PPDGJ-III, ICD-11); angka Kinsey 10%/37% sudah tidak dipakai (survei modern ±2–5%)"],
+    src:[["StatPearls: paraphilic disorders","sp","paraphilic disorders"],["PPDGJ-III gangguan preferensi seksual","g","PPDGJ III gangguan preferensi seksual F65"]]}
+});
 function pdURL(s){ return s[1]==="u" ? s[2] : s[1]==="yt" ? yt(s[2]) : s[1]==="sp" ? "https://www.ncbi.nlm.nih.gov/books/?term="+encodeURIComponent("StatPearls "+s[2]) : "https://www.google.com/search?q="+encodeURIComponent(s[2]); }
 function pendalamanCard(lid, open){
   const p = PENDALAMAN[lid]; if (!p) return "";
   const lv = v => { const s = String(v); if (!s) return ""; const c = s==="4" ? "#E8F8EF;color:#127A45" : s[0]==="3" ? "#FFF3D6;color:#8A5A00" : "#EEF0FF;color:#4450A8"; return '<span class="chip" style="background:'+c.split(";")[0]+';'+c.split(";")[1]+';border:0;font-weight:700;padding:2px 8px">'+(s==="4"?"4A":s)+'</span>'; };
-  const sk = p.skdi ? '<div class="stack" style="gap:4px"><b class="small">Level SKDI</b>'+p.skdi.map(x => '<div class="row" style="gap:8px;justify-content:space-between"><span class="small">'+esc(x[0])+'</span>'+lv(x[1])+'</div>').join("")+'<span class="small muted">4A = harus tuntas sendiri (dalamin sampai dosis). 3B/3A = diagnosis + terapi awal + rujuk. 2 = diagnosis lalu rujuk.</span></div>' : '';
-  const kt = '<div class="stack" style="gap:4px"><b class="small">Sering ditanya kating</b>'+p.kat.map(x => '<div class="row" style="gap:8px;justify-content:space-between"><span class="small">'+esc(x[0])+'</span><span class="mono small muted">'+x[1]+'×</span></div>').join("")+'</div>';
-  const lr = '<div class="box key"><b class="lab">'+(p.cek ? 'Ditanya kating, tapi gak ada / kurang di PPT 2026' : 'Dalamin lebih dari PPT')+'</b><ul style="margin:0;padding-left:1.1em">'+p.luar.map(x => '<li class="small">'+esc(x)+'</li>').join("")+'</ul></div>';
+  const srcLbl = lid[0]==="r" ? "Modul Blok Reproduksi 2026" : "SKDI 2012 resmi (Perkonsil KKI 11/2012)"; const sk = p.skdi ? '<div class="stack" style="gap:4px"><b class="small">Level SKDI</b><span class="small muted">Sumber: '+srcLbl+'</span>'+p.skdi.map(x => '<div class="row" style="gap:8px;justify-content:space-between"><span class="small">'+esc(x[0])+'</span>'+lv(x[1])+'</div>').join("")+'<span class="small muted">4A = harus tuntas sendiri (dalamin sampai dosis). 3B/3A = diagnosis + terapi awal + rujuk. 2 = diagnosis lalu rujuk.</span></div>' : '';
+  const kt = '<div class="stack" style="gap:4px"><b class="small">Sering ditanya kating</b>'+p.kat.map(x => '<div class="row" style="gap:8px;justify-content:space-between"><span class="small">'+esc(x[0])+'</span>'+(x[1]!=null?'<span class="mono small muted">'+x[1]+'×</span>':'')+'</div>').join("")+'</div>';
+  const lr = '<div class="box key"><b class="lab">'+(p.cek===2 ? 'PPT vs pedoman terbaru (ujian tetap ikuti dosen)' : p.cek ? 'Ditanya kating, tapi gak ada / kurang di PPT 2026' : 'Dalamin lebih dari PPT')+'</b><ul style="margin:0;padding-left:1.1em">'+p.luar.map(x => '<li class="small">'+esc(x)+'</li>').join("")+'</ul></div>';
   const sr = '<div class="stack" style="gap:4px"><b class="small">Sumber pendalaman (pilih 1, maks 20 menit)</b>'+p.src.map(s => '<a class="small" href="'+esc(pdURL(s))+'" target="_blank" rel="noopener">'+(s[1]==="yt"?"▶ ":"📄 ")+esc(s[0])+' ↗</a>').join("")+'</div>';
   return '<details class="card" style="padding:10px 12px"'+(open?' open':'')+'><summary style="cursor:pointer;font-weight:700">🔎 Pendalaman KUL ini</summary><div class="stack" style="margin-top:10px;gap:12px">'+sk+kt+lr+sr+'<span class="small muted">Hal baru dari sini? Jadikan pertanyaan & ulang besok, 3 hari, seminggu lagi.</span></div></details>';
 }
@@ -4423,7 +4495,7 @@ function vWS(){
       body+
       '<div class="stack" style="gap:6px"><label for="wsNote"><b>'+WS_NOTE[n][0]+'</b></label><textarea id="wsNote" data-wsnote="1" placeholder="'+esc(wsHint(l, n))+'">'+esc(d.note||"")+'</textarea></div>'+
     '</div>'+
-    '<div class="ws-foot">'+(v.done ? '<span class="chip aqua">Selesai'+(v.reps?' · diulang '+v.reps+'×':'')+'</span><button class="btn tiny" data-act="rep" data-l="'+lid+'" data-n="'+n+'">Ulang lagi +1</button><button class="btn tiny ghost" data-act="wsundo">Batalkan selesai</button>' : '<button class="btn pop" data-act="wsdone">Step '+st.nm+' selesai</button>'+(doneCount<tasks.length?'<span class="small muted">'+(tasks.length-doneCount)+' langkah belum dicentang</span>':''))+(n<STEPS.length?'<button class="btn tiny ghost" data-act="wsnext">Lanjut ke '+STEPS[n].nm+' →</button>':'')+'</div>'+
+    '<div class="ws-foot">'+(v.done ? '<span class="chip aqua">Selesai'+(v.reps?' · diulang '+v.reps+'×':'')+'</span><button class="btn tiny" data-act="rep" data-l="'+lid+'" data-n="'+n+'">Ulang lagi +1</button><button class="btn tiny ghost" data-act="wsundo">Batalkan selesai</button>' : '<button class="btn pop" data-act="wsdone">'+st.nm+' selesai</button>'+(doneCount<tasks.length?'<span class="small muted">'+(tasks.length-doneCount)+' langkah belum dicentang</span>':''))+(n<STEPS.length?'<button class="btn tiny ghost" data-act="wsnext">Lanjut ke '+STEPS[n].nm+' →</button>':'')+'</div>'+
   '</div></div>';
 }
 function slideRowsFor(l, ns){ return ns.map(n => { const st = STEPS[n-1], b = slideOf(l.id, n); const p = b.total ? Math.min(100, Math.round((b.at||0)/b.total*100)) : 0;
