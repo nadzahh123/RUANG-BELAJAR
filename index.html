@@ -489,6 +489,10 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
 .e2-evfocus{background:#FFF8E6;border-radius:12px;padding:8px 12px;font-size:.92rem}
 .e2-evrefl{background:rgba(255,255,255,.75);border-radius:12px;padding:10px 12px}
 .e2-evdot{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;font-size:.78rem;color:#fff;font-weight:700;padding:0 4px}
+.e2-gr-tp{background:#EAF6FF;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:.9rem}.e2-gr-tp ul{margin:4px 0 0;padding-left:20px}
+.e2-gr-src{margin-top:8px;color:var(--muted)}.e2-gr-src a{text-transform:capitalize}
+.e2-gr-lvl{background:#fff;border-radius:10px;padding:6px 10px;border:1px dashed var(--line)}
+.e2-grtag{font-size:.72rem;font-weight:700;color:var(--muted)}.e2-grq.lv3{border-style:dashed;border-color:#E8C46A}.e2-grq.lv3.ok{border-color:#9EDFC9}.e2-grq.lv3.bad{border-color:#F5B5B7}
 /* Dikte hari ini (DailyDictation) */
 .e2-dd{background:linear-gradient(135deg,#EAF6FF,#F1EDFF);border:1.5px solid #BFD9F4}
 .e2-dd.ok{border-color:#9EDFC9}
@@ -3369,6 +3373,76 @@ const E2_GR = [
   ["My cousin, ___ is a pharmacist, lives in Bali.",["that","who","which"],1,"Non-defining + orang → who (Day 22)."]]}
 ];
 
+/* Tips per topik (tp), sumber Cambridge (src), urutan kesulitan 8 soal inti (lvq: 1=dasar,2=menengah), soal tantangan IELTS (ch) */
+const E2_GR_X = [
+{tp:["Latihan 2 menit: ambil 1 kalimat dari bacaan Pooh hari ini, tandai mana S, V, O-nya.","Kalau ragu kelas kata, lihat akhirannya dulu (-tion = noun, -ly = adverb), lalu cek di Cambridge Dictionary: di sana tertulis 'noun/verb/adjective'."], src:["word-classes-and-phrase-classes"], lvq:"11111222"},
+{tp:["Bikin 5 kalimat tentang rutinitasmu pakai 'My mother…' atau 'My friend…' supaya terbiasa menambah -s.","Saat bicara, ucapkan bunyi -s dengan jelas (works /s/, studies /z/): penguji Speaking mendengarnya."], src:["present-simple-i-work"], lvq:"11112122"},
+{tp:["Cari kata petunjuk dulu: now/at the moment → -ing; usually/every day → bentuk biasa.","Hafalkan 'kelompok stative' sebagai satu paket: perasaan (like, love, hate), pikiran (know, believe, understand), kepemilikan (have, own)."], src:["present-simple-or-present-continuous","present-continuous-i-am-working"], lvq:"11122212"},
+{tp:["Hafalkan 10 irregular verb paling umum dulu: go-went, see-saw, take-took, make-made, get-got, have-had, come-came, say-said, buy-bought, eat-ate.","Tes cepat: setelah did/didn't, kata kerjanya harus balik ke bentuk kamus."], src:["past-simple-i-worked"], lvq:"11121122"},
+{tp:["Bayangkan film: past continuous = latar yang sedang berjalan, simple past = adegan yang tiba-tiba terjadi.","Pakai pola ini di Speaking Part 2 untuk membuka cerita: 'I was walking to campus when…'."], src:["past-continuous-i-was-working"], lvq:"11121122"},
+{tp:["Bikin kartu 'for vs since' di flashcard: for + durasi, since + titik awal.","Jawab pertanyaan 'Have you ever…?' dengan pola: Yes, I have / No, I haven't + 1 kalimat detail."], src:["present-perfect-simple-i-have-worked"], lvq:"11121122"},
+{tp:["Satu pertanyaan kunci: 'Waktunya sudah selesai?' Ya → V2. Belum / tidak disebut → have/has + V3.","Di Writing Task 1, grafik yang berakhir di tahun lalu → simple past; data 'sampai sekarang' → present perfect."], src:["present-perfect-or-past-simple"], lvq:"11121122"},
+{tp:["Gambar garis waktu kecil: kejadian yang lebih dulu = had + V3.","Jangan berlebihan: kalau urutannya sudah jelas dengan 'before/after', simple past juga benar."], src:["past-perfect-simple-i-had-worked"], lvq:"11211222"},
+{tp:["Untuk 'What are your plans?' di Speaking, pakai going to (rencana) bukan will.","Variasikan: I'm planning to…, I'm hoping to…, I'd like to… supaya tidak monoton."], src:["future","future-be-going-to-i-am-going-to-work"], lvq:"12112112"},
+{tp:["Saat memeriksa tulisanmu, garis bawahi inti subjek tiap kalimat, lalu cek verb-nya.","Hafalkan pasangan: the number of + is · a number of + are."], src:["subject-verb-agreement"], lvq:"12112222"},
+{tp:["Catat daftar uncountable yang sering di IELTS: information, advice, research, equipment, evidence, knowledge, traffic, pollution.","Kalau ragu, cek Cambridge Dictionary: ada tanda [U] = uncountable, [C] = countable."], src:["nouns-countable-and-uncountable"], lvq:"11112122"},
+{tp:["Ucapkan katanya keras-keras: yang menentukan a/an adalah BUNYI pertama.","Cek tulisanmu: setiap countable tunggal (doctor, problem, idea) harus punya a/an/the/my di depannya."], src:["articles"], lvq:"11112212"},
+{tp:["Tanya diri sendiri: 'Aku bicara tentang semua X secara umum, atau X tertentu?' Umum → tanpa the.","Di Writing Task 2, kalimat pembuka biasanya umum: 'Technology…', 'Children…', 'Education…' tanpa the."], src:["articles"], lvq:"12122122"},
+{tp:["Ingat piramida: in (paling luas) → on → at (paling sempit).","Di IELTS Listening (form completion), tanggal sering didikte 'on the 5th of May': tulis tanggalnya saja."], src:["in","on","at"], lvq:"11111222"},
+{tp:["Siapkan 'bank kata grafik': rise/increase, fall/decline + slightly, steadily, sharply.","Tiap paragraf Writing Task 1, pakai minimal 1 pola verb+adverb DAN 1 pola adjective+noun."], src:["adjectives-and-adverbs","increase"], lvq:"11122122"},
+{tp:["Hitung suku kata: 1 suku → -er/-est; 2+ suku → more/most (kecuali yang berakhiran -y: easy → easier).","Untuk grafik, tambahkan penguat: slightly higher, significantly lower, twice as high as."], src:["comparison-adjectives-bigger-biggest-more-interesting"], lvq:"11111222"},
+{tp:["Di Writing Task 2, lunakkan klaim dengan may/might/could ('This could lead to…') supaya terdengar akademis.","Ingat jebakan: mustn't = dilarang, don't have to = tidak perlu."], src:["modal-verbs-and-modality","have-to"], lvq:"11122122"},
+{tp:["Ubah aktif → pasif dalam 3 langkah: object jadi subjek → be (sesuai tense) + V3 → by + pelaku (kalau penting).","Diagram proses di Writing Task 1 hampir selalu present simple pasif: 'is collected', 'are sorted'."], src:["passive-voice"], lvq:"11111222"},
+{tp:["Rumusnya selalu sama: (bentuk be sesuai tense) + V3. Cukup ganti 'be'-nya.","Pakai 'It is widely believed that…' maksimal 1× per esai, jangan berlebihan."], src:["passive-voice"], lvq:"11122122"},
+{tp:["Hafalkan dalam kelompok kecil: enjoy/finish/avoid + -ing; want/decide/hope + to.","Kalau setelah preposisi (in, at, of, about, to di 'look forward to'), selalu -ing."], src:["verb-patterns-verb-ing-or-to-infinitive"], lvq:"11111222"},
+{tp:["Latihan: gabungkan 2 kalimat pendek dari bacaan Pooh jadi 1 kalimat pakai who/which.","Jangan ulang subjek setelah who/which: 'the man who he…' salah."], src:["relative-clauses-defining-and-non-defining","relative-pronouns"], lvq:"11112122"},
+{tp:["Tes cepat: kalau info itu dihapus, apakah kalimat masih jelas? Ya → pakai koma (non-defining).","'..., which…' untuk merujuk seluruh kalimat sangat berguna di Writing Task 2 untuk menjelaskan akibat."], src:["relative-clauses-defining-and-non-defining"], lvq:"11122222"},
+{tp:["Ingat: TIDAK ada 'will' setelah if di tipe 0 dan 1.","Pakai first conditional di Writing Task 2 untuk menunjukkan akibat sebuah kebijakan."], src:["conditionals"], lvq:"11121122"},
+{tp:["Untuk Speaking Part 3 ('What would happen if…?'), jawab langsung dengan 'If…, I think … would…'.","Bedakan nyata (tipe 1) vs khayalan (tipe 2) sebelum memilih bentuk."], src:["conditionals"], lvq:"11112222"},
+{tp:["Tipe 3 = 'menyesali masa lalu'. Rumusnya panjang, jadi latih dengan 3 kalimat tentang pengalamanmu sendiri.","'If I'd known' (I'd = I had) sering terdengar di Listening, jangan tertukar dengan I would."], src:["conditionals"], lvq:"11122122"},
+{tp:["Lihat kata SESUDAH kotak: kalimat lengkap → although/because; noun atau -ing → despite/because of.","Di Writing, pakai variasi: However, In contrast, Nevertheless (jangan 'But' di awal kalimat formal)."], src:["although-and-though","despite-and-in-spite-of","linking-words"], lvq:"11112222"},
+{tp:["Urutan cek: 1) say atau tell? 2) mundurkan tense 1 langkah 3) ganti kata ganti & waktu.","Untuk pertanyaan, ubah jadi urutan kalimat biasa: 'where I lived', bukan 'where did I live'."], src:["reported-speech-indirect-speech"], lvq:"11112222"},
+{tp:["Kerjakan tanpa melihat teori, catat nomor yang salah, lalu buka lagi Day topiknya.","Skor < 70%? Itu normal untuk soal campuran. Ulangi 2 hari lagi dan bandingkan skornya."], src:["present-perfect-or-past-simple","subject-verb-agreement","conditionals"], lvq:"12122222"}
+];
+/* Soal tantangan gaya IELTS (⭐⭐⭐): mulai Day 8 (1 soal), Day 15–28 (2 soal). Kalimat akademis + cari kesalahan. */
+const E2_GR_CH = {
+8:[["Pilih yang paling tepat (Speaking Part 2): 'By the time I ___ medical school, I ___ my mind about becoming a surgeon three times.'",["started / had changed","had started / changed","start / have changed"],0,"Perubahan pikiran terjadi sebelum mulai kuliah → had changed; titik masa lalu → started."]],
+9:[["Pilih jawaban paling natural: 'What are your plans after graduation?'",["I'm going to do my internship in Jakarta, and then I'll probably specialise.","I will to do my internship and then specialising.","I do my internship and then I specialise maybe."],0,"Rencana yang sudah diputuskan → going to; tebakan/belum pasti → will probably."]],
+10:[["Temukan bagian yang SALAH: 'The proportion of elderly people (A) in Japan (B) are expected to rise (C) over the next decade (D).'",["(A)","(B)","(C) — harus 'is expected'","(D)"],2,"Inti subjek 'The proportion' (tunggal) → is expected, bukan are."]],
+11:[["Temukan bagian yang SALAH: 'Recent researches (A) show that a large amount of (B) sugar can increase (C) the risk of diabetes (D).'",["(A) — harus 'research'","(B)","(C)","(D)"],0,"research = uncountable → tidak boleh -es. 'Recent research shows…'."]],
+12:[["Pilih kalimat yang article-nya BENAR semua:",["The graph shows a number of students who studied abroad in the 2010s.","Graph shows the number of students who studied abroad in 2010s.","The graph shows number of a students who studied abroad."],0,"'The graph' (grafik yang dibahas), 'a number of' (banyak), 'the 2010s' (dekade tertentu)."]],
+13:[["Pilih kalimat pembuka esai yang paling tepat:",["Obesity has become a serious problem in many countries.","The obesity has become the serious problem in the many countries.","An obesity has become serious problem in many countries."],0,"Hal umum (obesity) tanpa article; 'a serious problem' (salah satu masalah)."]],
+14:[["Pilih yang BENAR (IELTS Listening, form): 'The appointment is ___ Thursday ___ 2:30 ___ the afternoon.'",["on / at / in","in / on / at","at / in / on"],0,"Hari → on, jam → at, bagian hari → in the afternoon."]],
+15:[["Pilih deskripsi grafik yang BENAR: penjualan naik dari 100 ke 300 dalam 1 tahun.",["Sales tripled, rising dramatically over the year.","Sales rose slightly over the year.","There was a dramatically rise in sales."],0,"100 → 300 = naik 3× (tripled) dan tajam → dramatically. 'a dramatically rise' salah (harus adjective)."],
+ ["Temukan bagian yang SALAH: 'Unemployment decreased (A) gradual (B) between 2010 and 2015 (C), before levelling off (D).'",["(A)","(B) — harus 'gradually'","(C)","(D)"],1,"Menjelaskan verb 'decreased' → adverb: gradually."]],
+16:[["Pilih kalimat Task 1 yang paling tepat:",["Spending on health was almost twice as high as spending on education.","Spending on health was almost twice higher than education.","Spending on health was more higher than on education."],0,"Pola perbandingan kelipatan: twice as high as. 'more higher' salah (dobel)."],
+ ["Temukan bagian yang SALAH: 'Cycling is (A) the most cheap (B) and healthiest way (C) to travel short distances (D).'",["(A)","(B) — harus 'the cheapest'","(C)","(D)"],1,"cheap = 1 suku kata → the cheapest."]],
+17:[["Pilih kalimat esai paling akademis (memberi saran dengan sopan):",["Governments should consider introducing a tax on sugary drinks.","Governments must to introduce a tax on sugary drinks.","Governments can introducing a tax on sugary drinks."],0,"should + V1 (consider) memberi saran; 'must to' dan 'can introducing' salah bentuk."],
+ ["'Students ___ pay for the library – it's free – but they ___ eat inside, because it's forbidden.'",["don't have to / mustn't","mustn't / don't have to","shouldn't / don't have to"],0,"Gratis → tidak perlu bayar (don't have to); dilarang makan → mustn't."]],
+18:[["Pilih kalimat proses (Task 1) yang BENAR:",["First, the beans are harvested and then they are dried in the sun.","First, the beans harvest and then they dry in the sun by farmers.","First, the beans are harvesting and then dried in the sun."],0,"Diagram proses → present simple pasif (are harvested, are dried)."],
+ ["Temukan bagian yang SALAH: 'The vaccine was developed (A) in 2020 and it was (B) distribute (C) to millions of people (D).'",["(A)","(B)","(C) — harus 'distributed'","(D)"],2,"Pasif = was + V3 → was distributed."]],
+19:[["Pilih deskripsi peta yang BENAR (dulu hutan, sekarang perumahan):",["The forest has been cleared and replaced by housing.","The forest has cleared and replaced housing.","The forest was clearing and has replaced by housing."],0,"Perubahan sampai sekarang + pasif → has been cleared, (has been) replaced."],
+ ["Pilih kalimat paling formal untuk esai:",["It is widely believed that exercise improves mental health.","Everybody thinks exercise is good for your mind.","It believes widely that exercise improves mental health."],0,"Pola akademis pasif: It is widely believed that…"]],
+20:[["Temukan bagian yang SALAH: 'Many students avoid (A) to ask (B) questions because they are afraid of (C) making mistakes (D).'",["(A)","(B) — harus 'asking'","(C)","(D)"],1,"avoid + V-ing → avoid asking."],
+ ["'I'll never forget ___ my first patient, and I must remember ___ him a card next week.'",["meeting / to send","to meet / sending","meet / send"],0,"forget/remember + -ing = kenangan masa lalu; remember + to = tugas yang belum dilakukan."]],
+21:[["Gabungkan jadi 1 kalimat: 'Some patients do not take their medicine. These patients often get worse.'",["Patients who do not take their medicine often get worse.","Patients which do not take their medicine often get worse.","Patients who they do not take their medicine often get worse."],0,"Orang → who; jangan ulang subjek 'they'."],
+ ["Temukan bagian yang SALAH: 'Doctors (A) whose work (B) in rural areas (C) often earn less (D).'",["(A)","(B) — harus 'who work'","(C)","(D)"],1,"Butuh subjek untuk verb 'work' → who. 'whose' berarti milik."]],
+22:[["Pilih kalimat dengan koma & relative pronoun yang BENAR:",["Indonesia, which has over 17,000 islands, is the largest archipelago in the world.","Indonesia which has over 17,000 islands is the largest archipelago in the world.","Indonesia, that has over 17,000 islands, is the largest archipelago in the world."],0,"Nama unik → non-defining: koma + which (tidak boleh that)."],
+ ["Pilih lanjutan esai paling tepat: 'Many offices now allow remote work, ___.'",["which has reduced traffic in big cities","that has reduced traffic in big cities","what has reduced traffic in big cities"],0,"Merujuk seluruh kalimat sebelumnya → , which…"]],
+23:[["Pilih kalimat esai yang BENAR:",["If governments invest in public transport, fewer people will drive.","If governments will invest in public transport, fewer people drive.","If governments invested in public transport, fewer people will drive."],0,"Tipe 1: if + present, will + V1."],
+ ["Temukan bagian yang SALAH: 'Unless (A) people don't change (B) their diet, obesity rates will (C) continue to rise (D).'",["(A)","(B) — harus 'change'","(C)","(D)"],1,"unless sudah berarti 'if not' → unless people change."]],
+24:[["Speaking Part 3: 'If you could change one thing about your city, what would it be?' Pilih jawaban paling tepat.",["If I could change one thing, I would improve the public transport.","If I can change one thing, I will improve the public transport.","If I could change one thing, I will improve the public transport."],0,"Situasi khayalan → could … would."],
+ ["Temukan bagian yang SALAH: 'If more people would recycle (A), there would be (B) less waste in (C) landfills (D).'",["(A) — harus 'recycled'","(B)","(C)","(D)"],0,"Bagian if tipe 2 pakai past simple, bukan would → If more people recycled."]],
+25:[["Pilih kalimat yang BENAR:",["If the government had acted earlier, the epidemic would have been controlled.","If the government acted earlier, the epidemic would have controlled.","If the government would have acted earlier, the epidemic had been controlled."],0,"Tipe 3: had + V3, would have been + V3 (pasif)."],
+ ["Pilih kalimat campuran (mixed conditional) yang BENAR: 'Aku nggak belajar kemarin, jadi SEKARANG aku bingung.'",["If I had studied yesterday, I wouldn't be confused now.","If I studied yesterday, I wouldn't have been confused now.","If I had studied yesterday, I won't be confused now."],0,"Masa lalu (had studied) → akibat sekarang (wouldn't be … now)."]],
+26:[["Pilih kalimat esai yang BENAR:",["Despite having many advantages, online learning has some drawbacks.","Despite online learning has many advantages, it has some drawbacks.","Although having many advantages, but online learning has drawbacks."],0,"despite + V-ing; although tidak dipasangkan dengan but."],
+ ["Temukan bagian yang SALAH: 'Many people prefer cars. However (A) public transport is cheaper (B), and therefore (C) more students use it (D).'",["(A) — harus 'However,' (pakai koma)","(B)","(C)","(D)"],0,"However di awal kalimat diikuti koma: 'However, public transport…'."]],
+27:[["'I'll call you tomorrow,' the doctor said to me. → Pilih yang BENAR:",["The doctor told me that he would call me the next day.","The doctor said me that he will call me tomorrow.","The doctor told that he would call me tomorrow."],0,"tell + orang; will → would; tomorrow → the next day."],
+ ["Temukan bagian yang SALAH: 'The examiner asked (A) me where did I grow up (B) and what (C) I studied (D).'",["(A)","(B) — harus 'where I grew up'","(C)","(D)"],1,"Pertanyaan tidak langsung pakai urutan kalimat biasa: where I grew up."]],
+28:[["Temukan bagian yang SALAH: 'Although the number of smokers have fallen (A), smoking still causes (B) a large number of (C) deaths every year (D).'",["(A) — harus 'has fallen'","(B)","(C)","(D)"],0,"The number of → tunggal → has fallen."],
+ ["Pilih kalimat paling akademis & benar:",["If people were more aware of the risks, fewer of them would smoke, which would reduce healthcare costs.","If people are more aware of risks, less of them would smoke, what reduce healthcare costs.","If people would be more aware, fewer would smoking, that reduce the healthcare costs."],0,"Tipe 2 (were … would), fewer + countable, ', which' merujuk seluruh ide."]]
+};
+
 /* ---------- 📐 GRAMMAR HARI INI (Bulan 1, Day 1–28) + 📊 EVALUASI HARI INI · ditambah 2026-12-18 atas permintaan Nadia ---------- */
 const E2_GR_DAYS = E2_GR.length; /* 28 topik = 1 per hari di bulan 1 */
 function e2GR(){ const e = E2(); if (!e.gr || typeof e.gr !== "object") e.gr = {}; return e.gr; }
@@ -3376,36 +3450,63 @@ function e2GrSt(d){ const G = e2GR(); if (!G[d] || typeof G[d] !== "object") G[d
 function e2GrMd(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
 function e2GrHash(n){ n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 4); n = Math.imul(n, 0x27d4eb2d); return (n ^ (n >>> 15)) >>> 0; }
 function e2GrOrd(d, qi, n){ return Array.from({length:n}, (_, i) => i).sort((a, b) => e2GrHash(d*1009 + qi*97 + a*13) - e2GrHash(d*1009 + qi*97 + b*13)); }
-function e2GrScore(d){ const G = E2_GR[d-1], st = e2GrSt(d); let n = 0, ok = 0; G.q.forEach((q, i) => { if (st.a[i] != null) { n++; if (+st.a[i] === q[2]) ok++; } }); return {n, ok, tot:G.q.length}; }
+const E2_GR_CAM = "https://dictionary.cambridge.org/grammar/british-grammar/";
+const E2_GR_LVTX = {1:"⭐ dasar", 2:"⭐⭐ menengah", 3:"⭐⭐⭐ tantangan IELTS"};
+function e2GrNRev(d){ return d >= 28 ? 0 : d >= 22 ? 4 : d >= 15 ? 3 : d >= 8 ? 2 : 0; }
+function e2GrWeek(d){ const w = Math.ceil(d/7), nc = (E2_GR_CH[d]||[]).length, nr = e2GrNRev(d);
+  return w === 1 ? "Minggu 1 · Dasar: 8 soal inti, dari yang paling mudah." : d === 28 ? "Day 28 · Review campuran semua topik + 2 soal tantangan IELTS." : "Minggu "+w+" · 8 soal inti + "+nr+" soal ulangan topik lama (pengulangan berjarak) + "+nc+" soal tantangan gaya IELTS."; }
+function e2GrPickRev(d){
+  const n = e2GrNRev(d), G = e2GR(), out = [], used = new Set(); if (!n) return out;
+  const add = (dd, i) => { const k = dd+":"+i; if (dd < 1 || dd >= d || used.has(k) || out.length >= n) return; used.add(k); out.push(k); };
+  const nw = Math.ceil(n / 2); /* separuh dari soal yang dulu salah (maks 1 per hari, hari terbaru dulu), sisanya acak berjarak */
+  for (let dd = d - 1; dd >= 1 && out.length < nw; dd--) { const st = G[dd]; if (!st || !st.a) continue; const i = E2_GR[dd-1].q.findIndex((q, j) => st.a["o"+j] != null && +st.a["o"+j] !== q[2]); if (i >= 0) add(dd, i); }
+  [1, 3, 7, 14, 2, 5, 10, 4, 6, 12].forEach(back => { const dd = d - back; if (dd >= 1) add(dd, e2GrHash(d*31 + dd) % E2_GR[dd-1].q.length); });
+  return out.slice(0, n);
+}
+function e2GrQs(d){
+  const G = E2_GR[d-1], X = E2_GR_X[d-1], st = e2GrSt(d);
+  if (!Array.isArray(st.rv)) { const r = e2GrPickRev(d); if (e2Date(d) <= todayISO()) { st.rv = r; save(); } else return e2GrBuild(d, G, X, r); }
+  return e2GrBuild(d, G, X, st.rv);
+}
+function e2GrBuild(d, G, X, rv){
+  const own = G.q.map((q, i) => ({k:"o"+i, q, lv:+X.lvq[i] || 1})), lv1 = own.filter(x => x.lv === 1), lv2 = own.filter(x => x.lv !== 1);
+  const rev = rv.map(s => { const [dd, i] = s.split(":").map(Number); return {k:"r"+dd+"_"+i, q:E2_GR[dd-1].q[i], lv:2, from:dd}; });
+  const ch = (E2_GR_CH[d]||[]).map((q, i) => ({k:"c"+i, q, lv:3}));
+  return lv1.concat(lv2, rev, ch);
+}
+function e2GrScore(d){ const st = e2GrSt(d), Q = e2GrQs(d); let n = 0, ok = 0; const wrong = []; Q.forEach((x, i) => { const v = st.a[x.k]; if (v != null) { n++; if (+v === x.q[2]) ok++; else wrong.push(i+1); } }); return {n, ok, tot:Q.length, wrong}; }
 function e2GrMini(d){
   if (d > E2_GR_DAYS) return "";
   const G = E2_GR[d-1], st = e2GrSt(d), s = e2GrScore(d), done = !!st.ok;
-  const sub = esc(G.t)+' · '+(done ? 'skor '+(st.sc0 != null ? st.sc0 : s.ok)+'/'+s.tot+' ✓' : s.n ? s.n+'/'+s.tot+' soal dijawab' : 'teori ±5 menit + '+s.tot+' soal');
+  const sub = esc(G.t)+' · '+(done ? 'skor '+(st.sc0 != null ? st.sc0 : s.ok)+'/'+s.tot+' ✓' : s.n ? s.n+'/'+s.tot+' soal dijawab' : 'teori + tips ±7 menit + '+s.tot+' soal');
   return e2MiniRow("📐", "sun", "Grammar hari ini", sub, done, "e2grx", d, ui.e2grX === d, e2GrCard(d));
 }
-function e2GrPrompt(G){ return "Kamu tutor grammar bahasa Inggris untuk persiapan IELTS. Aku mahasiswa kedokteran dari Indonesia, level sekitar B1. Topik hari ini: "+G.en+" ("+G.t+").\n\n1. Beri aku 5 soal tentang topik ini, SATU PER SATU (campur pilihan ganda dan isian). Tunggu jawabanku dulu sebelum lanjut.\n2. Setiap aku jawab: bilang benar/salah, lalu jelaskan singkat pakai Bahasa Indonesia sederhana (anggap aku belum tahu istilah grammar, jadi jelaskan istilahnya).\n3. Setelah 5 soal, minta aku menulis 2 kalimat sendiri pakai topik ini tentang kehidupanku sebagai mahasiswa kedokteran, lalu koreksi dan beri versi yang lebih natural.\n4. Terakhir, beri skor x/5 dan 1 hal yang perlu aku latih lagi.\n\nJangan langsung kasih jawaban sebelum aku menjawab."; }
+function e2GrPrompt(G){ return "Kamu tutor grammar bahasa Inggris untuk persiapan IELTS. Aku mahasiswa kedokteran dari Indonesia, level sekitar B1. Topik hari ini: "+G.en+" ("+G.t+").\n\n1. Beri aku 5 soal tentang topik ini, SATU PER SATU, dari yang mudah ke yang sulit (campur pilihan ganda dan isian). Tunggu jawabanku dulu sebelum lanjut.\n2. Setiap aku jawab: bilang benar/salah, lalu jelaskan singkat pakai Bahasa Indonesia sederhana (anggap aku belum tahu istilah grammar, jadi jelaskan istilahnya). Pakai aturan yang sesuai dengan Cambridge Grammar.\n3. Setelah 5 soal, minta aku menulis 2 kalimat sendiri pakai topik ini tentang kehidupanku sebagai mahasiswa kedokteran, lalu koreksi dan beri versi yang lebih natural.\n4. Terakhir, beri skor x/5 dan 1 hal yang perlu aku latih lagi.\n\nJangan langsung kasih jawaban sebelum aku menjawab."; }
 function e2GrCard(d){
-  const G = E2_GR[d-1], st = e2GrSt(d), s = e2GrScore(d), all = s.n === s.tot;
-  const msg = s.ok === s.tot ? 'Sempurna! Kamu sudah paham topik ini 🌟' : s.ok >= 6 ? 'Bagus! Baca pembahasan nomor yang salah, lalu ulangi besok pagi 1×.' : s.ok >= 4 ? 'Lumayan. Baca lagi bagian teori yang berhubungan dengan nomor yang salah, lalu klik Ulangi drill.' : 'Topik ini masih asing, wajar kok. Baca teorinya pelan-pelan sekali lagi (fokus ke kotak Rumus), lalu Ulangi drill.';
+  const G = E2_GR[d-1], X = E2_GR_X[d-1], st = e2GrSt(d), Q = e2GrQs(d), s = e2GrScore(d), all = s.n === s.tot, pct = s.tot ? s.ok / s.tot : 0;
+  const msg = pct === 1 ? 'Sempurna! Kamu sudah paham topik ini 🌟' : pct >= 0.75 ? 'Bagus! Baca pembahasan nomor yang salah, lalu ulangi besok pagi 1×.' : pct >= 0.5 ? 'Lumayan. Baca lagi bagian teori & tips yang berhubungan dengan nomor yang salah, lalu klik Ulangi drill.' : 'Topik ini masih asing, wajar kok. Baca teorinya pelan-pelan sekali lagi (fokus ke kotak Rumus), lalu Ulangi drill.';
   return '<div class="card stack e2-gr'+(st.ok?' ok':'')+'">'+
     '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="eyebrow">📐 Grammar hari ini · topik '+d+'/'+E2_GR_DAYS+'</span><h3 style="margin:2px 0">'+esc(G.t)+'</h3><span class="small muted">'+esc(G.en)+'</span></div><span class="chip sun">'+esc(G.lv)+'</span></div>'+
     '<p class="small"><b>Kenapa penting buat IELTS?</b> '+esc(G.why)+'</p>'+
-    '<ol class="small e2-song-steps"><li><b>Baca teori</b> di bawah (±5 menit). Perhatikan kotak Rumus & Jebakan.</li><li><b>Kerjakan 8 soal</b> tanpa scroll ke atas. Jawaban langsung dicek.</li><li>Baca <b>pembahasan</b> nomor yang salah. Itu bagian terpenting.</li><li>(Opsional) Minta GPT kasih 5 soal lagi pakai prompt di bawah.</li></ol>'+
+    '<ol class="small e2-song-steps"><li><b>Baca teori</b> di bawah (±5 menit), lalu <b>tips</b>-nya.</li><li><b>Kerjakan '+s.tot+' soal</b> tanpa scroll ke atas. Urutannya dari mudah ke sulit, jawaban langsung dicek.</li><li>Baca <b>pembahasan</b> nomor yang salah. Itu bagian terpenting.</li><li>(Opsional) Minta GPT kasih 5 soal lagi pakai prompt di bawah.</li></ol>'+
     '<details class="e2-gr-th" open><summary><b>① Teori</b> <span class="small muted">bahasa sederhana</span></summary>'+
       G.th.map(([h, t]) => '<div class="e2-gr-sec"><b>'+esc(h)+'</b><p>'+e2GrMd(t)+'</p></div>').join("")+
       '<div class="e2-gr-f"><b>🧮 Rumus</b><ul>'+G.f.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul></div>'+
       '<div class="e2-gr-sec"><b>Contoh</b>'+G.ex.map(([en, id]) => '<div class="e2-gr-ex"><button class="btn tiny ghost" data-act="e2grsay" data-t="'+esc(en)+'" title="Dengar">🔊</button><span><i>'+esc(en)+'</i><br><span class="muted">'+esc(id)+'</span></span></div>').join("")+'</div>'+
       '<div class="e2-gr-tr"><b>⚠️ Jebakan</b><ul>'+G.tr.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul></div>'+
+      '<div class="e2-gr-tp"><b>💡 Tips</b><ul>'+X.tp.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul></div>'+
+      '<div class="small e2-gr-src">📚 <b>Sumber:</b> aturan di atas mengikuti <i>English Grammar Today</i>, Cambridge Dictionary (Cambridge University Press & Assessment, salah satu penyelenggara IELTS). Mau penjelasan lebih lengkap? '+X.src.map(u => '<a target="_blank" rel="noopener" href="'+E2_GR_CAM+u+'">'+esc(u.replace(/-/g," ").replace(/\s+i\s.*$/,""))+'</a>').join(" · ")+'</div>'+
     '</details>'+
     '<div class="e2-gr-drill"><div class="row" style="justify-content:space-between"><b>② Drill · '+s.tot+' soal</b><span class="small muted">'+s.n+'/'+s.tot+' dijawab · '+s.ok+' benar</span></div>'+
-      G.q.map((q, i) => { const ch = st.a[i], ans = ch != null, ord = e2GrOrd(d, i, q[1].length);
-        return '<div class="e2-grq'+(ans ? (+ch === q[2] ? ' ok' : ' bad') : '')+'"><div class="small"><b>'+(i+1)+'.</b> '+esc(q[0])+'</div><div class="e2-gro">'+
-          ord.map(o => '<button class="btn tiny'+(ans && o === q[2] ? ' right' : ans && o === +ch ? ' wrong' : '')+'" data-act="e2gra" data-d="'+d+'" data-q="'+i+'" data-o="'+o+'"'+(ans ? ' disabled' : '')+'>'+esc(q[1][o])+'</button>').join("")+'</div>'+
+      '<div class="small e2-gr-lvl">📈 '+esc(e2GrWeek(d))+'</div>'+
+      Q.map((x, i) => { const q = x.q, ch = st.a[x.k], ans = ch != null, ord = e2GrOrd(d, i, q[1].length);
+        return '<div class="e2-grq lv'+x.lv+(ans ? (+ch === q[2] ? ' ok' : ' bad') : '')+'"><div class="small"><span class="e2-grtag">'+(x.from ? '🔁 ulangan Day '+x.from : E2_GR_LVTX[x.lv])+'</span></div><div class="small"><b>'+(i+1)+'.</b> '+esc(q[0])+'</div><div class="e2-gro">'+
+          ord.map(o => '<button class="btn tiny'+(ans && o === q[2] ? ' right' : ans && o === +ch ? ' wrong' : '')+'" data-act="e2gra" data-d="'+d+'" data-k="'+x.k+'" data-o="'+o+'"'+(ans ? ' disabled' : '')+'>'+esc(q[1][o])+'</button>').join("")+'</div>'+
           (ans ? '<div class="small e2-gr-why">'+(+ch === q[2] ? '✅ Benar. ' : '❌ Jawaban: <b>'+esc(q[1][q[2]])+'</b>. ')+esc(q[3])+'</div>' : '')+'</div>'; }).join("")+
       (all ? '<div class="e2-gr-res"><b>Skor: '+s.ok+'/'+s.tot+'</b>'+(st.sc0 != null && st.n > 1 ? ' <span class="small muted">(percobaan pertama '+st.sc0+'/'+s.tot+')</span>' : '')+'<p class="small" style="margin:4px 0">'+msg+'</p><button class="btn tiny" data-act="e2grr" data-d="'+d+'">↺ Ulangi drill</button></div>' : '')+
     '</div>'+
-    '<details class="small"><summary><b>③ Latihan tambahan dengan GPT</b> (opsional)</summary><p class="muted" style="margin:6px 0">Salin prompt ini ke ChatGPT. GPT yang tanya, kamu yang jawab (sesuai metode Step 2).</p><pre class="e2-gr-pr" id="e2GrPr'+d+'">'+esc(e2GrPrompt(G))+'</pre><button class="btn tiny solid" data-act="e2grp" data-d="'+d+'">📋 Salin prompt</button></details>'+
-    '<p class="small muted" style="margin:0">Hasilnya masuk ke Evaluasi hari ini. Nggak ngaruh ke selesai/belum harinya. · Ruang Belajar Nadia</p>'+
+    '<details class="small"><summary><b>③ Latihan tambahan dengan GPT</b> (opsional)</summary><p class="muted" style="margin:6px 0">Salin prompt ini ke ChatGPT. GPT yang tanya, kamu yang jawab (sesuai metode Step 2).</p><pre class="e2-gr-pr">'+esc(e2GrPrompt(G))+'</pre><button class="btn tiny solid" data-act="e2grp" data-d="'+d+'">📋 Salin prompt</button></details>'+
+    '<p class="small muted" style="margin:0">Soal disusun sendiri mengikuti aturan Cambridge Grammar (bukan disalin). Hasilnya masuk ke Evaluasi hari ini, nggak ngaruh ke selesai/belum harinya. · Ruang Belajar Nadia</p>'+
   '</div>';
 }
 document.addEventListener("click", ev => {
@@ -3415,8 +3516,8 @@ document.addEventListener("click", ev => {
   if (a === "e2grx") { ui.e2grX = ui.e2grX === d ? null : d; render(); window.scrollTo({top:y}); return; }
   if (a === "e2grp") { const G = E2_GR[d-1]; try { navigator.clipboard.writeText(e2GrPrompt(G)).then(() => toast("Prompt disalin"), () => toast("Salin manual dari kotak di atas")); } catch(err){ toast("Salin manual dari kotak di atas"); } return; }
   const st = e2GrSt(d);
-  if (a === "e2gra") { const q = +el.dataset.q; if (st.a[q] != null) return; st.a[q] = +el.dataset.o; const s = e2GrScore(d);
-    if (s.n === s.tot) { st.n = (st.n||0) + 1; st.sc = s.ok; if (st.sc0 == null) st.sc0 = s.ok; if (!st.ok) st.ok = todayISO(); toast("Drill selesai: "+s.ok+"/"+s.tot+(s.ok >= 7 ? " 🌟" : " · cek pembahasan ya")); } save(); }
+  if (a === "e2gra") { const k = el.dataset.k; if (st.a[k] != null) return; st.a[k] = +el.dataset.o; const s = e2GrScore(d);
+    if (s.n === s.tot) { st.n = (st.n||0) + 1; st.sc = s.ok; if (st.sc0 == null) st.sc0 = s.ok; if (!st.ok) st.ok = todayISO(); toast("Drill selesai: "+s.ok+"/"+s.tot+(s.ok / s.tot >= 0.85 ? " 🌟" : " · cek pembahasan ya")); } save(); }
   if (a === "e2grr") { st.a = {}; save(); }
   render(); window.scrollTo({top:y});
 });
@@ -3448,7 +3549,7 @@ function e2EvItems(d){
   });
   if (d <= E2_GR_DAYS) { const G = E2_GR[d-1], st = e2GrSt(d), s = e2GrScore(d);
     if (s.n < s.tot) out.push({ico:"📐", nm:"Grammar", lv:0, txt:esc(G.t)+': '+(s.n ? s.n+'/'+s.tot+' soal dijawab.' : 'belum dikerjakan.')});
-    else { const sc = st.sc0 != null ? st.sc0 : s.ok, lv = sc >= 7 ? 3 : sc >= 5 ? 2 : 1, wr = G.q.map((q, i) => +st.a[i] === q[2] ? 0 : i+1).filter(Boolean);
+    else { const sc = st.sc0 != null ? st.sc0 : s.ok, p = sc / s.tot, lv = p >= 0.85 ? 3 : p >= 0.6 ? 2 : 1, wr = s.wrong;
       out.push({ico:"📐", nm:"Grammar", lv, txt:esc(G.t)+': '+sc+'/'+s.tot+(wr.length ? ' · salah no. '+wr.join(", ") : ' · semua benar!'), tip: lv < 3 ? 'Besok pagi buka lagi Grammar Day '+d+', klik Ulangi drill, dan pastikan nomor '+(wr.join(", ")||"yang salah")+' sekarang benar.' : ''}); } }
   const dd = e2DDOn(date); if (date >= e2DD().from && date <= todayISO()) out.push({ico:"✍️", nm:"Dikte", lv:dd.length ? 3 : 0, txt: dd.length ? dd.length+' lesson ('+esc(E2_DD[dd[dd.length-1]][1])+') ✓' : 'Nggak dikte (bonus, nggak apa-apa).'});
   return out;
