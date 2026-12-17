@@ -460,6 +460,39 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
 .e2-mini-body>.card{border-top-left-radius:0;border-top-right-radius:0;margin:0}
 .e2-weeks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
 .e2-wk{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px;background:rgba(255,255,255,.9);min-width:0}
+/* Grammar hari ini + Evaluasi hari ini */
+.e2-gr{background:linear-gradient(135deg,#FFF8E6,#F3ECFF);border:1.5px solid #F2DDA0}
+.e2-gr.ok{border-color:#9EDFC9}
+.e2-gr-th>summary{cursor:pointer}
+.e2-gr-sec{margin-top:8px}.e2-gr-sec p{margin:2px 0 0;font-size:.92rem;line-height:1.5}
+.e2-gr-f{background:#fff;border:1.5px dashed var(--sun);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:.9rem}
+.e2-gr-tr{background:#FFF1F1;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:.9rem}
+.e2-gr-f ul,.e2-gr-tr ul{margin:4px 0 0;padding-left:20px}
+.e2-gr-ex{display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:.9rem}
+.e2-gr-drill{display:grid;gap:10px}
+.e2-grq{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.e2-grq.ok{border-color:#9EDFC9}.e2-grq.bad{border-color:#F5B5B7}
+.e2-gro{display:flex;flex-wrap:wrap;gap:6px}
+.e2-gro .btn{white-space:normal;text-align:left}
+.e2-gro .btn.right{background:#E6F8F0;border-color:var(--ok);color:#05664F;opacity:1}
+.e2-gro .btn.wrong{background:#FFE5E6;border-color:var(--bad);color:#B42328;opacity:1}
+.e2-gr-why{background:var(--soft);border-radius:10px;padding:6px 10px}
+.e2-gr-res{background:#E6F8F0;border-radius:12px;padding:10px 12px}
+.e2-gr-pr{white-space:pre-wrap;font-size:.8rem;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;max-height:180px;overflow:auto}
+.e2-ev{background:linear-gradient(135deg,#E9FBF7,#F1EDFF);border:1.5px solid #A8E3D8}
+.e2-evlist{display:grid;gap:8px}
+.e2-evi{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:12px;padding:8px 12px;border-left:5px solid var(--line)}
+.e2-evi.lv1{border-left-color:var(--bad)}.e2-evi.lv2{border-left-color:var(--warn)}.e2-evi.lv3{border-left-color:var(--ok)}
+.e2-evico{font-size:1.2rem;line-height:1.4}
+.e2-evlv{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.e2-evi.lv1 .e2-evlv{color:var(--bad)}.e2-evi.lv2 .e2-evlv{color:var(--warn)}.e2-evi.lv3 .e2-evlv{color:var(--ok)}
+.e2-evfocus{background:#FFF8E6;border-radius:12px;padding:8px 12px;font-size:.92rem}
+.e2-evrefl{background:rgba(255,255,255,.75);border-radius:12px;padding:10px 12px}
+.e2-evdot{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;font-size:.78rem;color:#fff;font-weight:700;padding:0 4px}
+.e2-gr-tp{background:#EAF6FF;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:.9rem}.e2-gr-tp ul{margin:4px 0 0;padding-left:20px}
+.e2-gr-src{margin-top:8px;color:var(--muted)}.e2-gr-src a{text-transform:capitalize}
+.e2-gr-lvl{background:#fff;border-radius:10px;padding:6px 10px;border:1px dashed var(--line)}
+.e2-grtag{font-size:.72rem;font-weight:700;color:var(--muted)}.e2-grq.lv3{border-style:dashed;border-color:#E8C46A}.e2-grq.lv3.ok{border-color:#9EDFC9}.e2-grq.lv3.bad{border-color:#F5B5B7}
 /* Dikte hari ini (DailyDictation) */
 .e2-dd{background:linear-gradient(135deg,#EAF6FF,#F1EDFF);border:1.5px solid #BFD9F4}
 .e2-dd.ok{border-color:#9EDFC9}
@@ -1944,7 +1977,7 @@ function e2Home(){
   e2DayNav(d, cur)+
   '<div class="stack"><div class="row" style="justify-content:space-between"><h3>'+(d === cur && !before ? 'Tugas hari ini' : 'Tugas Day '+d)+' · '+fmt(e2Date(d))+'</h3><span class="small muted">'+D.blocks.length+' blok · ±'+mins+' menit · kerjakan urut dari atas</span></div>'+
     (() => { const li = D.blocks.findIndex(B => /^listen/.test(B.k)), at = li < 0 ? D.blocks.length - 1 : li;
-      return D.blocks.map((B, b) => e2BlockRow(d, b) + (b === at ? e2DictMini(d) + e2SpeakMini(d) + e2SongMini(d) : "")).join(""); })()+
+      return D.blocks.map((B, b) => e2BlockRow(d, b) + (b === at ? e2GrMini(d) + e2DictMini(d) + e2SpeakMini(d) + e2SongMini(d) : "")).join("") + e2EvMini(d); })()+
     (d === cur && !e2DayDone(d) ? '<div class="row"><button class="btn tiny ghost" data-act="e2busy">'+(e.busy[todayISO()] ? '✓ Hari padat aktif' : 'Hari padat? (minimal Flashcard + 1 blok input)')+'</button></div>' : '')+
   '</div>'+
   (late.length ? '<details class="more card"><summary>'+late.length+' hari belum selesai (boleh dikejar, maks 2 hari sekaligus)</summary><div class="row" style="margin-top:10px">'+late.map(x => '<button class="btn tiny" data-act="e2day" data-d="'+x+'">Day '+x+' · '+esc(e2P(E2_PLAN[x-1].place).nm.split(",")[0])+'</button>').join("")+'</div></details>' : '')+
@@ -2294,7 +2327,7 @@ function e2Prompt(kind, id, k){
 
 /* ============================ HANDLER ============================ */
 function e2Go(v){ ui.e2v = v; e2Hush(); render(); window.scrollTo({top:0}); }
-function e2MarkDone(d, b, on){ const e = E2(), k = e2Key(d, b); if (on) e.done[k] = todayISO(); else delete e.done[k]; save(); if (on) { e2CheckDay(d); if (!e2DayDone(d)) toast("Blok selesai! Lanjut blok berikutnya."); } }
+function e2MarkDone(d, b, on){ const e = E2(), k = e2Key(d, b); if (on) e.done[k] = todayISO(); else delete e.done[k]; save(); if (on) { e2CheckDay(d); if (!e2DayDone(d)) toast("Blok selesai! Lanjut blok berikutnya."); else { ui.e2evX = d; setTimeout(() => toast("Semua blok beres! Cek 📊 Evaluasi hari ini"), 2600); } } }
 document.addEventListener("click", ev => {
   const el = ev.target.closest("[data-act]"); if (!el || !/^e2/.test(el.dataset.act)) return;
   const a = el.dataset.act, e = E2(), y = window.scrollY;
@@ -2315,7 +2348,7 @@ document.addEventListener("click", ev => {
     e2srs(){ e2SrsStart(el.dataset.d ? {d:+el.dataset.d, b:+el.dataset.b} : null); },
     e2show(){ ui.e2srs.show = true; render(); },
     e2ans(){ const R = ui.e2srs, id = R.q[R.i], c = e.cards[id], q = +el.dataset.q, fx = document.getElementById("e2FixM"); if (fx && fx.value.trim()) c.m = fx.value.trim();
-      const isNew = !c.due, nx = e2Next(c, q); Object.assign(c, nx); c.due = addDays(todayISO(), nx.iv); if (q < 3) { c.lap = (c.lap||0)+1; R.lup++; if (R.q.filter(x => x === id).length < 3) R.q.push(id); } else R.ok++;
+      const isNew = !c.due, nx = e2Next(c, q); Object.assign(c, nx); c.due = addDays(todayISO(), nx.iv); { const rq = e.revq = (e.revq && typeof e.revq === "object") ? e.revq : {}, rr = rq[todayISO()] = rq[todayISO()] || {n:0, ok:0}; rr.n++; if (q >= 3) rr.ok++; } if (q < 3) { c.lap = (c.lap||0)+1; R.lup++; if (R.q.filter(x => x === id).length < 3) R.q.push(id); } else R.ok++;
       if (isNew) e.newDone[todayISO()] = (e.newDone[todayISO()]||0) + 1; R.n++; e.rev[todayISO()] = (e.rev[todayISO()]||0) + 1; R.i++; R.show = false; save(); render(); },
     e2del(){ if (el.dataset.sure !== "1") { el.dataset.sure = "1"; el.textContent = "Hapus?"; return; } delete e.cards[el.dataset.id]; save(); render(); window.scrollTo({top:y}); },
     e2addw(){ const w = $("#e2AW"), m = $("#e2AM"), x = $("#e2AE"); const r = e2AddCard(w.value, m.value, x.value, el.dataset.src); if (r === true) { toast("Tersimpan: "+w.value); w.value = m.value = x.value = ""; render(); window.scrollTo({top:y}); } else if (r === "ada") toast("Kata ini sudah ada di flashcard"); else toast("Isi katanya dulu"); },
@@ -2889,6 +2922,684 @@ document.addEventListener("click", ev => {
     const r = e2AddCard(w.value, m ? m.value : "", "", "Dikte: "+(nx >= 0 ? E2_DD[nx][1] : "DailyDictation")); toast(r === "ada" ? "Kata ini sudah ada di flashcard" : "Masuk flashcard 🃏"); }
   render(); window.scrollTo({top:y});
 });
+
+/* 28 topik grammar bulan 1: t=judul, en=nama English, lv=CEFR, why, th=[[judul, teori]], f=rumus, ex=[[EN, ID]], tr=jebakan, q=[[soal, opsi, idx benar, pembahasan]] */
+const E2_GR = [
+{t:"Kelas kata & pola kalimat dasar", en:"Parts of speech & sentence structure", lv:"A2", why:"Semua grammar lain dibangun di atas ini. Di IELTS Reading ada soal melengkapi kalimat (sentence completion): kamu harus tahu kotak kosong itu butuh kata benda, kata kerja, atau kata sifat.",
+ th:[["Kelas kata = 'jenis pekerjaan' sebuah kata","Setiap kata punya tugas. **Noun** (kata benda) = nama orang/benda/ide: doctor, hospital, health. **Verb** (kata kerja) = aksi atau keadaan: treat, is, feel. **Adjective** (kata sifat) = menjelaskan noun: a **busy** doctor. **Adverb** (kata keterangan) = menjelaskan verb/adjective, sering berakhiran -ly: she works **quickly**."],
+  ["Pola kalimat paling dasar: S + V + O","**Subject** (S) = siapa/apa yang melakukan. **Verb** (V) = aksinya. **Object** (O) = yang dikenai aksi. Contoh: The nurse (S) checks (V) the patient (O). Bahasa Inggris WAJIB punya subject dan verb di setiap kalimat lengkap, beda dengan Bahasa Indonesia yang kadang boleh tanpa verb ('Dia dokter')."],
+  ["Kalimat tanpa kata kerja aksi → pakai 'be'","Kalau tidak ada aksi, pakai **to be** (am/is/are) sebagai verb: She **is** a doctor. The room **is** cold. Kesalahan paling sering orang Indonesia: 'She a doctor' (tanpa is)."]],
+ f:["S + V + O → The nurse checks the patient.","S + be + noun/adjective → The patient is tired."],
+ ex:[["My sister studies medicine.","Kakakku kuliah kedokteran. (S=My sister, V=studies, O=medicine)"],["The lecture was very long.","Kuliahnya panjang banget. (be = was, 'very' adverb, 'long' adjective)"],["He speaks English fluently.","Dia bicara bahasa Inggris dengan lancar. (fluently = adverb)"]],
+ tr:["Jangan lupa 'be': 'I am tired', bukan 'I tired'.","Akhiran membantu menebak kelas kata: -tion/-ment/-ness = noun, -ful/-ous/-ive = adjective, -ly = adverb (biasanya)."],
+ q:[["She ___ a medical student.",["is","are","—"],0,"Kalimat butuh verb. 'She' pasangannya 'is'. Tanpa verb (pilihan —) kalimatnya tidak lengkap."],
+  ["Pilih kata yang termasuk NOUN (kata benda):",["happiness","happy","happily"],0,"Akhiran -ness membentuk noun (kebahagiaan). happy = adjective, happily = adverb."],
+  ["The doctor explained the result ___.",["clear","clearly","clearness"],1,"Yang dijelaskan adalah cara menjelaskan (verb 'explained'), jadi butuh adverb: clearly."],
+  ["He has a ___ voice.",["beautifully","beauty","beautiful"],2,"Menjelaskan noun 'voice' → butuh adjective: beautiful."],
+  ["Dalam kalimat 'The students read the article', OBJECT-nya adalah…",["The students","read","the article"],2,"Object = yang dikenai aksi 'read' → the article."],
+  ["Mana kalimat yang BENAR?",["My friends very kind.","My friends are very kind.","My friends is very kind."],1,"Butuh 'be'. Subjek jamak (friends) → are."],
+  ["Many people suffer from ___ during exams.",["anxious","anxiety","anxiously"],1,"Setelah 'suffer from' butuh noun (benda/hal): anxiety (kecemasan). anxious = adjective."],
+  ["The results were ___ different from what we expected.",["complete","completely","completion"],1,"Menjelaskan adjective 'different' → butuh adverb: completely."]]},
+
+{t:"Simple Present", en:"Present simple", lv:"A2", why:"Dipakai untuk fakta umum dan kebiasaan. Di IELTS Speaking Part 1 (tentang dirimu, rutinitas, hobi) tense ini paling sering dipakai, dan kesalahan '-s' langsung terdengar oleh penguji.",
+ th:[["Kapan dipakai?","Untuk (1) **kebiasaan/rutinitas**: I study every night. (2) **fakta umum** yang selalu benar: The heart pumps blood. (3) **jadwal tetap**: The class starts at 8."],
+  ["Aturan '-s' (yang paling sering salah)","Kalau subjeknya **he / she / it** atau satu orang/benda (my mother, the patient), kata kerjanya **ditambah -s/-es**: she work**s**, it hurt**s**, he watch**es**. Untuk I / you / we / they: tanpa -s."],
+  ["Kalimat negatif & tanya pakai do/does","Negatif: I **don't** like coffee. She **doesn't** like coffee (kata kerja kembali polos, TANPA -s: doesn't like, bukan doesn't likes). Tanya: **Do** you smoke? **Does** he smoke?"]],
+ f:["I/you/we/they + V1 → They live in Bandung.","he/she/it + V1 + s/es → She lives in Bandung.","doesn't / does + V1 polos → Does she live…? She doesn't live…"],
+ ex:[["I usually wake up at 5 a.m.","Aku biasanya bangun jam 5 pagi. (kebiasaan)"],["Water boils at 100°C.","Air mendidih pada 100°C. (fakta)"],["My father doesn't drink coffee.","Ayahku tidak minum kopi."]],
+ tr:["'She don't…' salah → 'She doesn't…'.","Setelah does/doesn't, verb TANPA -s: 'Does it hurt?' bukan 'Does it hurts?'.","Kata kerja berakhiran -ch, -sh, -ss, -x, -o tambah -es (watches, goes); konsonan + y → -ies (study → studies)."],
+ q:[["My mother ___ in a hospital.",["work","works","working"],1,"Subjek 'my mother' = she → tambah -s: works."],
+  ["They ___ English at home.",["speak","speaks","speaking"],0,"They → tanpa -s."],
+  ["She ___ like spicy food.",["don't","doesn't","isn't"],1,"She + negatif kata kerja → doesn't."],
+  ["___ your brother play football?",["Do","Does","Is"],1,"Brother = he → Does."],
+  ["The Earth ___ around the Sun.",["go","goes","is go"],1,"Fakta umum, subjek it → goes (-es karena berakhiran o)."],
+  ["He ___ every evening.",["studys","studies","study"],1,"Konsonan + y → ganti -ies: studies."],
+  ["Mana yang BENAR?",["Does she wants tea?","Does she want tea?","Do she want tea?"],1,"Does + verb polos (want)."],
+  ["In my free time, I usually ___ novels.",["read","reads","am read"],0,"Subjek I → verb polos tanpa -s. Kebiasaan → simple present."]]},
+
+{t:"Present Continuous vs Simple Present", en:"Present continuous vs present simple", lv:"A2–B1", why:"Membedakan 'kebiasaan' dan 'sedang terjadi' membuat jawaban Speaking-mu terdengar natural, mis. 'I usually study at home, but this week I'm studying at the library'.",
+ th:[["Present Continuous = sedang berlangsung","Rumus: **am/is/are + V-ing**. Dipakai untuk aksi yang **sedang terjadi sekarang** (I'm reading right now) atau **sementara/periode ini** (I'm working on a project this month)."],
+  ["Bedanya dengan Simple Present","Simple present = kebiasaan/permanen (I live in Jakarta). Present continuous = sekarang/sementara (I'm living with my aunt this semester). Kata petunjuk: now, right now, at the moment, currently, this week → continuous. Usually, always, every day, often → simple."],
+  ["Stative verbs: kata kerja 'keadaan' TIDAK pakai -ing","Kata kerja yang menunjukkan perasaan/pikiran/kepemilikan biasanya tidak dipakai dalam bentuk -ing: **know, understand, believe, like, love, hate, want, need, own, belong, seem**. Jadi: I **understand** now (bukan I'm understanding)."]],
+ f:["am/is/are + V-ing → She is studying now.","Stative: know, like, want, need, believe → simple present walau 'sekarang'."],
+ ex:[["Look! It's raining.","Lihat! Lagi hujan. (sedang terjadi)"],["I'm preparing for IELTS these days.","Akhir-akhir ini aku lagi persiapan IELTS. (periode sementara)"],["I know the answer.","Aku tahu jawabannya. (stative, bukan 'I'm knowing')"]],
+ tr:["Jangan lupa 'be': 'She studying' salah → 'She is studying'.","'I am agree' salah! agree adalah verb → 'I agree'."],
+ q:[["Be quiet! The baby ___.",["sleeps","is sleeping","sleep"],1,"Sedang terjadi saat ini → present continuous."],
+  ["I ___ coffee every morning.",["drink","am drinking","drinking"],0,"Kebiasaan (every morning) → simple present."],
+  ["She ___ what you mean.",["is understanding","understands","understand"],1,"understand = stative verb → simple present, dan she → -s."],
+  ["At the moment, we ___ for the exam.",["study","are studying","studies"],1,"'At the moment' → continuous."],
+  ["This semester I ___ with my cousin because my flat is being repaired.",["live","am living","lives"],1,"Situasi sementara → continuous."],
+  ["Mana yang BENAR?",["I am agree with you.","I agree with you.","I agreeing with you."],1,"agree adalah verb (stative) → I agree."],
+  ["He usually ___ the bus, but today he ___.",["takes / is walking","is taking / walks","take / walking"],0,"Kebiasaan = takes; hari ini (sementara) = is walking."],
+  ["This soup ___ delicious.",["is tasting","tastes","taste"],1,"taste di sini = keadaan (rasanya), stative → tastes."]]},
+
+{t:"Simple Past", en:"Past simple", lv:"A2", why:"Untuk bercerita tentang masa lalu. IELTS Speaking Part 2 sering minta 'Describe a time when…', jadi kamu akan bercerita 2 menit penuh pakai tense ini.",
+ th:[["Kapan dipakai?","Untuk kejadian yang **sudah selesai di waktu tertentu di masa lalu**: yesterday, last week, in 2020, two days ago, when I was a child."],
+  ["Bentuk kata kerja lampau (V2)","**Regular verb**: tambah -ed (worked, studied, stopped). **Irregular verb**: bentuknya berubah dan harus dihafal (go → went, see → saw, eat → ate, take → took, buy → bought). V2 sama untuk semua subjek (I/she/they went)."],
+  ["Negatif & tanya pakai did","Negatif: I **didn't go**. Tanya: **Did** you **go**? Setelah did/didn't, kata kerja kembali ke bentuk dasar (V1): didn't went ❌ → didn't go ✅."]],
+ f:["S + V2 → She visited Bali last year.","S + didn't + V1 → She didn't visit Bali.","Did + S + V1? → Did she visit Bali?"],
+ ex:[["I graduated from high school in 2023.","Aku lulus SMA tahun 2023."],["We went to the beach last weekend.","Kami ke pantai akhir pekan lalu. (go → went)"],["She didn't sleep well last night.","Dia nggak tidur nyenyak semalam."]],
+ tr:["didn't + V1: 'didn't saw' ❌ → 'didn't see' ✅.","Ejaan: stop → stopped (huruf dobel), study → studied, plan → planned."],
+ q:[["Yesterday I ___ a great movie.",["see","saw","seen"],1,"Yesterday → simple past; see → saw (irregular)."],
+  ["She ___ to Japan in 2019.",["goes","went","has gone"],1,"Waktu spesifik lampau (2019) → went."],
+  ["We ___ the answer.",["didn't knew","didn't know","not knew"],1,"didn't + V1 → didn't know."],
+  ["___ you finish your homework last night?",["Do","Did","Were"],1,"Lampau + verb finish → Did."],
+  ["He ___ smoking two years ago.",["stoped","stopped","stops"],1,"stop → stopped (konsonan didobel)."],
+  ["The patient ___ pain in his chest yesterday.",["feeled","felt","feel"],1,"feel → felt (irregular)."],
+  ["Mana yang BENAR?",["Did she called you?","Did she call you?","Does she called you?"],1,"Did + V1 (call)."],
+  ["When I was a child, I ___ milk every day.",["drank","drink","drunk"],0,"Kebiasaan di masa lalu tetap simple past: drink → drank (drunk = V3)."]]},
+
+{t:"Past Continuous", en:"Past continuous (vs past simple)", lv:"B1", why:"Membuat cerita di Speaking Part 2 lebih hidup: latar suasana (was raining) + kejadian utama (I met…). Penguji menilai 'grammatical range', jadi variasi tense = nilai lebih.",
+ th:[["Bentuk & arti","Rumus: **was/were + V-ing**. Artinya **sedang berlangsung pada suatu titik di masa lalu**: At 9 p.m. yesterday, I was studying. (I/he/she/it → was; you/we/they → were)"],
+  ["Pasangan klasik: when & while","Aksi panjang (latar) = past continuous; aksi pendek yang memotong = simple past. I **was cooking** when the phone **rang**. Biasanya: **while** + continuous (aksi panjang), **when** + simple past (aksi pendek)."],
+  ["Dua aksi panjang bersamaan","While I **was reading**, my brother **was playing** games. (keduanya continuous)"]],
+ f:["was/were + V-ing → They were sleeping.","Latar (continuous) + kejadian (past simple): I was walking home when it started to rain."],
+ ex:[["What were you doing at 8 last night?","Kamu lagi ngapain jam 8 semalam?"],["She was driving when she saw the accident.","Dia lagi nyetir waktu lihat kecelakaan itu."],["While the doctor was talking, the patient fainted.","Waktu dokter lagi bicara, pasiennya pingsan."]],
+ tr:["Stative verbs juga tidak pakai -ing di sini: 'I was knowing' ❌ → 'I knew' ✅.","they/we/you → were, bukan was."],
+ q:[["I ___ TV when you called me.",["watched","was watching","am watching"],1,"Aksi panjang yang terpotong telepon → past continuous."],
+  ["They ___ dinner at 7 p.m. yesterday.",["were having","was having","have"],0,"Titik waktu lampau + they → were having."],
+  ["She was walking home when it ___ to rain.",["was starting","started","starts"],1,"Aksi pendek yang memotong → simple past."],
+  ["___ I was studying, my phone rang.",["While","During","When"],0,"While + aksi panjang (continuous). 'During' harus diikuti noun (during the lecture)."],
+  ["What ___ you doing at midnight?",["was","were","did"],1,"you → were + doing."],
+  ["The power went out while we ___ the exam.",["took","were taking","take"],1,"Setelah while: aksi panjang → continuous."],
+  ["Mana yang BENAR?",["I was knowing him for years.","I knew him for years.","I was know him."],1,"know = stative → simple past (knew)."],
+  ["When the doctor arrived, the nurse ___ the patient's blood pressure.",["was checking","checks","is checking"],0,"Sedang berlangsung saat dokter datang → past continuous."]]},
+
+{t:"Present Perfect", en:"Present perfect", lv:"B1", why:"Tense ini tidak ada padanannya di Bahasa Indonesia, jadi sering salah. Padahal sangat sering di IELTS: 'I have lived here for 10 years', 'Technology has changed our lives'.",
+ th:[["Bentuk","**have/has + V3** (past participle). I/you/we/they → have; he/she/it → has. V3: worked, studied (regular); gone, seen, eaten, written, been (irregular)."],
+  ["Tiga fungsi utama","(1) **Pengalaman** tanpa menyebut kapan: I've been to Bali. (2) **Mulai di masa lalu, masih berlangsung sampai sekarang**: I've lived here **for** 5 years / **since** 2020. (3) **Baru saja terjadi & hasilnya terasa sekarang**: I've lost my keys (sekarang nggak punya kunci)."],
+  ["for vs since","**for** + durasi (for 3 years, for two weeks). **since** + titik awal (since 2020, since Monday, since I was a child)."]],
+ f:["have/has + V3 → She has finished her report.","for + durasi · since + titik awal","Kata petunjuk: ever, never, already, yet, just, so far, recently"],
+ ex:[["Have you ever tried durian?","Kamu pernah coba durian?"],["I've studied English since 2018.","Aku belajar bahasa Inggris sejak 2018 (dan masih sampai sekarang)."],["She hasn't finished yet.","Dia belum selesai."]],
+ tr:["'I have went' ❌ → 'I have gone' ✅ (pakai V3, bukan V2).","Jangan pakai waktu spesifik lampau: 'I have seen him yesterday' ❌ → 'I saw him yesterday' ✅."],
+ q:[["I ___ in Bandung since 2015.",["live","have lived","lived"],1,"Sejak 2015 sampai sekarang → present perfect."],
+  ["She ___ to London twice.",["has been","have been","was"],0,"Pengalaman (tanpa waktu spesifik), she → has been."],
+  ["We have known each other ___ ten years.",["since","for","from"],1,"Durasi (ten years) → for."],
+  ["He has worked here ___ January.",["for","since","ago"],1,"Titik awal (January) → since."],
+  ["Have you ___ sushi?",["ever eaten","ever ate","eat ever"],0,"have + V3: eat → eaten."],
+  ["I haven't finished my essay ___.",["already","yet","just"],1,"Kalimat negatif → yet (belum)."],
+  ["Mana yang BENAR?",["I have went there.","I have gone there.","I have go there."],1,"have + V3 (gone)."],
+  ["The number of smokers ___ significantly over the last decade.",["has decreased","decreased yesterday","decrease"],0,"Rentang sampai sekarang (over the last decade) → present perfect. Pola ini sering di Writing Task 1."]]},
+
+{t:"Present Perfect vs Simple Past", en:"Present perfect vs past simple", lv:"B1", why:"Salah satu pasangan tense paling sering tertukar di Writing dan Speaking. Kuncinya cuma satu pertanyaan: 'waktunya sudah selesai atau masih nyambung ke sekarang?'",
+ th:[["Simple Past = waktunya sudah tertutup","Ada (atau jelas ada) waktu spesifik yang **sudah selesai**: yesterday, last year, in 2010, when I was young, ago. → I **visited** Rome **in 2019**."],
+  ["Present Perfect = nyambung ke sekarang","Waktunya **tidak disebut** atau **belum selesai**: ever, never, so far, this week (belum selesai), recently, for/since. → I **have visited** Rome twice (dalam hidupku sampai sekarang)."],
+  ["Pola percakapan alami","Biasanya mulai dengan present perfect (umum), lalu detail pakai simple past: 'Have you ever been to Bali?' – 'Yes, I **have**. I **went** there last year and it **was** amazing.'"]],
+ f:["Waktu selesai (yesterday, ago, in 2010, last…) → V2","Tanpa waktu / sampai sekarang (ever, never, yet, since, for, so far) → have/has + V3"],
+ ex:[["I've lost my phone. I lost it on the bus yesterday.","HP-ku hilang (sekarang). Hilangnya di bus kemarin (detail waktu)."],["She has written three books.","Dia sudah menulis 3 buku (sampai sekarang)."],["Shakespeare wrote many plays.","Shakespeare menulis banyak drama (beliau sudah wafat, periodenya selesai)."]],
+ tr:["'ago' selalu simple past: 'I have arrived two hours ago' ❌ → 'I arrived two hours ago' ✅.","'When' pertanyaan waktu spesifik → simple past: 'When did you arrive?' bukan 'When have you arrived?'."],
+ q:[["I ___ my keys. I can't open the door.",["lost","have lost","lose"],1,"Hasilnya terasa sekarang (nggak bisa buka pintu), tanpa waktu → present perfect."],
+  ["She ___ the report two days ago.",["has finished","finished","finishes"],1,"'ago' → simple past."],
+  ["___ you ever ___ a horse?",["Did / ride","Have / ridden","Have / rode"],1,"'ever' (pengalaman sampai sekarang) → have + V3 (ridden)."],
+  ["When ___ you ___ to Jakarta?",["have / moved","did / move","has / move"],1,"Tanya 'when' (waktu spesifik) → simple past."],
+  ["So far this year, I ___ five books.",["read","have read","was reading"],1,"'So far this year' = periode belum selesai → present perfect."],
+  ["My grandfather ___ as a teacher for 30 years. He retired in 2010.",["has worked","worked","works"],1,"Sudah pensiun → periode selesai → simple past."],
+  ["Mana yang BENAR?",["I have seen him last week.","I saw him last week.","I have saw him last week."],1,"'last week' → simple past."],
+  ["Internet use ___ dramatically since 2000.",["increased","has increased","increases"],1,"since → present perfect."]]},
+
+{t:"Past Perfect", en:"Past perfect", lv:"B1–B2", why:"Dipakai untuk menunjukkan urutan dua kejadian di masa lalu. Memakainya dengan benar saat bercerita di Speaking Part 2 adalah tanda 'grammatical range' yang dicari penguji untuk band 7+.",
+ th:[["Bentuk","**had + V3**, sama untuk semua subjek: I had finished, she had left."],
+  ["Arti: 'sudah … sebelum …' di masa lalu","Kalau ada dua kejadian di masa lalu, kejadian yang **lebih dulu** pakai past perfect, yang belakangan pakai simple past. When I **arrived** at the station, the train **had** already **left**. (kereta berangkat dulu, baru aku datang)"],
+  ["Kata yang sering menyertai","before, after, by the time, already, when, never… before. By the time the ambulance **arrived**, the patient **had stopped** breathing."]],
+ f:["had + V3 (kejadian lebih dulu) + simple past (kejadian kemudian)","By the time + V2, S + had + V3"],
+ ex:[["I had never seen snow before I went to Korea.","Aku belum pernah lihat salju sebelum ke Korea."],["She was tired because she had worked all night.","Dia capek karena semalaman kerja."],["After we had eaten, we went for a walk.","Setelah makan, kami jalan-jalan."]],
+ tr:["Kalau urutannya sudah jelas dengan 'before/after', simple past saja juga boleh. Past perfect paling penting ketika urutannya bisa membingungkan.","had + V3, bukan V2: 'had went' ❌ → 'had gone' ✅."],
+ q:[["When we got to the cinema, the film ___.",["already started","had already started","has already started"],1,"Film mulai lebih dulu dari kedatangan kami → past perfect."],
+  ["She ___ her keys, so she couldn't get in.",["had lost","has lost","loses"],0,"Kehilangan terjadi sebelum tidak bisa masuk (masa lalu) → had lost."],
+  ["By the time the doctor arrived, the patient ___ consciousness.",["lost","had lost","has lost"],1,"By the time + kejadian sebelumnya → past perfect."],
+  ["I ___ never ___ sushi before I visited Japan.",["have / eaten","had / eaten","had / ate"],1,"Pengalaman sebelum titik masa lalu → had + V3 (eaten)."],
+  ["After he ___ the exam, he went home.",["had finished","has finished","finish"],0,"Selesai ujian dulu, baru pulang → had finished."],
+  ["Mana yang BENAR?",["They had went home.","They had gone home.","They had go home."],1,"had + V3 (gone)."],
+  ["He was nervous because he ___ in front of a crowd before.",["had never spoken","never speaks","has never spoken"],0,"Pengalaman sebelum titik masa lalu (was nervous) → past perfect."],
+  ["The streets were wet because it ___ during the night.",["rained","had rained","has rained"],1,"Hujan lebih dulu, jalan basah kemudian → had rained."]]},
+
+{t:"Bentuk masa depan", en:"Future forms: will, be going to, present continuous", lv:"B1", why:"IELTS Speaking sering bertanya rencana: 'What are your plans for the future?'. Memakai bentuk yang tepat membuatmu terdengar natural, bukan 'will' terus.",
+ th:[["will + V1","Untuk (1) **keputusan spontan** saat bicara: 'The phone's ringing.' – 'I'll get it.' (2) **prediksi berdasarkan pendapat**: I think it **will** rain. (3) **janji/tawaran**: I'll help you."],
+  ["be going to + V1","Untuk (1) **rencana yang sudah diputuskan sebelumnya**: I'm going to study abroad next year. (2) **prediksi dengan bukti yang terlihat**: Look at those clouds, it's going to rain."],
+  ["Present continuous untuk masa depan","Untuk **janji/jadwal pribadi yang sudah diatur** (biasanya ada waktu & tempat): I'm meeting my supervisor tomorrow at 10."]],
+ f:["Spontan / pendapat → will + V1","Rencana / ada bukti → am/is/are going to + V1","Jadwal yang sudah diatur → am/is/are + V-ing"],
+ ex:[["I'm going to become a surgeon.","Aku mau jadi dokter bedah (rencana)."],["I think AI will change medicine.","Menurutku AI akan mengubah dunia kedokteran (prediksi pendapat)."],["We're flying to Bali on Friday.","Kami terbang ke Bali hari Jumat (sudah pesan tiket)."]],
+ tr:["Setelah will TIDAK pakai to: 'will to go' ❌ → 'will go' ✅.","Jangan lupa 'be' di going to: 'I going to' ❌ → 'I'm going to' ✅."],
+ q:[["'I'm thirsty.' – 'Wait, I ___ you some water.'",["will get","am going to get","get"],0,"Keputusan spontan saat itu juga → will."],
+  ["Look at that car! It ___ crash!",["will","is going to","crashes"],1,"Prediksi dengan bukti yang terlihat → going to."],
+  ["I ___ my dentist tomorrow at 3 p.m. It's booked.",["will see","am seeing","see"],1,"Janji yang sudah diatur → present continuous."],
+  ["She has decided. She ___ medicine.",["will study","is going to study","studies"],1,"Rencana yang sudah diputuskan → going to."],
+  ["I think more people ___ electric cars in the future.",["will use","are using","use"],0,"Prediksi pendapat (I think) → will."],
+  ["Mana yang BENAR?",["I will to call you.","I will call you.","I will calling you."],1,"will + V1 polos."],
+  ["Mana yang BENAR?",["We going to travel.","We are going to travel.","We are going travel."],1,"be + going to + V1."],
+  ["Don't worry, I ___ tell anyone your secret.",["won't","am not going","don't"],0,"Janji → will/won't."]]},
+
+{t:"Kesesuaian subjek–kata kerja", en:"Subject–verb agreement", lv:"B1", why:"Kesalahan 'is/are' dan '-s' adalah kesalahan yang paling banyak menurunkan skor Grammatical Range & Accuracy di Writing. Banyak subjek 'menjebak' karena panjang.",
+ th:[["Aturan inti","Subjek **tunggal** → verb tunggal (is, was, has, V-s). Subjek **jamak** → verb jamak (are, were, have, V1)."],
+  ["Jebakan 1: subjek panjang","Cari **inti** subjeknya, abaikan frasa di tengah. The **number** of students **is** increasing (intinya 'number', tunggal). The **results** of the study **are** clear (intinya 'results', jamak)."],
+  ["Jebakan 2: kata yang terdengar jamak tapi tunggal","**everyone, everybody, someone, nobody, each, every** → tunggal: Everyone **is** here. **The number of** → tunggal, tetapi **a number of** (= banyak) → jamak: A number of patients **are** waiting. **Uncountable** (information, news, advice, research) → tunggal: The news **is** good."]],
+ f:["Inti subjek tunggal → is/was/has/V-s","Inti subjek jamak → are/were/have/V1","The number of … is · A number of … are"],
+ ex:[["The quality of hospitals in rural areas is improving.","Kualitas RS di daerah pedesaan membaik (inti: quality)."],["Each of the students has a laptop.","Setiap mahasiswa punya laptop (each = tunggal)."],["Two thirds of the population live in cities.","Dua pertiga penduduk tinggal di kota (pecahan + noun jamak/kolektif → biasanya jamak)."]],
+ tr:["'People is' ❌ → 'People are' ✅ (people sudah jamak).","'The news are' ❌ → 'The news is' ✅."],
+ q:[["The number of tourists ___ grown rapidly.",["have","has","are"],1,"'The number of' → inti 'number' tunggal → has."],
+  ["A number of patients ___ waiting outside.",["is","are","was"],1,"'A number of' = banyak → jamak → are."],
+  ["Everyone in my family ___ coffee.",["love","loves","are loving"],1,"everyone = tunggal → loves."],
+  ["The results of the experiment ___ surprising.",["was","were","is"],1,"Inti 'results' jamak → were."],
+  ["The information you gave me ___ very useful.",["were","was","are"],1,"information = uncountable → tunggal → was."],
+  ["People in big cities ___ more stressed.",["is","are","has"],1,"people = jamak → are."],
+  ["Each of the rooms ___ a window.",["have","has","are having"],1,"each = tunggal → has."],
+  ["The students, as well as their teacher, ___ excited about the trip.",["is","are","was"],1,"Inti subjek = The students (jamak). Frasa 'as well as…' tidak mengubah subjek → are."]]},
+
+{t:"Countable & uncountable", en:"Countable and uncountable nouns", lv:"B1", why:"Menentukan apakah pakai a/an, many/much, few/little. Di Writing kata seperti 'information', 'advice', 'research', 'equipment' sering salah ditulis jamak ('informations' ❌).",
+ th:[["Countable = bisa dihitung","Punya bentuk tunggal & jamak: one patient, two patients; a book, books. Boleh pakai a/an dan angka."],
+  ["Uncountable = tidak bisa dihitung langsung","Tidak punya bentuk jamak dan tidak pakai a/an: **water, money, information, advice, research, news, equipment, furniture, knowledge, homework, traffic, evidence**. Untuk menghitungnya pakai satuan: a piece of advice, two pieces of information, a glass of water."],
+  ["Kata pengukur yang berpasangan","Countable: **many, few, a few, a number of, fewer**. Uncountable: **much, little, a little, an amount of, less**. Keduanya: a lot of, some, any, plenty of."]],
+ f:["many / few / fewer / a number of + countable jamak","much / little / less / an amount of + uncountable","a piece of + advice/information/equipment"],
+ ex:[["She gave me some useful advice.","Dia kasih saran yang berguna (bukan 'advices')."],["How many hours do you sleep? / How much water do you drink?","Berapa jam kamu tidur? / Berapa banyak air yang kamu minum?"],["There is less traffic on Sundays.","Hari Minggu lalu lintas lebih sepi."]],
+ tr:["'informations, advices, researches, equipments' ❌ selalu tanpa -s.","'less people' secara formal salah → 'fewer people' ✅ (people countable)."],
+ q:[["Can you give me some ___?",["advices","advice","an advice"],1,"advice = uncountable → tanpa -s dan tanpa a."],
+  ["How ___ money do you need?",["many","much","few"],1,"money = uncountable → much."],
+  ["There are ___ students in the library today.",["little","few","less"],1,"students = countable jamak → few."],
+  ["The hospital needs new ___.",["equipments","equipment","an equipment"],1,"equipment = uncountable."],
+  ["I have ___ time, so let's hurry.",["a few","little","many"],1,"time (waktu) = uncountable → little."],
+  ["___ people die from heart disease than from cancer in some countries.",["Less","Fewer","Little"],1,"people = countable → fewer."],
+  ["Mana yang BENAR?",["I need an information.","I need a piece of information.","I need informations."],1,"Pakai satuan: a piece of information."],
+  ["The researchers collected a large ___ of data.",["number","amount","many"],1,"data diperlakukan uncountable dalam bahasa umum → amount."]]},
+
+{t:"Article a / an / the", en:"Articles: a, an, the", lv:"B1", why:"Bahasa Indonesia tidak punya article, jadi ini kesalahan nomor 1 pelajar Indonesia di IELTS Writing. Penguji langsung melihatnya di setiap kalimat.",
+ th:[["a / an = 'sebuah', yang mana saja, disebut pertama kali","Untuk **countable tunggal** yang belum spesifik. **a** sebelum BUNYI konsonan (a doctor, a university /yu/), **an** sebelum BUNYI vokal (an apple, an hour /aʊ/, an MRI /em/). Yang dilihat bunyinya, bukan hurufnya!"],
+  ["the = 'yang itu', sudah jelas yang mana","Pakai **the** kalau pendengar tahu benda mana yang dimaksud: (1) sudah disebut sebelumnya: I saw **a** cat. **The** cat was black. (2) hanya ada satu: **the** sun, **the** internet. (3) dijelaskan secara spesifik: **the** book on the table. (4) superlatif: **the** best."],
+  ["Countable tunggal TIDAK boleh berdiri sendiri","'She is doctor' ❌ → 'She is **a** doctor' ✅. Countable tunggal hampir selalu butuh a/an/the/my/this."]],
+ f:["a + bunyi konsonan · an + bunyi vokal","the = spesifik / sudah disebut / satu-satunya / superlatif","Countable tunggal butuh a/an/the/my/this"],
+ ex:[["I'm a medical student at a university in Jakarta.","Aku mahasiswa kedokteran di sebuah universitas di Jakarta."],["It took an hour to get to the hospital.","Butuh sejam ke rumah sakit (rumah sakit tertentu yang jelas)."],["This is the most important part.","Ini bagian paling penting (superlatif)."]],
+ tr:["university = bunyi /yu/ → a university (bukan an).","hour = h tidak dibaca → an hour."],
+ q:[["She is ___ engineer.",["a","an","the"],1,"engineer diawali bunyi vokal /e/ → an."],
+  ["He goes to ___ university in Bandung.",["a","an","the"],0,"university berbunyi /yu/ (konsonan) → a."],
+  ["I bought a shirt and a hat. ___ shirt was blue.",["A","An","The"],2,"Sudah disebut sebelumnya → the."],
+  ["It takes ___ hour to get there.",["a","an","the"],1,"hour: h tidak dibaca, bunyi vokal → an."],
+  ["Mount Everest is ___ highest mountain in the world.",["a","the","—"],1,"Superlatif → the."],
+  ["Mana yang BENAR?",["My father is doctor.","My father is a doctor.","My father is the doctors."],1,"Countable tunggal (doctor) butuh article → a doctor."],
+  ["___ moon goes around the Earth.",["A","The","—"],1,"Hanya ada satu bulan (kita) → the."],
+  ["The patient needs ___ MRI scan.",["a","an","the"],1,"MRI dibaca /em-ar-ai/, bunyi vokal → an."]]},
+
+{t:"Kapan TIDAK pakai article", en:"The vs zero article (generalisations)", lv:"B1–B2", why:"Di IELTS Writing Task 2 kamu banyak menulis pernyataan umum ('Technology has changed education'). Di sini justru TIDAK pakai 'the', dan banyak orang salah menambahkannya.",
+ th:[["Zero article = tanpa article","Saat bicara **secara umum** tentang benda jamak atau uncountable, JANGAN pakai the: **Doctors** work long hours (dokter secara umum). **Smoking** is harmful. **Education** is important. **Technology** changes fast."],
+  ["Bandingkan dengan 'the' (spesifik)","**The doctors** at this hospital are friendly (dokter tertentu). **The education** I received was excellent (pendidikan tertentu, milikku)."],
+  ["Kebiasaan tetap","Tanpa the: nama negara biasa (Indonesia, Japan), kota, makan (have breakfast), go to school/bed/work/hospital (untuk fungsi utamanya). Pakai the: negara berbentuk gabungan/jamak (**the** UK, **the** USA, **the** Philippines), sungai/laut (**the** Nile), alat musik (play **the** piano)."]],
+ f:["Umum: noun jamak / uncountable tanpa article → Children need sleep.","Spesifik: the + noun → The children in this class are noisy."],
+ ex:[["Fast food is becoming more popular.","Makanan cepat saji makin populer (umum)."],["The fast food I ate yesterday made me sick.","Makanan cepat saji yang kumakan kemarin bikin sakit (spesifik)."],["She lives in the Netherlands, not in Germany.","Dia tinggal di Belanda, bukan Jerman."]],
+ tr:["'The life is hard' ❌ (umum) → 'Life is hard' ✅.","'The most people' ❌ → 'Most people' ✅."],
+ q:[["___ is essential for a healthy life.",["The exercise","Exercise","An exercise"],1,"Bicara umum tentang olahraga (uncountable) → tanpa article."],
+  ["___ in this hospital are very experienced.",["Nurses","The nurses","A nurses"],1,"Perawat tertentu (di RS ini) → the."],
+  ["Many people believe that ___ makes our lives easier.",["the technology","technology","a technology"],1,"Umum → technology tanpa article."],
+  ["She grew up in ___ United States.",["—","the","a"],1,"Negara gabungan (States) → the United States."],
+  ["___ people prefer to work from home nowadays.",["The most","Most","A most"],1,"'Most people' (kebanyakan orang) tanpa the."],
+  ["I usually have ___ breakfast at 6.",["the","—","a"],1,"Waktu makan umum tanpa article."],
+  ["___ I studied last night was difficult.",["Chapter","The chapter","A chapter"],1,"Bab tertentu (yang kupelajari semalam) → the."],
+  ["Mana yang paling tepat untuk Writing Task 2?",["The children should learn the music at school.","Children should learn music at school.","A children should learn music."],1,"Pernyataan umum → tanpa article untuk children dan music."]]},
+{t:"Preposisi in / on / at", en:"Prepositions of time and place", lv:"A2–B1", why:"Kata kecil yang sering salah dan langsung terlihat. Di IELTS Listening kamu juga harus menangkap jawaban seperti 'on Monday morning' atau 'at the reception'.",
+ th:[["Waktu: dari besar ke kecil","**in** = periode panjang: in 2024, in December, in summer, in the morning. **on** = hari/tanggal: on Monday, on 5 May, on my birthday, on Friday night. **at** = titik waktu persis: at 7 o'clock, at noon, at night, at the weekend (British)."],
+  ["Tempat: dari besar ke kecil","**in** = di dalam ruang/area: in a room, in Jakarta, in Indonesia. **on** = di permukaan/garis: on the table, on the wall, on the second floor, on the street. **at** = titik/lokasi tertentu: at the door, at the bus stop, at the hospital (sebagai tempat kegiatan), at home, at work."],
+  ["Tanpa preposisi","Sebelum **this, next, last, every**: I'll see you next Monday (bukan 'on next Monday'). Last year, every day, this morning."]],
+ f:["Waktu: in (bulan/tahun/musim/pagi) · on (hari/tanggal) · at (jam)","Tempat: in (di dalam) · on (di permukaan) · at (titik/lokasi)","next/last/this/every → tanpa preposisi"],
+ ex:[["The exam is on Monday at 9 a.m.","Ujiannya hari Senin jam 9 pagi."],["I was born in 2006 in Surabaya.","Aku lahir tahun 2006 di Surabaya."],["She's at the hospital on the third floor.","Dia di rumah sakit, di lantai 3."]],
+ tr:["in the morning / in the afternoon, TAPI at night.","'on next week' ❌ → 'next week' ✅."],
+ q:[["My birthday is ___ March.",["on","in","at"],1,"Bulan → in."],
+  ["The class starts ___ 8 o'clock.",["in","on","at"],2,"Jam → at."],
+  ["I'll see you ___ Friday.",["on","in","at"],0,"Hari → on."],
+  ["The picture is ___ the wall.",["in","on","at"],1,"Permukaan dinding → on."],
+  ["She is waiting ___ the bus stop.",["in","on","at"],2,"Titik lokasi → at."],
+  ["I usually study ___ night.",["in","on","at"],2,"Pengecualian: at night."],
+  ["We'll meet ___ next Tuesday.",["on","in","— (tanpa preposisi)"],2,"next → tanpa preposisi."],
+  ["He was born ___ 12 August 2005.",["in","on","at"],1,"Tanggal lengkap → on."]]},
+
+{t:"Adjective vs adverb + bahasa grafik", en:"Adjectives vs adverbs (describing trends)", lv:"B1", why:"IELTS Writing Task 1 meminta kamu mendeskripsikan grafik: 'rose sharply', 'a sharp rise'. Pola ini wajib dikuasai dan langsung menambah variasi kalimat.",
+ th:[["Adjective menjelaskan noun, adverb menjelaskan verb","**Adjective**: a **slow** walker, a **sharp** increase. **Adverb** (biasanya adjective + -ly): he walks **slowly**, prices increased **sharply**."],
+  ["Dua pola deskripsi tren","Pola 1 (verb + adverb): The number of users **rose dramatically**. Pola 2 (adjective + noun): There was a **dramatic rise** in the number of users. Ganti-ganti kedua pola supaya tulisanmu bervariasi."],
+  ["Kata tren yang wajib","Naik: rise, increase, grow, climb. Turun: fall, decrease, decline, drop. Seberapa: slightly (sedikit), gradually/steadily (pelan & stabil), significantly/considerably (cukup besar), sharply/dramatically (tajam). Adverb tak beraturan: good → **well**, fast → fast, hard → hard."]],
+ f:["S + verb + adverb → Sales fell sharply.","There was a/an + adjective + noun + in … → There was a sharp fall in sales."],
+ ex:[["The population grew steadily between 1990 and 2010.","Penduduk tumbuh stabil antara 1990–2010."],["There was a slight decrease in unemployment.","Ada sedikit penurunan pengangguran."],["She speaks English very well.","Dia bicara bahasa Inggris dengan sangat baik (good → well)."]],
+ tr:["'He did good in the test' (informal) → 'He did well' ✅.","Jangan campur: 'a sharply rise' ❌ → 'a sharp rise' / 'rose sharply' ✅."],
+ q:[["The price of oil rose ___ in 2008.",["dramatic","dramatically","drama"],1,"Menjelaskan verb 'rose' → adverb."],
+  ["There was a ___ decline in sales.",["gradual","gradually","grade"],0,"Menjelaskan noun 'decline' → adjective."],
+  ["She did very ___ in her exam.",["good","well","goodly"],1,"Adverb dari good adalah well."],
+  ["The number of cars increased ___ from 200 to 210.",["sharply","slightly","dramatically"],1,"Naik hanya 10 dari 200 = sedikit → slightly."],
+  ["Unemployment fell ___ over the decade, year after year.",["steadily","sudden","steady"],0,"Pelan dan stabil, menjelaskan verb → steadily."],
+  ["Mana yang BENAR?",["There was a sharply increase.","There was a sharp increase.","There was sharp increasely."],1,"a + adjective + noun."],
+  ["He runs very ___.",["fastly","fast","faster than"],1,"fast adalah adjective sekaligus adverb, tidak ada 'fastly'."],
+  ["Pilih pasangan yang sama artinya dengan 'Sales rose significantly':",["There was a significant rise in sales.","There was a significantly rise in sales.","Sales was significant rising."],0,"Pola adjective + noun: a significant rise."]]},
+
+{t:"Comparative & superlative", en:"Comparatives and superlatives", lv:"B1", why:"Membandingkan adalah inti IELTS Writing Task 1 (grafik) dan sering di Task 2 & Speaking ('Is city life better than country life?').",
+ th:[["Kata pendek (1 suku kata)","Tambah **-er** / **-est**: tall → tall**er** → the tall**est**. Ejaan: big → bigger (dobel), easy → easier (y → i)."],
+  ["Kata panjang (2+ suku kata)","Pakai **more / most**: expensive → **more** expensive → the **most** expensive. Kebalikannya: less / the least."],
+  ["Tidak beraturan & pola penting","good → better → the best; bad → worse → the worst; far → further → the furthest; many/much → more → the most. Pola sama: **as + adj + as** (as tall as). Penguat: **much / far / significantly** bigger. Paralel: **the more** you practise, **the better** you get."]],
+ f:["pendek: adj-er + than / the adj-est","panjang: more/less + adj + than / the most/least + adj","as + adj + as · much/far + comparative"],
+ ex:[["Jakarta is bigger than Bandung.","Jakarta lebih besar dari Bandung."],["This is the most difficult chapter.","Ini bab paling susah."],["Women live significantly longer than men.","Perempuan hidup jauh lebih lama dari laki-laki."]],
+ tr:["Jangan dobel: 'more bigger' ❌ → 'bigger' ✅.","Superlatif pakai the: 'the best', bukan 'best' saja di depan noun."],
+ q:[["My brother is ___ than me.",["tall","taller","more tall"],1,"tall (pendek) → taller."],
+  ["This is the ___ book I've ever read.",["more interesting","most interesting","interestingest"],1,"Superlatif kata panjang → the most interesting."],
+  ["Today is ___ than yesterday.",["worse","badder","more bad"],0,"bad → worse (tidak beraturan)."],
+  ["She is ___ student in the class.",["the best","better","the better"],0,"Superlatif good → the best."],
+  ["The UK spent ___ money on health than France.",["less","fewer","littler"],0,"money = uncountable → less."],
+  ["Mana yang BENAR?",["This test is more easier.","This test is easier.","This test is more easy."],1,"easy → easier (tanpa 'more')."],
+  ["The more you practise, ___ you become.",["the more confident","more confident","the most confident"],0,"Pola the + comparative, the + comparative."],
+  ["Coffee consumption in Finland was ___ higher than in Italy.",["very","much","most"],1,"Penguat comparative → much (bukan very)."]]},
+
+{t:"Modal verbs", en:"Modals: can, must, should, might, have to", lv:"B1", why:"Modal membuat pendapatmu tidak terlalu kaku. Di Writing Task 2, 'Governments should…' dan 'This might lead to…' adalah cara akademis untuk memberi saran dan kemungkinan.",
+ th:[["Aturan bentuk","Modal + **V1 polos**, tanpa -s, tanpa to: She **can swim** (bukan can swims / can to swim). Negatif: cannot/can't, should not, must not."],
+  ["Arti masing-masing","**can** = bisa/mampu, boleh. **could** = bisa (lampau) atau lebih sopan/kemungkinan. **must** = harus (dari diri sendiri/aturan kuat) atau yakin pasti ('He must be tired'). **have to** = harus (karena aturan luar). **should** = sebaiknya (saran). **may / might** = mungkin."],
+  ["must not vs don't have to (jebakan!)","**mustn't** = DILARANG: You mustn't smoke here. **don't have to** = TIDAK PERLU (boleh kalau mau): You don't have to come early."]],
+ f:["modal + V1 polos → She should rest.","mustn't = dilarang · don't have to = tidak perlu","might/may/could = mungkin (kurang pasti)"],
+ ex:[["Patients should drink more water.","Pasien sebaiknya minum lebih banyak air (saran)."],["Students must wear a lab coat.","Mahasiswa wajib pakai jas lab (aturan)."],["This might cause side effects.","Ini mungkin menimbulkan efek samping."]],
+ tr:["'He can speaks' ❌ → 'He can speak' ✅.","'You mustn't pay' (dilarang bayar) BEDA dengan 'You don't have to pay' (tidak perlu bayar)."],
+ q:[["She ___ speak three languages.",["can","cans","can to"],0,"can + V1, tanpa -s."],
+  ["You look tired. You ___ go to bed early.",["should","must not","might not"],0,"Saran → should."],
+  ["You ___ use your phone during the exam. It's forbidden.",["don't have to","mustn't","shouldn't to"],1,"Dilarang → mustn't."],
+  ["Tomorrow is a holiday, so we ___ go to class.",["mustn't","don't have to","can't"],1,"Tidak perlu (bukan dilarang) → don't have to."],
+  ["Take an umbrella. It ___ rain later.",["might","must","should to"],0,"Kemungkinan → might."],
+  ["Mana yang BENAR?",["He must to study.","He must study.","He musts study."],1,"must + V1 polos."],
+  ["She's been working for 14 hours. She ___ be exhausted.",["must","can't","should"],0,"Kesimpulan yakin berdasarkan bukti → must be."],
+  ["Governments ___ invest more in public health. (saran dalam esai)",["should","may not","mustn't"],0,"Memberi rekomendasi → should."]]},
+
+{t:"Kalimat pasif (dasar)", en:"Passive voice (basics)", lv:"B1", why:"Tulisan akademis dan grafik proses (Writing Task 1 'process diagram') hampir seluruhnya pakai pasif: 'The leaves are collected, then they are dried…'.",
+ th:[["Aktif vs pasif","**Aktif**: pelaku jadi subjek → The nurse **checks** the patient. **Pasif**: yang dikenai aksi jadi subjek → The patient **is checked** (by the nurse). Dipakai ketika pelakunya tidak penting, tidak diketahui, atau sudah jelas."],
+  ["Rumus","**be + V3**. 'be' mengikuti tense: present → am/is/are + V3; past → was/were + V3. Pelaku (kalau perlu) pakai **by**."],
+  ["Hanya kata kerja yang punya object","Kata kerja tanpa object (happen, arrive, die, occur) TIDAK bisa dipasifkan: 'The accident was happened' ❌ → 'The accident happened' ✅."]],
+ f:["Present: am/is/are + V3 → English is spoken here.","Past: was/were + V3 → The hospital was built in 1990.","+ by + pelaku (opsional)"],
+ ex:[["Penicillin was discovered by Alexander Fleming.","Penisilin ditemukan oleh Alexander Fleming."],["The samples are sent to the lab.","Sampel dikirim ke lab."],["Many houses were destroyed by the flood.","Banyak rumah hancur oleh banjir."]],
+ tr:["Jangan lupa 'be': 'The room cleaned every day' ❌ → 'The room is cleaned every day' ✅.","Pakai V3: 'was wrote' ❌ → 'was written' ✅."],
+ q:[["English ___ in many countries.",["speaks","is spoken","is speaking"],1,"Bahasa 'dibicarakan' → pasif present: is spoken."],
+  ["The Eiffel Tower ___ in 1889.",["built","was built","is built"],1,"Lampau + pasif → was built."],
+  ["The letters ___ yesterday.",["were sent","was sent","sent"],0,"letters jamak + lampau → were sent."],
+  ["This novel ___ by Andrea Hirata.",["was written","was wrote","wrote"],0,"was + V3 (written)."],
+  ["The patients ___ by a specialist every week.",["examine","are examined","is examined"],1,"patients jamak, rutin → are examined."],
+  ["Mana yang BENAR?",["The accident was happened at night.","The accident happened at night.","The accident is happen at night."],1,"happen tidak punya object → tidak bisa dipasifkan."],
+  ["In the first stage, the fruit ___ by hand.",["picks","is picked","picking"],1,"Diagram proses → pasif present: is picked."],
+  ["Ubah ke pasif: 'Someone stole my bike.'",["My bike stole.","My bike was stolen.","My bike is stolen by someone."],1,"Lampau → was + V3 (stolen); pelaku 'someone' tidak perlu disebut."]]},
+
+{t:"Pasif di semua tense", en:"Passive voice in all tenses & with modals", lv:"B2", why:"Variasi pasif ('has been reduced', 'will be built', 'should be banned') adalah ciri tulisan band 7+, terutama di Task 1 (peta/proses) dan Task 2 (saran kebijakan).",
+ th:[["Kuncinya tetap: be + V3","Yang berubah hanya bentuk **be** sesuai tense. Present perfect: has/have **been** + V3. Continuous: is/are **being** + V3. Future: will **be** + V3. Modal: should/must/can **be** + V3."],
+  ["Contoh di peta & grafik","The old factory **has been replaced** by a shopping mall. A new bridge **will be built** next year. The road **is being widened**."],
+  ["Bentuk akademis 'It is said that…'","Untuk menyampaikan pendapat umum secara netral: **It is believed that** exercise reduces stress. **It is widely accepted that**… Ini meningkatkan kesan formal di Writing Task 2."]],
+ f:["have/has been + V3 · is/are being + V3 · will be + V3 · modal + be + V3","It is believed/said/argued that …"],
+ ex:[["Smoking should be banned in public places.","Merokok sebaiknya dilarang di tempat umum."],["The trees have been cut down.","Pohon-pohonnya sudah ditebang."],["It is believed that the drug is safe.","Diyakini bahwa obat itu aman."]],
+ tr:["'should banned' ❌ → 'should be banned' ✅ (jangan lupa be).","'has been build' ❌ → 'has been built' ✅."],
+ q:[["A new hospital ___ next year.",["will build","will be built","is built"],1,"Future pasif → will be built."],
+  ["The park ___ into a car park since the last map.",["has been turned","has turned","was turning"],0,"Present perfect pasif → has been turned."],
+  ["The road ___ at the moment, so expect delays.",["is repairing","is being repaired","has repaired"],1,"Sedang berlangsung + pasif → is being repaired."],
+  ["Plastic bags should ___.",["ban","be banned","banned"],1,"Modal + be + V3."],
+  ["___ that coffee is good for the heart.",["It is said","It says","It said that"],0,"Pola akademis: It is said that…"],
+  ["All the forms must ___ before Friday.",["be completed","completed","be complete"],0,"must + be + V3."],
+  ["Ten new schools ___ in the last five years.",["have been opened","has been opened","have opened by"],0,"Jamak + rentang sampai sekarang → have been opened."],
+  ["Mana yang BENAR?",["The houses have been build.","The houses have been built.","The houses have built."],1,"been + V3 (built)."]]},
+
+{t:"Gerund vs to-infinitive", en:"Gerunds (-ing) and infinitives (to + verb)", lv:"B1–B2", why:"Kata kerja setelah kata kerja lain: 'I enjoy reading' vs 'I want to read'. Polanya harus dihafal per kata, dan sering muncul di Speaking.",
+ th:[["Gerund = kata kerja + -ing yang berfungsi sebagai benda","Contoh: **Swimming** is good exercise. Dipakai (1) setelah kata kerja tertentu: **enjoy, avoid, finish, mind, suggest, consider, keep, practise, deny, give up**. (2) setelah **preposisi**: interested **in** learning, good **at** cooking, **before** going, **look forward to** seeing (to di sini preposisi!)."],
+  ["to-infinitive = to + V1","Dipakai setelah: **want, need, decide, plan, hope, agree, refuse, promise, learn, manage, afford, would like**. I decided **to study** medicine."],
+  ["Bisa dua-duanya tapi arti berubah","**stop smoking** = berhenti merokok. **stop to smoke** = berhenti (dari aktivitas lain) untuk merokok. **remember doing** = ingat pernah melakukan; **remember to do** = ingat untuk melakukan (belum dilakukan)."]],
+ f:["enjoy/avoid/finish/suggest/keep + V-ing","want/decide/plan/hope/need + to V1","preposisi + V-ing (look forward to + V-ing)"],
+ ex:[["I enjoy reading novels.","Aku suka baca novel."],["She decided to take a gap year.","Dia memutuskan ambil gap year."],["I'm looking forward to meeting you.","Aku menantikan bertemu kamu."]],
+ tr:["'look forward to meet' ❌ → 'look forward to meeting' ✅.","'I'm interested to learn' (kurang tepat) → 'interested in learning' ✅."],
+ q:[["I enjoy ___ to music.",["listen","listening","to listen"],1,"enjoy + V-ing."],
+  ["She wants ___ a doctor.",["become","becoming","to become"],2,"want + to V1."],
+  ["He finally gave up ___.",["smoking","to smoke","smoke"],0,"give up + V-ing."],
+  ["We're looking forward to ___ you.",["see","seeing","seen"],1,"look forward to (preposisi) + V-ing."],
+  ["They decided ___ the trip.",["cancelling","to cancel","cancel"],1,"decide + to V1."],
+  ["She is good at ___ problems.",["solve","to solve","solving"],2,"Setelah preposisi 'at' → V-ing."],
+  ["Remember ___ the door when you leave! (belum dilakukan)",["locking","to lock","lock"],1,"Ingat untuk melakukan (belum terjadi) → remember to."],
+  ["The doctor suggested ___ more vegetables.",["eating","to eat","eat"],0,"suggest + V-ing."]]},
+
+{t:"Relative clause (defining)", en:"Defining relative clauses: who, which, that, whose, where", lv:"B1–B2", why:"Menggabungkan dua kalimat pendek jadi satu kalimat kompleks. 'Complex sentences' adalah syarat band 6.5+ di kriteria Grammatical Range.",
+ th:[["Apa itu?","Anak kalimat yang **menjelaskan noun mana yang dimaksud**. Tanpa anak kalimat ini, artinya tidak lengkap: The doctor **who treated me** was kind."],
+  ["Pilih kata penghubungnya","**who** = orang. **which** = benda/hewan. **that** = orang atau benda (informal, hanya untuk defining). **whose** = milik (yang … -nya): the patient **whose** results were abnormal. **where** = tempat: the city **where** I was born. **when** = waktu: the day **when** we met."],
+  ["Boleh dihilangkan kalau jadi object","Kalau who/which/that menjadi OBJECT di anak kalimat, boleh dihapus: The book (that) **I bought** is great. Tapi kalau jadi subject, wajib ada: The man **who lives** next door…"]],
+ f:["noun (orang) + who/that · noun (benda) + which/that","whose + noun = milik · where = tempat","Tanpa koma untuk defining clause"],
+ ex:[["A cardiologist is a doctor who specialises in the heart.","Kardiolog adalah dokter yang ahli jantung."],["This is the hospital where my mother works.","Ini RS tempat ibuku bekerja."],["I met a girl whose father is a pilot.","Aku ketemu cewek yang ayahnya pilot."]],
+ tr:["Jangan dobel subjek: 'The man who he called me' ❌ → 'The man who called me' ✅.","'which' untuk orang ❌ → who."],
+ q:[["The woman ___ lives next door is a nurse.",["which","who","where"],1,"Orang → who."],
+  ["This is the laptop ___ I bought last week.",["who","which","where"],1,"Benda → which (atau that)."],
+  ["That's the café ___ we first met.",["which","where","who"],1,"Tempat → where."],
+  ["I have a friend ___ brother is a surgeon.",["who","whose","which"],1,"Milik (yang kakaknya) → whose."],
+  ["Mana yang BENAR?",["The patient who he came yesterday is better.","The patient who came yesterday is better.","The patient which came yesterday is better."],1,"who sudah menjadi subjek; jangan tambah 'he'. Orang → who, bukan which."],
+  ["The book ___ you lent me was great. (pilih yang BOLEH dihilangkan)",["that","who","whose"],0,"that sebagai object boleh dihapus: The book you lent me…"],
+  ["People ___ exercise regularly live longer.",["which","who","whose"],1,"Orang + jadi subjek → who."],
+  ["2020 was the year ___ the pandemic started.",["when","where","which"],0,"Waktu → when."]]},
+
+{t:"Relative clause (non-defining)", en:"Non-defining relative clauses (with commas)", lv:"B2", why:"Menambahkan informasi ekstra dengan koma. Penggunaan koma yang tepat dan 'which' untuk merujuk seluruh kalimat adalah ciri tulisan band 7+.",
+ th:[["Informasi tambahan, bukan penentu","Anak kalimat ini hanya **menambah info**; kalau dihapus, kalimat masih jelas. Diapit **koma**: My mother, **who is a teacher**, loves cooking. (ibuku cuma satu, jadi info 'guru' itu tambahan)"],
+  ["Aturan khusus","(1) **WAJIB koma**. (2) **TIDAK boleh pakai 'that'**: 'Jakarta, that is…' ❌ → 'Jakarta, which is…' ✅. (3) Kata penghubung tidak boleh dihilangkan."],
+  ["'which' untuk seluruh kalimat sebelumnya","Bisa merujuk ke **seluruh ide** sebelumnya: He failed the exam, **which** surprised everyone. (yang mengejutkan = fakta dia gagal) Sangat berguna di Writing Task 2."]],
+ f:["noun, who/which/whose/where …, sisa kalimat","Tanpa 'that' · koma wajib","…, which + verb (merujuk seluruh kalimat)"],
+ ex:[["Bali, which is famous for its beaches, attracts millions of tourists.","Bali, yang terkenal dengan pantainya, menarik jutaan turis."],["Dr. Sari, whose research focuses on diabetes, gave a lecture.","Dr. Sari, yang risetnya fokus diabetes, memberi kuliah."],["Many people work from home, which reduces traffic.","Banyak orang WFH, dan hal ini mengurangi kemacetan."]],
+ tr:["Nama orang/tempat unik → biasanya non-defining (pakai koma).","Bandingkan: 'My brother who lives in Bali' (aku punya beberapa kakak) vs 'My brother, who lives in Bali,' (kakakku cuma satu)."],
+ q:[["Jakarta, ___ is the capital of Indonesia, is very crowded.",["that","which","who"],1,"Non-defining (pakai koma) → tidak boleh 'that' → which."],
+  ["My father, ___ is 55, still plays football.",["who","which","that"],0,"Orang + non-defining → who."],
+  ["She passed the exam, ___ made her parents happy.",["that","which","what"],1,"Merujuk seluruh kalimat → which."],
+  ["Mana yang BENAR?",["Albert Einstein who developed relativity was born in Germany.","Albert Einstein, who developed relativity, was born in Germany.","Albert Einstein, that developed relativity, was born in Germany."],1,"Nama unik → non-defining → koma + who."],
+  ["The Nile, ___ is the longest river in Africa, flows north.",["which","where","who"],0,"Benda + non-defining → which."],
+  ["Our professor, ___ book I am reading, will retire soon.",["who","whose","which"],1,"Milik (bukunya) → whose."],
+  ["Bandung, ___ I grew up, is cooler than Jakarta.",["which","where","that"],1,"Tempat (di mana aku tumbuh) → where."],
+  ["Pada kalimat non-defining, kata 'who/which'…",["boleh dihilangkan","tidak boleh dihilangkan","boleh diganti that"],1,"Di non-defining, penghubung wajib ada dan tidak boleh 'that'."]]},
+
+{t:"Conditional tipe 0 & 1", en:"Zero and first conditional", lv:"B1", why:"Kalimat 'kalau … maka …' dipakai terus di Writing Task 2 untuk menjelaskan sebab-akibat: 'If governments invest in education, crime will decrease'.",
+ th:[["Zero conditional = fakta/hukum alam","**If + present simple, present simple**. Selalu benar setiap kali terjadi: If you heat ice, it **melts**. If I drink coffee at night, I **can't** sleep."],
+  ["First conditional = kemungkinan nyata di masa depan","**If + present simple, will + V1**. Situasi yang mungkin terjadi: If it **rains** tomorrow, I **will stay** at home. Ingat: setelah **if** pakai present, BUKAN will."],
+  ["unless = if not","**Unless** you study, you will fail = If you **don't** study, you will fail. Urutan boleh dibalik: I'll stay home if it rains (tanpa koma kalau if di tengah)."]],
+ f:["Tipe 0: If + V1/V-s, V1/V-s","Tipe 1: If + V1/V-s, will + V1","unless = if … not"],
+ ex:[["If you don't sleep enough, your memory gets worse.","Kalau kurang tidur, daya ingatmu menurun (fakta)."],["If I pass IELTS, I will apply for a scholarship.","Kalau lulus IELTS, aku akan daftar beasiswa."],["Unless we act now, the problem will get worse.","Kalau kita tidak bertindak sekarang, masalahnya akan memburuk."]],
+ tr:["'If it will rain' ❌ → 'If it rains' ✅.","unless sudah bermakna negatif: 'Unless you don't study' ❌."],
+ q:[["If you heat water to 100°C, it ___.",["boils","will boiled","boiling"],0,"Fakta ilmiah → zero conditional: present simple."],
+  ["If it ___ tomorrow, we will cancel the trip.",["will rain","rains","rained"],1,"Setelah if (tipe 1) → present simple."],
+  ["If she studies hard, she ___ the exam.",["passes","will pass","passed"],1,"Kemungkinan masa depan → will pass."],
+  ["___ you hurry, you'll miss the bus.",["If","Unless","When"],1,"Unless = if not: kalau tidak buru-buru, kamu ketinggalan."],
+  ["Mana yang BENAR?",["If I will see him, I will tell him.","If I see him, I will tell him.","If I see him, I tell him tomorrow."],1,"If + present, will + V1."],
+  ["If people ___ more exercise, they will be healthier.",["do","will do","did"],0,"Tipe 1: if + present simple."],
+  ["Plants die if they ___ water.",["don't get","won't get","didn't get"],0,"Fakta umum → zero conditional, present simple."],
+  ["Unless the government ___ action, pollution will increase.",["doesn't take","takes","will take"],1,"unless sudah negatif → takes (positif)."]]},
+
+{t:"Conditional tipe 2", en:"Second conditional", lv:"B1–B2", why:"Untuk situasi khayalan/tidak nyata: IELTS Speaking Part 3 sering bertanya 'What would you do if…?' atau 'If you could change one thing…'.",
+ th:[["Rumus & arti","**If + past simple, would + V1**. Untuk situasi **khayalan atau kecil kemungkinannya** di masa sekarang/depan: If I **had** more time, I **would learn** Japanese. (kenyataannya waktuku sedikit)"],
+  ["'were' untuk semua subjek","Dalam bahasa formal, pakai **were** untuk semua subjek: If I **were** you, I would see a doctor. If she **were** here, she would help. (Memberi saran dengan 'If I were you…')"],
+  ["Bedakan dengan tipe 1","Tipe 1 = mungkin terjadi (If I **pass**, I **will**…). Tipe 2 = khayalan (If I **won** the lottery, I **would**…). Past simple di sini BUKAN berarti lampau, tapi 'tidak nyata'."]],
+ f:["If + V2 (were), would/could/might + V1","If I were you, I would …"],
+ ex:[["If I were a minister of health, I would make healthcare free.","Kalau aku menteri kesehatan, aku akan gratiskan layanan kesehatan."],["If I had a car, I could drive to campus.","Kalau aku punya mobil, aku bisa nyetir ke kampus (kenyataannya tidak punya)."],["What would you do if you lost your phone?","Apa yang akan kamu lakukan kalau HP-mu hilang?"]],
+ tr:["'If I would have money' ❌ → 'If I had money' ✅ (would tidak di bagian if).","'If I was you' umum dalam percakapan, tapi untuk IELTS pakai 'If I were you'."],
+ q:[["If I ___ rich, I would travel the world.",["am","were","will be"],1,"Khayalan → If I were."],
+  ["If she had more time, she ___ a new language.",["will learn","would learn","learns"],1,"Tipe 2 → would + V1."],
+  ["If I ___ you, I would apologise.",["was being","were","am"],1,"Saran: If I were you."],
+  ["What would you do if you ___ a million dollars?",["win","won","will win"],1,"Tipe 2: if + past simple."],
+  ["Mana yang BENAR?",["If I would have a dog, I would walk it.","If I had a dog, I would walk it.","If I have a dog, I would walk it."],1,"If + past simple, would + V1."],
+  ["If people ___ less meat, the environment would benefit.",["ate","eat","would eat"],0,"Tipe 2 → past simple: ate."],
+  ["If I lived near the sea, I ___ swim every day.",["will","would","am"],1,"Tipe 2 → would."],
+  ["Pilih yang paling tepat: kemungkinan nyata besok (ujian sudah dijadwalkan).",["If I pass the exam, I'll celebrate.","If I passed the exam, I would celebrate.","If I would pass, I celebrate."],0,"Peluang nyata → tipe 1."]]},
+
+{t:"Conditional tipe 3", en:"Third conditional (and regrets)", lv:"B2", why:"Untuk membayangkan masa lalu yang berbeda dan menyatakan penyesalan. Cocok untuk Speaking Part 2 ('Describe a decision you made') dan menunjukkan kontrol grammar tingkat tinggi.",
+ th:[["Rumus & arti","**If + had + V3, would have + V3**. Membayangkan masa lalu yang **tidak terjadi**: If I **had studied** harder, I **would have passed**. (kenyataannya: tidak belajar keras, tidak lulus)"],
+  ["Variasi modal","would have / could have / might have + V3: If we had left earlier, we **could have caught** the train."],
+  ["Penyesalan dengan wish","**I wish + past perfect** = menyesal tentang masa lalu: I wish I **had listened** to my mother. (Untuk keinginan sekarang: I wish + past simple: I wish I **knew** the answer.)"]],
+ f:["If + had + V3, would/could/might have + V3","I wish + had + V3 (penyesalan masa lalu)"],
+ ex:[["If the ambulance had arrived sooner, the patient would have survived.","Kalau ambulans datang lebih cepat, pasien itu pasti selamat."],["If I hadn't missed the bus, I wouldn't have been late.","Kalau aku nggak ketinggalan bus, aku nggak bakal telat."],["I wish I had started IELTS earlier.","Seandainya aku mulai IELTS lebih awal."]],
+ tr:["'If I would have known' ❌ → 'If I had known' ✅.","would have + V3, bukan V2: 'would have went' ❌ → 'would have gone' ✅."],
+ q:[["If I had known about the party, I ___.",["would come","would have come","will come"],1,"Tipe 3 → would have + V3."],
+  ["If she ___ the alarm, she wouldn't have been late.",["had heard","heard","would hear"],0,"Tipe 3: if + had + V3."],
+  ["We could have won if we ___ harder.",["tried","had tried","would try"],1,"Tipe 3 → had tried."],
+  ["I wish I ___ that question differently. (penyesalan ujian kemarin)",["answered","had answered","would answer"],1,"Penyesalan masa lalu → wish + had + V3."],
+  ["Mana yang BENAR?",["If I would have studied, I would have passed.","If I had studied, I would have passed.","If I had studied, I would passed."],1,"If + had V3, would have V3."],
+  ["If they had left earlier, they ___ the traffic jam.",["would have avoided","would avoid","avoided"],0,"Tipe 3 → would have avoided."],
+  ["If he ___ a helmet, he wouldn't have been injured.",["wore","had worn","has worn"],1,"Tipe 3 → had worn."],
+  ["'I didn't bring a map, so I got lost.' → If I ___ a map, I ___ lost.",["had brought / wouldn't have got","brought / wouldn't get","had brought / won't get"],0,"Ubah kenyataan lampau → tipe 3."]]},
+
+{t:"Kata penghubung kontras & sebab", en:"Linking words: although, despite, because (of), however", lv:"B2", why:"Kriteria 'Coherence & Cohesion' di Writing menilai penggunaan kata penghubung. Kesalahan paling umum: 'despite + kalimat' dan 'although … but'.",
+ th:[["Diikuti KALIMAT (subjek + verb)","**although / even though / though**: Although it was raining, we went out. **because / since / as**: I stayed home because I was sick. **whereas / while** (membandingkan): Men prefer X, whereas women prefer Y."],
+  ["Diikuti NOUN atau V-ing","**despite / in spite of**: Despite **the rain**, we went out. Despite **being** tired, she kept working. **because of / due to**: The flight was delayed **due to** bad weather."],
+  ["Penghubung antar kalimat (pakai titik/titik koma + koma)","**However**, **Nevertheless** (kontras); **Therefore**, **As a result**, **Consequently** (akibat); **Moreover**, **In addition** (tambahan). Contoh: Smoking is harmful. **However**, many people still smoke."]],
+ f:["although / because + S + V","despite / because of / due to + noun / V-ing","Kalimat. However, kalimat."],
+ ex:[["Although she was tired, she finished her essay.","Meskipun capek, dia menyelesaikan esainya."],["Despite the high cost, many families choose private schools.","Meski mahal, banyak keluarga memilih sekolah swasta."],["Fast food is cheap. However, it is often unhealthy.","Fast food murah. Namun, seringkali tidak sehat."]],
+ tr:["Jangan pakai although + but bersamaan: 'Although it rained, but we went' ❌.","'Despite it was raining' ❌ → 'Despite the rain' / 'Although it was raining' ✅."],
+ q:[["___ it was late, she continued studying.",["Despite","Although","Because of"],1,"Diikuti kalimat (it was late) → although."],
+  ["___ the heavy traffic, we arrived on time.",["Although","Despite","Even though"],1,"Diikuti noun (the heavy traffic) → despite."],
+  ["The match was cancelled ___ the storm.",["because","because of","although"],1,"Diikuti noun → because of."],
+  ["He is rich. ___, he is not happy.",["However","Although","Despite"],0,"Menghubungkan dua kalimat terpisah → However,"],
+  ["Mana yang BENAR?",["Although he was ill, but he came to class.","Although he was ill, he came to class.","Despite he was ill, he came to class."],1,"Although tanpa but; despite tidak boleh + kalimat."],
+  ["___ being nervous, she gave an excellent presentation.",["Although","Despite","However"],1,"Diikuti V-ing → despite."],
+  ["Some people prefer cities, ___ others prefer the countryside.",["whereas","despite","due to"],0,"Membandingkan dua kalimat → whereas."],
+  ["The population is ageing. ___, healthcare costs are rising.",["As a result","Despite","Although"],0,"Hubungan sebab-akibat antar kalimat → As a result,"]]},
+
+{t:"Reported speech", en:"Reported speech (indirect speech)", lv:"B2", why:"Untuk menceritakan ulang apa kata orang lain. Berguna di Speaking ('My teacher told me that…') dan menunjukkan kamu bisa menggeser tense dengan benar.",
+ th:[["Apa itu?","Menyampaikan ucapan orang lain tanpa tanda kutip. Langsung: She said, **\u201cI am tired.\u201d** → Tidak langsung: She said (that) she **was** tired."],
+  ["Tense mundur satu langkah","present simple → past simple (am → was). present continuous → past continuous. present perfect / past simple → past perfect. will → **would**. can → **could**. Kata ganti & keterangan ikut berubah: I → she, today → that day, tomorrow → the next day, here → there."],
+  ["say vs tell, pertanyaan","**say** (that) …; **tell + orang** (that) …: He **told me** that… (bukan 'said me'). Pertanyaan: She asked **if/whether** I was hungry. He asked where I **lived** (urutan kalimat biasa, bukan 'where did I live')."]],
+ f:["said (that) + tense mundur satu langkah","tell + orang · say tanpa orang","asked if/whether + S + V · asked wh- + S + V"],
+ ex:[["He said he would call me later.","Dia bilang dia akan meneleponku nanti (will → would)."],["The doctor told me that I needed more rest.","Dokter bilang aku butuh lebih banyak istirahat."],["She asked me where I studied.","Dia tanya aku kuliah di mana."]],
+ tr:["'He said me' ❌ → 'He told me' / 'He said to me' ✅.","'She asked where did I live' ❌ → 'She asked where I lived' ✅."],
+ q:[["'I am hungry,' she said. → She said she ___ hungry.",["is","was","has been"],1,"Present → past: am → was."],
+  ["'I will help you,' he said. → He said he ___ help me.",["will","would","can"],1,"will → would."],
+  ["My mother ___ me to be careful.",["said","told","asked that"],1,"Ada orang (me) setelahnya → told."],
+  ["'Can you swim?' he asked. → He asked ___ I could swim.",["that","if","what"],1,"Pertanyaan ya/tidak → asked if/whether."],
+  ["'Where do you live?' → She asked me where ___.",["do I live","I lived","did I live"],1,"Urutan kalimat biasa + tense mundur → I lived."],
+  ["'I finished the report,' he said. → He said he ___ the report.",["had finished","has finished","finishes"],0,"Past simple → past perfect."],
+  ["Mana yang BENAR?",["He said me that he was busy.","He told me that he was busy.","He told that he was busy me."],1,"tell + orang + that."],
+  ["'I'm leaving tomorrow,' she said. → She said she was leaving ___.",["tomorrow","the next day","yesterday"],1,"Keterangan waktu ikut berubah: tomorrow → the next day."]]},
+
+{t:"Review campuran (Day 28)", en:"Mixed review: all topics", lv:"B1–B2", why:"Hari ini tes diagnostik. Review ini mencampur semua topik bulan 1, persis seperti di soal asli yang tidak memberi tahu 'ini soal tense apa'. Kalau salah, buka lagi topik harinya.",
+ th:[["Cara mengerjakan soal campuran","Langkah 1: cari **petunjuk waktu** (yesterday, since, now, if…) → tentukan tense. Langkah 2: cari **inti subjek** → is/are, -s. Langkah 3: lihat **kata sesudah kotak** (noun? kalimat? V-ing?) → although vs despite, gerund vs infinitive."],
+  ["Checklist 10 kesalahan terbanyak","1) lupa -s (she work) 2) lupa be (she a doctor) 3) didn't + V2 4) have + V2 5) 'ago' dengan present perfect 6) informations/advices 7) lupa a/an 8) the + hal umum 9) despite + kalimat 10) if + will."],
+  ["Kalau skor < 6/8","Lihat nomor yang salah, catat topiknya, lalu buka lagi Day topik itu (pakai ← Day di atas) dan kerjakan ulang drill-nya. Mengulang yang salah = cara paling cepat naik."]],
+ f:["Petunjuk waktu → tense","Inti subjek → agreement","Kata sesudah kotak → bentuk yang dibutuhkan"],
+ ex:[["Although she has lived in London since 2020, she still misses Indonesia.","although + kalimat · present perfect + since"],["If more people cycled, there would be less pollution.","Conditional tipe 2 · less + uncountable"],["The patient, who had been ill for weeks, was finally discharged.","Non-defining clause · past perfect · pasif"]],
+ tr:["Kerjakan tanpa buka teori dulu, baru cek pembahasan.","Catat nomor yang salah di kolom 'kenapa salah' pada Evaluasi hari ini."],
+ q:[["She ___ in Surabaya since she was born.",["lives","has lived","lived"],1,"since + masih sampai sekarang → present perfect (Day 6)."],
+  ["The number of cars ___ every year.",["increase","increases","are increasing"],1,"The number of → tunggal (Day 10)."],
+  ["___ the bad weather, the flight left on time.",["Although","Despite","Because"],1,"Diikuti noun → despite (Day 26)."],
+  ["If I ___ you, I would talk to the professor.",["am","were","will be"],1,"Tipe 2 saran (Day 24)."],
+  ["The new library ___ next year.",["will open by the city","will be opened","opens by"],1,"Future pasif (Day 19)."],
+  ["He gave me some useful ___.",["informations","information","an information"],1,"Uncountable (Day 11)."],
+  ["I'm looking forward to ___ from you.",["hear","hearing","heard"],1,"look forward to + V-ing (Day 20)."],
+  ["My cousin, ___ is a pharmacist, lives in Bali.",["that","who","which"],1,"Non-defining + orang → who (Day 22)."]]}
+];
+
+/* Tips per topik (tp), sumber Cambridge (src), urutan kesulitan 8 soal inti (lvq: 1=dasar,2=menengah), soal tantangan IELTS (ch) */
+const E2_GR_X = [
+{tp:["Latihan 2 menit: ambil 1 kalimat dari bacaan Pooh hari ini, tandai mana S, V, O-nya.","Kalau ragu kelas kata, lihat akhirannya dulu (-tion = noun, -ly = adverb), lalu cek di Cambridge Dictionary: di sana tertulis 'noun/verb/adjective'."], src:["word-classes-and-phrase-classes"], lvq:"11111222"},
+{tp:["Bikin 5 kalimat tentang rutinitasmu pakai 'My mother…' atau 'My friend…' supaya terbiasa menambah -s.","Saat bicara, ucapkan bunyi -s dengan jelas (works /s/, studies /z/): penguji Speaking mendengarnya."], src:["present-simple-i-work"], lvq:"11112122"},
+{tp:["Cari kata petunjuk dulu: now/at the moment → -ing; usually/every day → bentuk biasa.","Hafalkan 'kelompok stative' sebagai satu paket: perasaan (like, love, hate), pikiran (know, believe, understand), kepemilikan (have, own)."], src:["present-simple-or-present-continuous","present-continuous-i-am-working"], lvq:"11122212"},
+{tp:["Hafalkan 10 irregular verb paling umum dulu: go-went, see-saw, take-took, make-made, get-got, have-had, come-came, say-said, buy-bought, eat-ate.","Tes cepat: setelah did/didn't, kata kerjanya harus balik ke bentuk kamus."], src:["past-simple-i-worked"], lvq:"11121122"},
+{tp:["Bayangkan film: past continuous = latar yang sedang berjalan, simple past = adegan yang tiba-tiba terjadi.","Pakai pola ini di Speaking Part 2 untuk membuka cerita: 'I was walking to campus when…'."], src:["past-continuous-i-was-working"], lvq:"11121122"},
+{tp:["Bikin kartu 'for vs since' di flashcard: for + durasi, since + titik awal.","Jawab pertanyaan 'Have you ever…?' dengan pola: Yes, I have / No, I haven't + 1 kalimat detail."], src:["present-perfect-simple-i-have-worked"], lvq:"11121122"},
+{tp:["Satu pertanyaan kunci: 'Waktunya sudah selesai?' Ya → V2. Belum / tidak disebut → have/has + V3.","Di Writing Task 1, grafik yang berakhir di tahun lalu → simple past; data 'sampai sekarang' → present perfect."], src:["present-perfect-or-past-simple"], lvq:"11121122"},
+{tp:["Gambar garis waktu kecil: kejadian yang lebih dulu = had + V3.","Jangan berlebihan: kalau urutannya sudah jelas dengan 'before/after', simple past juga benar."], src:["past-perfect-simple-i-had-worked"], lvq:"11211222"},
+{tp:["Untuk 'What are your plans?' di Speaking, pakai going to (rencana) bukan will.","Variasikan: I'm planning to…, I'm hoping to…, I'd like to… supaya tidak monoton."], src:["future","future-be-going-to-i-am-going-to-work"], lvq:"12112112"},
+{tp:["Saat memeriksa tulisanmu, garis bawahi inti subjek tiap kalimat, lalu cek verb-nya.","Hafalkan pasangan: the number of + is · a number of + are."], src:["subject-verb-agreement"], lvq:"12112222"},
+{tp:["Catat daftar uncountable yang sering di IELTS: information, advice, research, equipment, evidence, knowledge, traffic, pollution.","Kalau ragu, cek Cambridge Dictionary: ada tanda [U] = uncountable, [C] = countable."], src:["nouns-countable-and-uncountable"], lvq:"11112122"},
+{tp:["Ucapkan katanya keras-keras: yang menentukan a/an adalah BUNYI pertama.","Cek tulisanmu: setiap countable tunggal (doctor, problem, idea) harus punya a/an/the/my di depannya."], src:["articles"], lvq:"11112212"},
+{tp:["Tanya diri sendiri: 'Aku bicara tentang semua X secara umum, atau X tertentu?' Umum → tanpa the.","Di Writing Task 2, kalimat pembuka biasanya umum: 'Technology…', 'Children…', 'Education…' tanpa the."], src:["articles"], lvq:"12122122"},
+{tp:["Ingat piramida: in (paling luas) → on → at (paling sempit).","Di IELTS Listening (form completion), tanggal sering didikte 'on the 5th of May': tulis tanggalnya saja."], src:["in","on","at"], lvq:"11111222"},
+{tp:["Siapkan 'bank kata grafik': rise/increase, fall/decline + slightly, steadily, sharply.","Tiap paragraf Writing Task 1, pakai minimal 1 pola verb+adverb DAN 1 pola adjective+noun."], src:["adjectives-and-adverbs","increase"], lvq:"11122122"},
+{tp:["Hitung suku kata: 1 suku → -er/-est; 2+ suku → more/most (kecuali yang berakhiran -y: easy → easier).","Untuk grafik, tambahkan penguat: slightly higher, significantly lower, twice as high as."], src:["comparison-adjectives-bigger-biggest-more-interesting"], lvq:"11111222"},
+{tp:["Di Writing Task 2, lunakkan klaim dengan may/might/could ('This could lead to…') supaya terdengar akademis.","Ingat jebakan: mustn't = dilarang, don't have to = tidak perlu."], src:["modal-verbs-and-modality","have-to"], lvq:"11122122"},
+{tp:["Ubah aktif → pasif dalam 3 langkah: object jadi subjek → be (sesuai tense) + V3 → by + pelaku (kalau penting).","Diagram proses di Writing Task 1 hampir selalu present simple pasif: 'is collected', 'are sorted'."], src:["passive-voice"], lvq:"11111222"},
+{tp:["Rumusnya selalu sama: (bentuk be sesuai tense) + V3. Cukup ganti 'be'-nya.","Pakai 'It is widely believed that…' maksimal 1× per esai, jangan berlebihan."], src:["passive-voice"], lvq:"11122122"},
+{tp:["Hafalkan dalam kelompok kecil: enjoy/finish/avoid + -ing; want/decide/hope + to.","Kalau setelah preposisi (in, at, of, about, to di 'look forward to'), selalu -ing."], src:["verb-patterns-verb-ing-or-to-infinitive"], lvq:"11111222"},
+{tp:["Latihan: gabungkan 2 kalimat pendek dari bacaan Pooh jadi 1 kalimat pakai who/which.","Jangan ulang subjek setelah who/which: 'the man who he…' salah."], src:["relative-clauses-defining-and-non-defining","relative-pronouns"], lvq:"11112122"},
+{tp:["Tes cepat: kalau info itu dihapus, apakah kalimat masih jelas? Ya → pakai koma (non-defining).","'..., which…' untuk merujuk seluruh kalimat sangat berguna di Writing Task 2 untuk menjelaskan akibat."], src:["relative-clauses-defining-and-non-defining"], lvq:"11122222"},
+{tp:["Ingat: TIDAK ada 'will' setelah if di tipe 0 dan 1.","Pakai first conditional di Writing Task 2 untuk menunjukkan akibat sebuah kebijakan."], src:["conditionals"], lvq:"11121122"},
+{tp:["Untuk Speaking Part 3 ('What would happen if…?'), jawab langsung dengan 'If…, I think … would…'.","Bedakan nyata (tipe 1) vs khayalan (tipe 2) sebelum memilih bentuk."], src:["conditionals"], lvq:"11112222"},
+{tp:["Tipe 3 = 'menyesali masa lalu'. Rumusnya panjang, jadi latih dengan 3 kalimat tentang pengalamanmu sendiri.","'If I'd known' (I'd = I had) sering terdengar di Listening, jangan tertukar dengan I would."], src:["conditionals"], lvq:"11122122"},
+{tp:["Lihat kata SESUDAH kotak: kalimat lengkap → although/because; noun atau -ing → despite/because of.","Di Writing, pakai variasi: However, In contrast, Nevertheless (jangan 'But' di awal kalimat formal)."], src:["although-and-though","despite-and-in-spite-of","linking-words"], lvq:"11112222"},
+{tp:["Urutan cek: 1) say atau tell? 2) mundurkan tense 1 langkah 3) ganti kata ganti & waktu.","Untuk pertanyaan, ubah jadi urutan kalimat biasa: 'where I lived', bukan 'where did I live'."], src:["reported-speech-indirect-speech"], lvq:"11112222"},
+{tp:["Kerjakan tanpa melihat teori, catat nomor yang salah, lalu buka lagi Day topiknya.","Skor < 70%? Itu normal untuk soal campuran. Ulangi 2 hari lagi dan bandingkan skornya."], src:["present-perfect-or-past-simple","subject-verb-agreement","conditionals"], lvq:"12122222"}
+];
+/* Soal tantangan gaya IELTS (⭐⭐⭐): mulai Day 8 (1 soal), Day 15–28 (2 soal). Kalimat akademis + cari kesalahan. */
+const E2_GR_CH = {
+8:[["Pilih yang paling tepat (Speaking Part 2): 'By the time I ___ medical school, I ___ my mind about becoming a surgeon three times.'",["started / had changed","had started / changed","start / have changed"],0,"Perubahan pikiran terjadi sebelum mulai kuliah → had changed; titik masa lalu → started."]],
+9:[["Pilih jawaban paling natural: 'What are your plans after graduation?'",["I'm going to do my internship in Jakarta, and then I'll probably specialise.","I will to do my internship and then specialising.","I do my internship and then I specialise maybe."],0,"Rencana yang sudah diputuskan → going to; tebakan/belum pasti → will probably."]],
+10:[["Temukan bagian yang SALAH: 'The proportion of elderly people (A) in Japan (B) are expected to rise (C) over the next decade (D).'",["(A)","(B)","(C) — harus 'is expected'","(D)"],2,"Inti subjek 'The proportion' (tunggal) → is expected, bukan are."]],
+11:[["Temukan bagian yang SALAH: 'Recent researches (A) show that a large amount of (B) sugar can increase (C) the risk of diabetes (D).'",["(A) — harus 'research'","(B)","(C)","(D)"],0,"research = uncountable → tidak boleh -es. 'Recent research shows…'."]],
+12:[["Pilih kalimat yang article-nya BENAR semua:",["The graph shows a number of students who studied abroad in the 2010s.","Graph shows the number of students who studied abroad in 2010s.","The graph shows number of a students who studied abroad."],0,"'The graph' (grafik yang dibahas), 'a number of' (banyak), 'the 2010s' (dekade tertentu)."]],
+13:[["Pilih kalimat pembuka esai yang paling tepat:",["Obesity has become a serious problem in many countries.","The obesity has become the serious problem in the many countries.","An obesity has become serious problem in many countries."],0,"Hal umum (obesity) tanpa article; 'a serious problem' (salah satu masalah)."]],
+14:[["Pilih yang BENAR (IELTS Listening, form): 'The appointment is ___ Thursday ___ 2:30 ___ the afternoon.'",["on / at / in","in / on / at","at / in / on"],0,"Hari → on, jam → at, bagian hari → in the afternoon."]],
+15:[["Pilih deskripsi grafik yang BENAR: penjualan naik dari 100 ke 300 dalam 1 tahun.",["Sales tripled, rising dramatically over the year.","Sales rose slightly over the year.","There was a dramatically rise in sales."],0,"100 → 300 = naik 3× (tripled) dan tajam → dramatically. 'a dramatically rise' salah (harus adjective)."],
+ ["Temukan bagian yang SALAH: 'Unemployment decreased (A) gradual (B) between 2010 and 2015 (C), before levelling off (D).'",["(A)","(B) — harus 'gradually'","(C)","(D)"],1,"Menjelaskan verb 'decreased' → adverb: gradually."]],
+16:[["Pilih kalimat Task 1 yang paling tepat:",["Spending on health was almost twice as high as spending on education.","Spending on health was almost twice higher than education.","Spending on health was more higher than on education."],0,"Pola perbandingan kelipatan: twice as high as. 'more higher' salah (dobel)."],
+ ["Temukan bagian yang SALAH: 'Cycling is (A) the most cheap (B) and healthiest way (C) to travel short distances (D).'",["(A)","(B) — harus 'the cheapest'","(C)","(D)"],1,"cheap = 1 suku kata → the cheapest."]],
+17:[["Pilih kalimat esai paling akademis (memberi saran dengan sopan):",["Governments should consider introducing a tax on sugary drinks.","Governments must to introduce a tax on sugary drinks.","Governments can introducing a tax on sugary drinks."],0,"should + V1 (consider) memberi saran; 'must to' dan 'can introducing' salah bentuk."],
+ ["'Students ___ pay for the library – it's free – but they ___ eat inside, because it's forbidden.'",["don't have to / mustn't","mustn't / don't have to","shouldn't / don't have to"],0,"Gratis → tidak perlu bayar (don't have to); dilarang makan → mustn't."]],
+18:[["Pilih kalimat proses (Task 1) yang BENAR:",["First, the beans are harvested and then they are dried in the sun.","First, the beans harvest and then they dry in the sun by farmers.","First, the beans are harvesting and then dried in the sun."],0,"Diagram proses → present simple pasif (are harvested, are dried)."],
+ ["Temukan bagian yang SALAH: 'The vaccine was developed (A) in 2020 and it was (B) distribute (C) to millions of people (D).'",["(A)","(B)","(C) — harus 'distributed'","(D)"],2,"Pasif = was + V3 → was distributed."]],
+19:[["Pilih deskripsi peta yang BENAR (dulu hutan, sekarang perumahan):",["The forest has been cleared and replaced by housing.","The forest has cleared and replaced housing.","The forest was clearing and has replaced by housing."],0,"Perubahan sampai sekarang + pasif → has been cleared, (has been) replaced."],
+ ["Pilih kalimat paling formal untuk esai:",["It is widely believed that exercise improves mental health.","Everybody thinks exercise is good for your mind.","It believes widely that exercise improves mental health."],0,"Pola akademis pasif: It is widely believed that…"]],
+20:[["Temukan bagian yang SALAH: 'Many students avoid (A) to ask (B) questions because they are afraid of (C) making mistakes (D).'",["(A)","(B) — harus 'asking'","(C)","(D)"],1,"avoid + V-ing → avoid asking."],
+ ["'I'll never forget ___ my first patient, and I must remember ___ him a card next week.'",["meeting / to send","to meet / sending","meet / send"],0,"forget/remember + -ing = kenangan masa lalu; remember + to = tugas yang belum dilakukan."]],
+21:[["Gabungkan jadi 1 kalimat: 'Some patients do not take their medicine. These patients often get worse.'",["Patients who do not take their medicine often get worse.","Patients which do not take their medicine often get worse.","Patients who they do not take their medicine often get worse."],0,"Orang → who; jangan ulang subjek 'they'."],
+ ["Temukan bagian yang SALAH: 'Doctors (A) whose work (B) in rural areas (C) often earn less (D).'",["(A)","(B) — harus 'who work'","(C)","(D)"],1,"Butuh subjek untuk verb 'work' → who. 'whose' berarti milik."]],
+22:[["Pilih kalimat dengan koma & relative pronoun yang BENAR:",["Indonesia, which has over 17,000 islands, is the largest archipelago in the world.","Indonesia which has over 17,000 islands is the largest archipelago in the world.","Indonesia, that has over 17,000 islands, is the largest archipelago in the world."],0,"Nama unik → non-defining: koma + which (tidak boleh that)."],
+ ["Pilih lanjutan esai paling tepat: 'Many offices now allow remote work, ___.'",["which has reduced traffic in big cities","that has reduced traffic in big cities","what has reduced traffic in big cities"],0,"Merujuk seluruh kalimat sebelumnya → , which…"]],
+23:[["Pilih kalimat esai yang BENAR:",["If governments invest in public transport, fewer people will drive.","If governments will invest in public transport, fewer people drive.","If governments invested in public transport, fewer people will drive."],0,"Tipe 1: if + present, will + V1."],
+ ["Temukan bagian yang SALAH: 'Unless (A) people don't change (B) their diet, obesity rates will (C) continue to rise (D).'",["(A)","(B) — harus 'change'","(C)","(D)"],1,"unless sudah berarti 'if not' → unless people change."]],
+24:[["Speaking Part 3: 'If you could change one thing about your city, what would it be?' Pilih jawaban paling tepat.",["If I could change one thing, I would improve the public transport.","If I can change one thing, I will improve the public transport.","If I could change one thing, I will improve the public transport."],0,"Situasi khayalan → could … would."],
+ ["Temukan bagian yang SALAH: 'If more people would recycle (A), there would be (B) less waste in (C) landfills (D).'",["(A) — harus 'recycled'","(B)","(C)","(D)"],0,"Bagian if tipe 2 pakai past simple, bukan would → If more people recycled."]],
+25:[["Pilih kalimat yang BENAR:",["If the government had acted earlier, the epidemic would have been controlled.","If the government acted earlier, the epidemic would have controlled.","If the government would have acted earlier, the epidemic had been controlled."],0,"Tipe 3: had + V3, would have been + V3 (pasif)."],
+ ["Pilih kalimat campuran (mixed conditional) yang BENAR: 'Aku nggak belajar kemarin, jadi SEKARANG aku bingung.'",["If I had studied yesterday, I wouldn't be confused now.","If I studied yesterday, I wouldn't have been confused now.","If I had studied yesterday, I won't be confused now."],0,"Masa lalu (had studied) → akibat sekarang (wouldn't be … now)."]],
+26:[["Pilih kalimat esai yang BENAR:",["Despite having many advantages, online learning has some drawbacks.","Despite online learning has many advantages, it has some drawbacks.","Although having many advantages, but online learning has drawbacks."],0,"despite + V-ing; although tidak dipasangkan dengan but."],
+ ["Temukan bagian yang SALAH: 'Many people prefer cars. However (A) public transport is cheaper (B), and therefore (C) more students use it (D).'",["(A) — harus 'However,' (pakai koma)","(B)","(C)","(D)"],0,"However di awal kalimat diikuti koma: 'However, public transport…'."]],
+27:[["'I'll call you tomorrow,' the doctor said to me. → Pilih yang BENAR:",["The doctor told me that he would call me the next day.","The doctor said me that he will call me tomorrow.","The doctor told that he would call me tomorrow."],0,"tell + orang; will → would; tomorrow → the next day."],
+ ["Temukan bagian yang SALAH: 'The examiner asked (A) me where did I grow up (B) and what (C) I studied (D).'",["(A)","(B) — harus 'where I grew up'","(C)","(D)"],1,"Pertanyaan tidak langsung pakai urutan kalimat biasa: where I grew up."]],
+28:[["Temukan bagian yang SALAH: 'Although the number of smokers have fallen (A), smoking still causes (B) a large number of (C) deaths every year (D).'",["(A) — harus 'has fallen'","(B)","(C)","(D)"],0,"The number of → tunggal → has fallen."],
+ ["Pilih kalimat paling akademis & benar:",["If people were more aware of the risks, fewer of them would smoke, which would reduce healthcare costs.","If people are more aware of risks, less of them would smoke, what reduce healthcare costs.","If people would be more aware, fewer would smoking, that reduce the healthcare costs."],0,"Tipe 2 (were … would), fewer + countable, ', which' merujuk seluruh ide."]]
+};
+
+/* ---------- 📐 GRAMMAR HARI INI (Bulan 1, Day 1–28) + 📊 EVALUASI HARI INI · ditambah 2026-12-18 atas permintaan Nadia ---------- */
+const E2_GR_DAYS = E2_GR.length; /* 28 topik = 1 per hari di bulan 1 */
+function e2GR(){ const e = E2(); if (!e.gr || typeof e.gr !== "object") e.gr = {}; return e.gr; }
+function e2GrSt(d){ const G = e2GR(); if (!G[d] || typeof G[d] !== "object") G[d] = {a:{}}; if (!G[d].a) G[d].a = {}; return G[d]; }
+function e2GrMd(s){ return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>"); }
+function e2GrHash(n){ n = (n ^ 61) ^ (n >>> 16); n = n + (n << 3); n = n ^ (n >>> 4); n = Math.imul(n, 0x27d4eb2d); return (n ^ (n >>> 15)) >>> 0; }
+function e2GrOrd(d, qi, n){ return Array.from({length:n}, (_, i) => i).sort((a, b) => e2GrHash(d*1009 + qi*97 + a*13) - e2GrHash(d*1009 + qi*97 + b*13)); }
+const E2_GR_CAM = "https://dictionary.cambridge.org/grammar/british-grammar/";
+const E2_GR_LVTX = {1:"⭐ dasar", 2:"⭐⭐ menengah", 3:"⭐⭐⭐ tantangan IELTS"};
+function e2GrNRev(d){ return d >= 28 ? 0 : d >= 22 ? 4 : d >= 15 ? 3 : d >= 8 ? 2 : 0; }
+function e2GrWeek(d){ const w = Math.ceil(d/7), nc = (E2_GR_CH[d]||[]).length, nr = e2GrNRev(d);
+  return w === 1 ? "Minggu 1 · Dasar: 8 soal inti, dari yang paling mudah." : d === 28 ? "Day 28 · Review campuran semua topik + 2 soal tantangan IELTS." : "Minggu "+w+" · 8 soal inti + "+nr+" soal ulangan topik lama (pengulangan berjarak) + "+nc+" soal tantangan gaya IELTS."; }
+function e2GrPickRev(d){
+  const n = e2GrNRev(d), G = e2GR(), out = [], used = new Set(); if (!n) return out;
+  const add = (dd, i) => { const k = dd+":"+i; if (dd < 1 || dd >= d || used.has(k) || out.length >= n) return; used.add(k); out.push(k); };
+  const nw = Math.ceil(n / 2); /* separuh dari soal yang dulu salah (maks 1 per hari, hari terbaru dulu), sisanya acak berjarak */
+  for (let dd = d - 1; dd >= 1 && out.length < nw; dd--) { const st = G[dd]; if (!st || !st.a) continue; const i = E2_GR[dd-1].q.findIndex((q, j) => st.a["o"+j] != null && +st.a["o"+j] !== q[2]); if (i >= 0) add(dd, i); }
+  [1, 3, 7, 14, 2, 5, 10, 4, 6, 12].forEach(back => { const dd = d - back; if (dd >= 1) add(dd, e2GrHash(d*31 + dd) % E2_GR[dd-1].q.length); });
+  return out.slice(0, n);
+}
+function e2GrQs(d){
+  const G = E2_GR[d-1], X = E2_GR_X[d-1], st = e2GrSt(d);
+  if (!Array.isArray(st.rv)) { const r = e2GrPickRev(d); if (e2Date(d) <= todayISO()) { st.rv = r; save(); } else return e2GrBuild(d, G, X, r); }
+  return e2GrBuild(d, G, X, st.rv);
+}
+function e2GrBuild(d, G, X, rv){
+  const own = G.q.map((q, i) => ({k:"o"+i, q, lv:+X.lvq[i] || 1})), lv1 = own.filter(x => x.lv === 1), lv2 = own.filter(x => x.lv !== 1);
+  const rev = rv.map(s => { const [dd, i] = s.split(":").map(Number); return {k:"r"+dd+"_"+i, q:E2_GR[dd-1].q[i], lv:2, from:dd}; });
+  const ch = (E2_GR_CH[d]||[]).map((q, i) => ({k:"c"+i, q, lv:3}));
+  return lv1.concat(lv2, rev, ch);
+}
+function e2GrScore(d){ const st = e2GrSt(d), Q = e2GrQs(d); let n = 0, ok = 0; const wrong = []; Q.forEach((x, i) => { const v = st.a[x.k]; if (v != null) { n++; if (+v === x.q[2]) ok++; else wrong.push(i+1); } }); return {n, ok, tot:Q.length, wrong}; }
+function e2GrMini(d){
+  if (d > E2_GR_DAYS) return "";
+  const G = E2_GR[d-1], st = e2GrSt(d), s = e2GrScore(d), done = !!st.ok;
+  const sub = esc(G.t)+' · '+(done ? 'skor '+(st.sc0 != null ? st.sc0 : s.ok)+'/'+s.tot+' ✓' : s.n ? s.n+'/'+s.tot+' soal dijawab' : 'teori + tips ±7 menit + '+s.tot+' soal');
+  return e2MiniRow("📐", "sun", "Grammar hari ini", sub, done, "e2grx", d, ui.e2grX === d, e2GrCard(d));
+}
+function e2GrPrompt(G){ return "Kamu tutor grammar bahasa Inggris untuk persiapan IELTS. Aku mahasiswa kedokteran dari Indonesia, level sekitar B1. Topik hari ini: "+G.en+" ("+G.t+").\n\n1. Beri aku 5 soal tentang topik ini, SATU PER SATU, dari yang mudah ke yang sulit (campur pilihan ganda dan isian). Tunggu jawabanku dulu sebelum lanjut.\n2. Setiap aku jawab: bilang benar/salah, lalu jelaskan singkat pakai Bahasa Indonesia sederhana (anggap aku belum tahu istilah grammar, jadi jelaskan istilahnya). Pakai aturan yang sesuai dengan Cambridge Grammar.\n3. Setelah 5 soal, minta aku menulis 2 kalimat sendiri pakai topik ini tentang kehidupanku sebagai mahasiswa kedokteran, lalu koreksi dan beri versi yang lebih natural.\n4. Terakhir, beri skor x/5 dan 1 hal yang perlu aku latih lagi.\n\nJangan langsung kasih jawaban sebelum aku menjawab."; }
+function e2GrCard(d){
+  const G = E2_GR[d-1], X = E2_GR_X[d-1], st = e2GrSt(d), Q = e2GrQs(d), s = e2GrScore(d), all = s.n === s.tot, pct = s.tot ? s.ok / s.tot : 0;
+  const msg = pct === 1 ? 'Sempurna! Kamu sudah paham topik ini 🌟' : pct >= 0.75 ? 'Bagus! Baca pembahasan nomor yang salah, lalu ulangi besok pagi 1×.' : pct >= 0.5 ? 'Lumayan. Baca lagi bagian teori & tips yang berhubungan dengan nomor yang salah, lalu klik Ulangi drill.' : 'Topik ini masih asing, wajar kok. Baca teorinya pelan-pelan sekali lagi (fokus ke kotak Rumus), lalu Ulangi drill.';
+  return '<div class="card stack e2-gr'+(st.ok?' ok':'')+'">'+
+    '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="eyebrow">📐 Grammar hari ini · topik '+d+'/'+E2_GR_DAYS+'</span><h3 style="margin:2px 0">'+esc(G.t)+'</h3><span class="small muted">'+esc(G.en)+'</span></div><span class="chip sun">'+esc(G.lv)+'</span></div>'+
+    '<p class="small"><b>Kenapa penting buat IELTS?</b> '+esc(G.why)+'</p>'+
+    '<ol class="small e2-song-steps"><li><b>Baca teori</b> di bawah (±5 menit), lalu <b>tips</b>-nya.</li><li><b>Kerjakan '+s.tot+' soal</b> tanpa scroll ke atas. Urutannya dari mudah ke sulit, jawaban langsung dicek.</li><li>Baca <b>pembahasan</b> nomor yang salah. Itu bagian terpenting.</li><li>(Opsional) Minta GPT kasih 5 soal lagi pakai prompt di bawah.</li></ol>'+
+    '<details class="e2-gr-th" open><summary><b>① Teori</b> <span class="small muted">bahasa sederhana</span></summary>'+
+      G.th.map(([h, t]) => '<div class="e2-gr-sec"><b>'+esc(h)+'</b><p>'+e2GrMd(t)+'</p></div>').join("")+
+      '<div class="e2-gr-f"><b>🧮 Rumus</b><ul>'+G.f.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul></div>'+
+      '<div class="e2-gr-sec"><b>Contoh</b>'+G.ex.map(([en, id]) => '<div class="e2-gr-ex"><button class="btn tiny ghost" data-act="e2grsay" data-t="'+esc(en)+'" title="Dengar">🔊</button><span><i>'+esc(en)+'</i><br><span class="muted">'+esc(id)+'</span></span></div>').join("")+'</div>'+
+      '<div class="e2-gr-tr"><b>⚠️ Jebakan</b><ul>'+G.tr.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul></div>'+
+      '<div class="e2-gr-tp"><b>💡 Tips</b><ul>'+X.tp.map(x => '<li>'+esc(x)+'</li>').join("")+'</ul></div>'+
+      '<div class="small e2-gr-src">📚 <b>Sumber:</b> aturan di atas mengikuti <i>English Grammar Today</i>, Cambridge Dictionary (Cambridge University Press & Assessment, salah satu penyelenggara IELTS). Mau penjelasan lebih lengkap? '+X.src.map(u => '<a target="_blank" rel="noopener" href="'+E2_GR_CAM+u+'">'+esc(u.replace(/-/g," ").replace(/\s+i\s.*$/,""))+'</a>').join(" · ")+'</div>'+
+    '</details>'+
+    '<div class="e2-gr-drill"><div class="row" style="justify-content:space-between"><b>② Drill · '+s.tot+' soal</b><span class="small muted">'+s.n+'/'+s.tot+' dijawab · '+s.ok+' benar</span></div>'+
+      '<div class="small e2-gr-lvl">📈 '+esc(e2GrWeek(d))+'</div>'+
+      Q.map((x, i) => { const q = x.q, ch = st.a[x.k], ans = ch != null, ord = e2GrOrd(d, i, q[1].length);
+        return '<div class="e2-grq lv'+x.lv+(ans ? (+ch === q[2] ? ' ok' : ' bad') : '')+'"><div class="small"><span class="e2-grtag">'+(x.from ? '🔁 ulangan Day '+x.from : E2_GR_LVTX[x.lv])+'</span></div><div class="small"><b>'+(i+1)+'.</b> '+esc(q[0])+'</div><div class="e2-gro">'+
+          ord.map(o => '<button class="btn tiny'+(ans && o === q[2] ? ' right' : ans && o === +ch ? ' wrong' : '')+'" data-act="e2gra" data-d="'+d+'" data-k="'+x.k+'" data-o="'+o+'"'+(ans ? ' disabled' : '')+'>'+esc(q[1][o])+'</button>').join("")+'</div>'+
+          (ans ? '<div class="small e2-gr-why">'+(+ch === q[2] ? '✅ Benar. ' : '❌ Jawaban: <b>'+esc(q[1][q[2]])+'</b>. ')+esc(q[3])+'</div>' : '')+'</div>'; }).join("")+
+      (all ? '<div class="e2-gr-res"><b>Skor: '+s.ok+'/'+s.tot+'</b>'+(st.sc0 != null && st.n > 1 ? ' <span class="small muted">(percobaan pertama '+st.sc0+'/'+s.tot+')</span>' : '')+'<p class="small" style="margin:4px 0">'+msg+'</p><button class="btn tiny" data-act="e2grr" data-d="'+d+'">↺ Ulangi drill</button></div>' : '')+
+    '</div>'+
+    '<details class="small"><summary><b>③ Latihan tambahan dengan GPT</b> (opsional)</summary><p class="muted" style="margin:6px 0">Salin prompt ini ke ChatGPT. GPT yang tanya, kamu yang jawab (sesuai metode Step 2).</p><pre class="e2-gr-pr">'+esc(e2GrPrompt(G))+'</pre><button class="btn tiny solid" data-act="e2grp" data-d="'+d+'">📋 Salin prompt</button></details>'+
+    '<p class="small muted" style="margin:0">Soal disusun sendiri mengikuti aturan Cambridge Grammar (bukan disalin). Hasilnya masuk ke Evaluasi hari ini, nggak ngaruh ke selesai/belum harinya. · Ruang Belajar Nadia</p>'+
+  '</div>';
+}
+document.addEventListener("click", ev => {
+  const el = ev.target.closest && ev.target.closest("[data-act]"); if (!el || !/^e2gr/.test(el.dataset.act)) return;
+  const a = el.dataset.act, d = +el.dataset.d, y = window.scrollY;
+  if (a === "e2grsay") { e2Say(el.dataset.t); return; }
+  if (a === "e2grx") { ui.e2grX = ui.e2grX === d ? null : d; render(); window.scrollTo({top:y}); return; }
+  if (a === "e2grp") { const G = E2_GR[d-1]; try { navigator.clipboard.writeText(e2GrPrompt(G)).then(() => toast("Prompt disalin"), () => toast("Salin manual dari kotak di atas")); } catch(err){ toast("Salin manual dari kotak di atas"); } return; }
+  const st = e2GrSt(d);
+  if (a === "e2gra") { const k = el.dataset.k; if (st.a[k] != null) return; st.a[k] = +el.dataset.o; const s = e2GrScore(d);
+    if (s.n === s.tot) { st.n = (st.n||0) + 1; st.sc = s.ok; if (st.sc0 == null) st.sc0 = s.ok; if (!st.ok) st.ok = todayISO(); toast("Drill selesai: "+s.ok+"/"+s.tot+(s.ok / s.tot >= 0.85 ? " 🌟" : " · cek pembahasan ya")); } save(); }
+  if (a === "e2grr") { st.a = {}; save(); }
+  render(); window.scrollTo({top:y});
+});
+
+/* ---- 📊 Evaluasi hari ini: rapor otomatis dari data tugas + refleksi singkat ---- */
+const E2_EV_MOOD = [["😫","berat"],["😐","biasa"],["😊","lancar"],["🤩","seru"]];
+const E2_EV_L = [["<50%",1],["50–80%",2],[">80%",3]];
+function e2EV(){ const e = E2(); if (!e.ev || typeof e.ev !== "object") e.ev = {}; return e.ev; }
+function e2EvSt(d){ const V = e2EV(); if (!V[d] || typeof V[d] !== "object") V[d] = {}; return V[d]; }
+function e2EvItems(d){
+  const e = E2(), D = E2_PLAN[d-1], date = e2Date(d), ev = e2EV()[d] || {}, out = [];
+  D.blocks.forEach((B, b) => {
+    if (B.k === "readM1" || B.k === "readM2") { const r = e.rd[B.src+"-"+B.ch];
+      if (!r) { out.push({ico:"📖", nm:"Reading", lv:0, txt:"Belum dibaca."}); return; }
+      const prev = Object.entries(e.rd).filter(([k, x]) => k !== B.src+"-"+B.ch && x && x.wpm).map(([k, x]) => +x.wpm), avg = prev.length ? Math.round(prev.reduce((s, x) => s + x, 0) / prev.length) : 0;
+      const lv = r.pct === ">90%" ? 3 : r.pct === "80–90%" ? 2 : 1;
+      const sp = avg ? (r.wpm >= avg * 1.05 ? ' Lebih cepat dari rata-ratamu ('+avg+') 📈' : r.wpm <= avg * 0.9 ? ' Lebih lambat dari rata-ratamu ('+avg+'), wajar kalau babnya lebih susah.' : ' Stabil, mirip rata-ratamu ('+avg+').') : '';
+      out.push({ico:"📖", nm:"Reading", lv, txt:r.wpm+' kata/menit · paham '+esc(r.pct||"?")+'.'+sp, tip: lv === 1 ? 'Bacaan masih terlalu berat. Besok coba baca 2× (pertama cepat, kedua pelan) atau pakai bahan cadangan VOA Level 2.' : lv === 2 ? 'Sebelum baca bab berikutnya, baca dulu ringkasan "Sebelum baca" supaya punya gambaran.' : ''});
+    }
+    if (B.k === "listenBBC" || B.k === "listenTED") { const done = e2BDone(d, b), m = e.lmin[e2Key(d, b)];
+      if (!done) { out.push({ico:"🎧", nm:"Listening", lv:0, txt:"Belum selesai."}); return; }
+      const l = ev.l || 0; out.push({ico:"🎧", nm:"Listening", lv:l, ask:"l", txt:(m != null ? m+' menit dengar. ' : '')+(l ? 'Putaran pertama nangkap '+E2_EV_L[l-1][0]+'.' : 'Pilih: di putaran pertama (tanpa transkrip) kamu nangkap berapa?'), tip: l === 1 ? 'Besok dengarkan 2× tanpa transkrip dulu, baru baca transkrip. Catat 3 kata yang "lolos" tadi.' : l === 2 ? 'Coba shadowing 1 menit dari episode tadi (ikuti ucapannya keras-keras).' : ''});
+    }
+    if (B.k === "srs") { const q = (e.revq || {})[date], n = e.rev[date] || 0;
+      if (q && q.n) { const p = Math.round(q.ok / q.n * 100), lv = p >= 85 ? 3 : p >= 70 ? 2 : 1;
+        out.push({ico:"🃏", nm:"Flashcard", lv, txt:q.n+' kartu direview · '+p+'% diingat.', tip: lv === 1 ? 'Banyak yang lupa. Kurangi "Kartu baru per hari" jadi '+Math.max(5, (e.newPerDay||10) - 3)+' di Pengaturan selama beberapa hari.' : lv === 2 ? 'Untuk kata yang lupa, buat 1 kalimat sendiri tentang hidupmu, lalu tulis di kolom contoh kartunya.' : ''}); }
+      else out.push({ico:"🃏", nm:"Flashcard", lv:0, txt: n ? n+' kartu direview.' : (e2BDone(d, b) ? 'Selesai.' : 'Belum review.')});
+    }
+  });
+  if (d <= E2_GR_DAYS) { const G = E2_GR[d-1], st = e2GrSt(d), s = e2GrScore(d);
+    if (s.n < s.tot) out.push({ico:"📐", nm:"Grammar", lv:0, txt:esc(G.t)+': '+(s.n ? s.n+'/'+s.tot+' soal dijawab.' : 'belum dikerjakan.')});
+    else { const sc = st.sc0 != null ? st.sc0 : s.ok, p = sc / s.tot, lv = p >= 0.85 ? 3 : p >= 0.6 ? 2 : 1, wr = s.wrong;
+      out.push({ico:"📐", nm:"Grammar", lv, txt:esc(G.t)+': '+sc+'/'+s.tot+(wr.length ? ' · salah no. '+wr.join(", ") : ' · semua benar!'), tip: lv < 3 ? 'Besok pagi buka lagi Grammar Day '+d+', klik Ulangi drill, dan pastikan nomor '+(wr.join(", ")||"yang salah")+' sekarang benar.' : ''}); } }
+  const dd = e2DDOn(date); if (date >= e2DD().from && date <= todayISO()) out.push({ico:"✍️", nm:"Dikte", lv:dd.length ? 3 : 0, txt: dd.length ? dd.length+' lesson ('+esc(E2_DD[dd[dd.length-1]][1])+') ✓' : 'Nggak dikte (bonus, nggak apa-apa).'});
+  return out;
+}
+function e2EvLevel(items){ const s = items.filter(x => x.lv > 0); if (!s.length) return null; const avg = s.reduce((a, x) => a + x.lv, 0) / s.length; return {avg, n:s.length, lv: avg >= 2.5 ? 3 : avg >= 1.6 ? 2 : 1}; }
+const E2_EV_LVTXT = {3:["🌟","Mantap!","Hampir semua hijau. Pertahankan ritmenya."], 2:["👍","Oke, ada yang perlu dipoles","Sebagian sudah bagus. Lihat bagian kuning/merah di bawah, cukup perbaiki 1 hal besok."], 1:["💪","Hari yang berat","Nggak apa-apa, ini justru informasi berharga. Besok fokus ke 1 hal di 'Fokus besok' aja."]};
+function e2EvMini(d){
+  const date = e2Date(d), today = todayISO(), ev = e2EV()[d] || {}, L = e2EvLevel(e2EvItems(d));
+  const any = Object.keys(E2().done).some(k => +k.split("-")[0] === d) || (d <= E2_GR_DAYS && e2GrScore(d).n > 0) || !!ev.ok;
+  const sub = date > today && !any ? 'Muncul setelah kamu mengerjakan tugas' : !any ? 'Isi setelah tugas selesai · 2 menit' : (L ? E2_EV_LVTXT[L.lv][0]+' '+E2_EV_LVTXT[L.lv][1] : 'Rapor sementara')+(ev.ok ? ' · refleksi tersimpan ✓' : ' · isi refleksi 2 menit');
+  return e2MiniRow("📊", "aqua", "Evaluasi hari ini", sub, !!ev.ok, "e2evx", d, ui.e2evX === d, e2EvCard(d));
+}
+function e2EvPrompt(d){
+  const e = E2(), ev = e2EV()[d] || {}, items = e2EvItems(d), D = E2_PLAN[d-1], rb = D.blocks.find(B => /^read/.test(B.k)), r = rb && e.rd[rb.src+"-"+rb.ch];
+  const sents = [r && r.sum ? 'Ringkasan bacaanku (English): "'+r.sum+'"' : '', ev.learn ? 'Kalimat "hal baru hari ini" (English): "'+ev.learn+'"' : ''].filter(Boolean);
+  return "Kamu coach IELTS-ku (target band 7+). Aku mahasiswa kedokteran Indonesia. Ini rapor belajarku hari ini (Day "+d+"):\n"+items.map(x => "- "+x.nm+": "+x.txt.replace(/<[^>]+>/g, "")).join("\n")+(ev.hard ? "\n- Yang masih bingung: "+ev.hard : "")+(sents.length ? "\n\n"+sents.join("\n") : "")+
+    "\n\nTolong:\n1. "+(sents.length ? "Koreksi grammar & pilihan kata di kalimat English-ku di atas. Tunjukkan versi yang benar, lalu jelaskan tiap kesalahan pakai Bahasa Indonesia sederhana." : "Beri aku 1 pertanyaan IELTS Speaking Part 1 dan koreksi jawabanku.")+"\n2. Dari rapor ini, apa 1 kelemahan terbesarku dan latihan 10 menit yang paling tepat untuk besok?\n3. Beri 3 soal kuis singkat tentang hal yang masih aku bingungkan, satu per satu, tunggu jawabanku.";
+}
+function e2EvCard(d){
+  const date = e2Date(d), today = todayISO(), st = e2EvSt(d), items = e2EvItems(d), L = e2EvLevel(items), T = L ? E2_EV_LVTXT[L.lv] : null;
+  const weak = items.filter(x => x.lv > 0 && x.tip).sort((a, b) => a.lv - b.lv)[0];
+  const col = {0:"var(--line)", 1:"var(--bad)", 2:"var(--warn)", 3:"var(--ok)"};
+  const trend = Array.from({length:7}, (_, k) => d - 6 + k).filter(x => x >= 1).map(x => { const l = e2EvLevel(e2EvItems(x)), v = (e2EV()[x] || {}); return '<span class="e2-evdot" title="Day '+x+'" style="background:'+(l ? col[l.lv] : 'var(--line)')+'">'+(v.mood != null ? E2_EV_MOOD[v.mood][0] : x)+'</span>'; }).join("");
+  return '<div class="card stack e2-ev'+(st.ok?' ok':'')+'">'+
+    '<div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="eyebrow">📊 Evaluasi Day '+d+' · '+fmt(date)+'</span><h3 style="margin:2px 0">'+(T ? T[0]+' '+T[1] : 'Rapor muncul setelah ada tugas yang selesai')+'</h3>'+(T ? '<span class="small muted">'+T[2]+'</span>' : '')+'</div>'+(L ? '<div class="e2-ddstat"><b>'+Math.round(L.avg / 3 * 100)+'</b><span>nilai</span></div>' : '')+'</div>'+
+    '<div class="e2-evlist">'+items.map(x => '<div class="e2-evi lv'+x.lv+'"><span class="e2-evico">'+x.ico+'</span><div><b>'+x.nm+'</b> <span class="e2-evlv">'+(x.lv === 3 ? 'bagus' : x.lv === 2 ? 'cukup' : x.lv === 1 ? 'perlu latihan' : '—')+'</span><div class="small">'+x.txt+'</div>'+
+      (x.ask === "l" ? '<div class="row" style="gap:6px;margin-top:4px">'+E2_EV_L.map(([t, v]) => '<button class="btn tiny'+(st.l === v ? ' solid' : ' ghost')+'" data-act="e2evl" data-d="'+d+'" data-v="'+v+'">'+t+'</button>').join("")+'</div>' : '')+
+      (x.tip ? '<div class="small muted">💡 '+esc(x.tip)+'</div>' : '')+'</div></div>').join("")+'</div>'+
+    (weak ? '<div class="e2-evfocus"><b>🎯 Fokus besok:</b> '+esc(weak.tip)+'</div>' : L ? '<div class="e2-evfocus"><b>🎯 Fokus besok:</b> pertahankan! Coba tambah 1 lesson dikte atau 1 kalimat English baru di flashcard.</div>' : '')+
+    '<div class="stack e2-evrefl"><b class="small">Refleksi 2 menit</b>'+
+      '<div class="row" style="gap:6px"><span class="small">Rasanya hari ini:</span>'+E2_EV_MOOD.map(([em, t], i) => '<button class="btn tiny'+(st.mood === i ? ' solid' : ' ghost')+'" data-act="e2evm" data-d="'+d+'" data-v="'+i+'" title="'+t+'">'+em+' '+t+'</button>').join("")+'</div>'+
+      '<label class="small"><b>1 hal baru yang aku pelajari hari ini</b> <span class="muted">(tulis 1 kalimat dalam English, nanti dikoreksi GPT)</span><textarea data-e2ev="'+d+'|learn" rows="2" placeholder="Today I learned that…">'+esc(st.learn||"")+'</textarea></label>'+
+      '<label class="small"><b>Yang masih bingung / salah, dan kenapa</b><textarea data-e2ev="'+d+'|hard" rows="2" placeholder="Mis. grammar no. 3: aku kira \'the number of\' itu jamak…">'+esc(st.hard||"")+'</textarea></label>'+
+      '<div class="row"><button class="btn'+(st.ok ? '' : ' pop')+'" data-act="e2evok" data-d="'+d+'">'+(st.ok ? '✓ Evaluasi tersimpan' : 'Simpan evaluasi')+'</button><button class="btn tiny ghost" data-act="e2evp" data-d="'+d+'">📋 Salin prompt "koreksi & feedback" untuk GPT</button></div></div>'+
+    (trend ? '<div class="row small" style="gap:6px;align-items:center"><span class="muted">7 hari terakhir:</span>'+trend+'</div>' : '')+
+    '<p class="small muted" style="margin:0">Hijau = bagus, kuning = cukup, merah = perlu latihan. Nilai dihitung dari pemahaman bacaan, listening, % flashcard diingat, dan skor grammar. · Ruang Belajar Nadia</p>'+
+  '</div>';
+}
+document.addEventListener("click", ev => {
+  const el = ev.target.closest && ev.target.closest("[data-act]"); if (!el || !/^e2ev/.test(el.dataset.act)) return;
+  const a = el.dataset.act, d = +el.dataset.d, y = window.scrollY;
+  if (a === "e2evx") { ui.e2evX = ui.e2evX === d ? null : d; render(); window.scrollTo({top:y}); return; }
+  if (a === "e2evp") { const t = e2EvPrompt(d); try { navigator.clipboard.writeText(t).then(() => toast("Prompt disalin, tempel ke ChatGPT"), () => engCopyFallback(t)); } catch(err){ engCopyFallback(t); } return; }
+  const st = e2EvSt(d);
+  if (a === "e2evl") st.l = +el.dataset.v;
+  if (a === "e2evm") st.mood = +el.dataset.v;
+  if (a === "e2evok") { if (st.ok) st.ok = 0; else { if (st.mood == null) { toast("Pilih dulu rasanya hari ini"); return; } st.ok = todayISO(); toast("Evaluasi Day "+d+" tersimpan 📊"); } }
+  save(); render(); window.scrollTo({top:y});
+});
+document.addEventListener("input", ev => { const t = ev.target; if (!t || !t.dataset || !t.dataset.e2ev) return; const [d, k] = t.dataset.e2ev.split("|"); e2EvSt(+d)[k] = t.value.slice(0, 1000); save(); });
 
 /* ---------- 🗣 SPEAKING EPISODEN (2 hari sekali) · ditambah 2026-12-04 atas permintaan Nadia: Day 4, 6, 8, … 56 = 27 sesi ---------- */
 const E2_EP_FROM = "2026-12-18"; /* Day 4 setelah mulai ulang 2026-12-15 */
