@@ -460,6 +460,9 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
 .e2-task .t span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
 .e2-grp{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#6b6585);margin:4px 2px -4px}
 .e2-grp.bonus{margin-top:10px}
+.e2-flr{border:1px solid var(--line,#e7e3f5);border-radius:14px;padding:10px 12px;display:grid;gap:4px;background:#fff}
+.e2-flr.ok{border-color:#9ad9b5;background:#f2fbf5}
+.e2-flc{font-variant-numeric:tabular-nums;font-weight:700;min-width:42px;text-align:right}
 .e2-bonus{display:flex;flex-direction:column;gap:12px}
 .e2-bonus .e2-task:not(.open){opacity:.82;background:rgba(255,255,255,.55);border-style:dashed}
 .e2-mini.open{border-color:var(--peri);border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:-12px}
@@ -1953,6 +1956,7 @@ function vEnglish(){
   const v = ui.e2v || {};
   if (v.view === "read") return e2ReadView(v.d, v.b);
   if (v.view === "block") return e2BlockView(v.d, v.b);
+  if (v.view === "mini") return e2MiniView(v.d, v.k);
   if (v.view === "srs") return e2SrsView();
   if (v.view === "info") return e2InfoView();
   if (v.view === "deck") return e2DeckView();
@@ -1984,7 +1988,7 @@ function e2Home(){
   '<div class="stack"><div class="row" style="justify-content:space-between"><h3>'+(d === cur && !before ? 'Tugas hari ini' : 'Tugas Day '+d)+' · '+fmt(e2Date(d))+'</h3><span class="small muted">'+e2DaySum(d, mins)+'</span></div>'+
     (() => { const li = D.blocks.findIndex(B => /^listen/.test(B.k)), at = li < 0 ? D.blocks.length - 1 : li;
       const bonus = e2DictMini(d) + e2SpeakMini(d) + e2SongMini(d);
-      return '<div class="e2-grp">Wajib</div>' + D.blocks.map((B, b) => e2BlockRow(d, b) + (b === at ? e2GrMini(d) : "")).join("") + e2EvMini(d) +
+      return '<div class="e2-grp">Wajib</div>' + D.blocks.map((B, b) => e2BlockRow(d, b) + (b === at ? e2GrMini(d) + e2FlMini(d) : "")).join("") + e2EvMini(d) +
         (bonus ? '<div class="e2-grp bonus">Bonus · boleh dilewati kalau capek</div><div class="e2-bonus">' + bonus + '</div>' : ''); })()+
     (d === cur && !e2DayDone(d) ? '<div class="row"><button class="btn tiny ghost" data-act="e2busy">'+(e.busy[todayISO()] ? '✓ Hari padat aktif' : 'Hari padat? (minimal Flashcard + 1 blok input)')+'</button></div>' : '')+
   '</div>'+
@@ -2007,8 +2011,8 @@ function e2Home(){
   '</div>';
 }
 function e2DaySum(d, mins){
-  const D = E2_PLAN[d-1], gr = d <= E2_GR_DAYS ? 10 : 0, wj = D.blocks.length + (gr ? 1 : 0) + 1, wm = mins + gr + 2;
-  const date = e2Date(d), ep = e2EPIdx ? e2EPIdx(date) : -1, bm = 12 + 5 + (ep >= 0 ? 15 : 0), bn = 2 + (ep >= 0 ? 1 : 0);
+  const D = E2_PLAN[d-1], gr = d <= E2_GR_DAYS ? 10 : 0, fl = e2FlTopic(d) ? 10 : 0, wj = D.blocks.length + (gr ? 1 : 0) + (fl ? 1 : 0) + 1, wm = mins + gr + fl + 2;
+  const ep = e2SpeakMini(d) ? 1 : 0, bm = 12 + 5 + ep * 15, bn = 2 + ep;
   return wj+' wajib ±'+wm+' menit · '+bn+' bonus ±'+bm+' menit';
 }
 function e2DayNav(d, cur){
@@ -2019,8 +2023,25 @@ function e2BlockRow(d, b){
   const st = E2().steps[e2Key(d,b)] || [], nSt = I.steps.length, nDone = st.filter(Boolean).length;
   return '<div class="task e2-task'+(done?' eng-done':'')+'"><div class="dot" style="background:var(--'+I.col+')">'+I.ico+'</div><div class="t"><b>'+esc(I.nm)+'</b><span>'+esc(e2Title(B))+' · ±'+e2Min(B)+' menit'+(done ? ' · selesai ✓' : nDone ? ' · '+nDone+'/'+nSt+' langkah' : '')+'</span></div><button class="btn tiny'+(done?'':' solid')+'" data-act="e2open" data-d="'+d+'" data-b="'+b+'">'+(done?'Buka lagi':'Mulai')+'</button></div>';
 }
+const E2_MINI = {
+  e2grx:  {ico:"📐", col:"sun",   nm:"Grammar hari ini",       min:10, fn:d => e2GrCard(d)},
+  e2flx:  {ico:"🎙", col:"pop",   nm:"Speaking 4/3/2",          min:10, fn:d => e2FlCard(d)},
+  e2evx:  {ico:"📊", col:"aqua",  nm:"Evaluasi hari ini",       min:2,  fn:d => e2EvCard(d)},
+  e2ddx:  {ico:"✍️", col:"peri",  nm:"Dikte · DailyDictation",  min:12, fn:d => e2DictCard(d)},
+  e2spx:  {ico:"🗣", col:"pop",   nm:"Speaking · Episoden",     min:15, fn:d => e2SpeakCard(d)},
+  e2songx:{ico:"🎵", col:"grape", nm:"Lagu hari ini",           min:5,  fn:d => e2SongCard(d)}
+};
 function e2MiniRow(ico, col, nm, sub, done, act, d, open, full){
-  return '<div class="task e2-task e2-mini'+(done?' eng-done':'')+(open?' open':'')+'"><div class="dot" style="background:var(--'+col+')">'+ico+'</div><div class="t"><b>'+esc(nm)+'</b><span>'+sub+'</span></div><button class="btn tiny'+(done||open?'':' solid')+'" data-act="'+act+'" data-d="'+d+'">'+(open?'Tutup ▲':done?'Buka lagi':'Mulai')+'</button></div>'+(open ? '<div class="e2-mini-body">'+full+'</div>' : '');
+  /* Semua tugas dibuka dengan cara yang sama: halaman sendiri + tombol "← Day". Evaluasi masih boleh terbuka otomatis di bawah daftar saat semua tugas beres. */
+  return '<div class="task e2-task e2-mini'+(done?' eng-done':'')+(open?' open':'')+'"><div class="dot" style="background:var(--'+col+')">'+ico+'</div><div class="t"><b>'+esc(nm)+'</b><span>'+sub+'</span></div>'+(open ? '<button class="btn tiny" data-act="'+act+'" data-d="'+d+'">Tutup ▲</button>' : '<button class="btn tiny'+(done?'':' solid')+'" data-act="e2mini" data-k="'+act+'" data-d="'+d+'">'+(done?'Buka lagi':'Mulai')+'</button>')+'</div>'+(open ? '<div class="e2-mini-body">'+full+'</div>' : '');
+}
+function e2MiniView(d, k){
+  const M = E2_MINI[k], D = E2_PLAN[d-1]; if (!M) return e2Home();
+  const body = M.fn(d) || '<div class="card"><p class="small muted">Tugas ini nggak ada di Day '+d+'.</p></div>';
+  return '<div class="row" style="margin-bottom:10px"><button class="btn tiny" data-act="e2back">← Day '+d+'</button><span class="small muted">Day '+d+' · '+fmt(e2Date(d))+'</span></div>'+
+    '<div class="eng-strip" style="background-image:url(\''+e2Img(D.place,true)+'\')"><span class="dot" style="background:var(--'+M.col+');width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem">'+M.ico+'</span><div><span class="eyebrow" style="color:#EDE8FF">±'+M.min+' menit</span><h2>'+esc(M.nm)+'</h2></div></div>'+
+    '<div class="stack e2-mini-page">'+body+'</div>'+
+    '<div class="row" style="margin-top:12px"><button class="btn solid" data-act="e2back">✓ Kembali ke tugas Day '+d+'</button></div>';
 }
 function e2DictMini(d){
   const date = e2Date(d), today = todayISO(), dd = e2DD(), L = e2DDOn(date), nx = e2DDNext();
@@ -2042,6 +2063,72 @@ function e2SongMini(d){
   const S = e2Song(d), st = ((E2().song || {})[d]) || {};
   return e2MiniRow("🎵", "grape", "Lagu hari ini", esc(S.t)+' · '+esc(S.a)+(st.ok ? ' · selesai ✓' : ' · bonus santai'), !!st.ok, "e2songx", d, ui.e2songX === d, e2SongCard(d));
 }
+
+/* ===== Speaking 4/3/2 (latihan kelancaran) · Ruang Belajar Nadia =====
+   Dasar: De Jong & Perfetti 2011 (Language Learning, doi 10.1111/j.1467-9922.2010.00620.x): bicara topik yang SAMA 4 → 3 → 2 menit
+   membuat kelancaran bertahan bahkan saat topik baru. Muncul di hari ganjil Day 1–27 (hari genap ada Episoden). */
+const E2_FL = [
+  ["👋","Introduce yourself","Perkenalan diri",["Who are you and where are you from?","What do you study and why?","What do you do in your free time?"]],
+  ["🏫","Your campus","Kampusmu",["What does your campus look like?","What is a normal day there?","What do you like and dislike about it?"]],
+  ["🍜","Your favourite food","Makanan favorit",["What is it and what does it taste like?","When and where do you usually eat it?","Why do you like it so much?"]],
+  ["🎧","A hobby you enjoy","Hobi yang kamu suka",["What is the hobby?","How did you start it?","How does it make you feel?"]],
+  ["🏙","Your hometown","Kota asalmu",["Where is it and what is it famous for?","What do people do there?","Would you like to live there in the future? Why?"]],
+  ["⏰","Your typical day","Hari biasamu",["What do you do in the morning?","What is the busiest part of your day?","How do you relax at night?"]],
+  ["🎬","A film or series you like","Film atau series favorit",["What is it about?","Who is your favourite character and why?","Would you recommend it? To whom?"]],
+  ["🤝","A close friend","Teman dekat",["How did you meet?","What do you usually do together?","Why is this friendship important to you?"]],
+  ["✈️","Your dream holiday","Liburan impian",["Where would you go?","What would you do there?","Who would you go with and why?"]],
+  ["🩺","Why you chose medicine","Kenapa memilih kedokteran",["When did you decide?","What was difficult at first?","What kind of doctor do you want to be and why?"]],
+  ["📱","Your phone and you","Kamu dan HP-mu",["What do you use your phone for most?","Is it more helpful or more distracting? Why?","Could you live one day without it?"]],
+  ["🏃","Staying healthy","Menjaga kesehatan",["What do you do to stay healthy?","What is hard about it for students?","What advice would you give a friend?"]],
+  ["📚","Learning English","Belajar bahasa Inggris",["Why are you learning English?","What has helped you most so far?","What is still difficult, and what will you do about it?"]],
+  ["🎯","Your plans in five years","Rencana 5 tahun lagi",["Where do you see yourself?","What steps will you take to get there?","What might stop you, and how will you handle it?"]]
+];
+function e2FlTopic(d){ return (d >= 1 && d <= 27 && d % 2 === 1) ? E2_FL[(d-1)/2] : null; }
+function e2FlSt(d){ const e = E2(); if (!e.fl || typeof e.fl !== "object") e.fl = {}; if (!e.fl[d]) e.fl[d] = {r:[0,0,0], note:""}; return e.fl[d]; }
+function e2FlMini(d){
+  const T = e2FlTopic(d); if (!T) return "";
+  const st = (E2().fl || {})[d] || {r:[]}, n = (st.r || []).filter(Boolean).length, done = !!st.ok;
+  return e2MiniRow("🎙", "pop", "Speaking 4/3/2", T[0]+' '+esc(T[1])+(done ? ' · selesai ✓' : n ? ' · '+n+'/3 putaran' : ' · ±10 menit'), done, "e2flx", d, false, "");
+}
+let e2FlT = null;
+function e2FlCard(d){
+  const T = e2FlTopic(d); if (!T) return "";
+  const st = e2FlSt(d), R = [[4,"Putaran 1 · 4 menit","Ceritakan semuanya pelan-pelan. Boleh berhenti mikir, tapi jangan pindah ke bahasa Indonesia."],[3,"Putaran 2 · 3 menit","Isi yang SAMA, lebih cepat. Pakai lagi kata dan frasa yang tadi kamu pakai."],[2,"Putaran 3 · 2 menit","Isi yang SAMA, lebih padat dan lancar. Rekam putaran ini."]];
+  return '<div class="card stack e2-fl'+(st.ok?' ok':'')+'">'+
+    '<div><span class="eyebrow">Topik hari ini</span><h3>'+T[0]+' '+esc(T[1])+'</h3><p class="small muted" style="margin:2px 0 0">'+esc(T[2])+'</p></div>'+
+    '<ol class="small e2-song-steps"><li><b>Siapkan 1 menit:</b> baca 3 pertanyaan di bawah, tulis 3 kata kunci di kepala. Jangan tulis kalimat lengkap.</li><li><b>Bicara 3 kali tentang topik yang sama:</b> 4 menit, lalu 3 menit, lalu 2 menit. Tekan tombol timer tiap putaran.</li><li><b>Dengarkan rekaman putaran 3,</b> catat kata atau frasa yang bikin macet, lalu masukkan ke flashcard.</li></ol>'+
+    '<ul class="small" style="margin:0">'+T[3].map(q => '<li>'+esc(q)+'</li>').join("")+'</ul>'+
+    '<div class="stack">'+R.map((r, i) => '<div class="e2-flr'+(st.r[i]?' ok':'')+'"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><b>'+r[1]+'</b><span class="row" style="gap:8px;flex-wrap:nowrap"><span id="e2flc'+i+'" class="e2-flc">'+(st.r[i]?'✓':r[0]+':00')+'</span><button class="btn tiny'+(st.r[i]?'':' solid')+'" data-act="e2flgo" data-d="'+d+'" data-i="'+i+'" data-m="'+r[0]+'">'+(st.r[i]?'Ulang':'▶ Mulai')+'</button></span></div><span class="small muted">'+r[2]+'</span></div>').join("")+'</div>'+
+    '<div class="row"><button class="btn tiny" data-act="e2flrec" data-d="'+d+'">'+(ui.e2flRec ? '⏹ Stop rekam' : '⏺ Rekam')+'</button><span class="small muted">Rekaman cuma diputar di HP-mu, nggak disimpan atau dikirim ke mana-mana.</span></div>'+
+    (ui.e2flUrl ? '<audio controls src="'+ui.e2flUrl+'" style="width:100%"></audio>' : '')+
+    '<label class="small">Kata/frasa yang bikin macet (1 per baris, format: kata = arti)<textarea rows="3" data-e2fl="'+d+'" placeholder="for example = misalnya">'+esc(st.note||"")+'</textarea></label>'+
+    '<div class="row"><button class="btn tiny" data-act="e2flcard" data-d="'+d+'">+ Masukkan ke flashcard</button>'+(st.ok ? '<span class="small">✓ Selesai '+fmt(st.ok)+'</span>' : '')+'</div>'+
+    '<p class="small muted" style="margin:0">Kenapa topiknya diulang 3 kali? Penelitian De Jong & Perfetti (2011) menemukan pelajar yang mengulang topik yang sama tetap lebih lancar saat bicara topik baru, karena kata dan pola kalimat umum jadi otomatis. · Ruang Belajar Nadia</p>'+
+  '</div>';
+}
+document.addEventListener("click", ev => {
+  const el = ev.target.closest && ev.target.closest("[data-act]"); if (!el || !/^e2fl/.test(el.dataset.act)) return;
+  const a = el.dataset.act, d = +el.dataset.d, y = window.scrollY;
+  if (a === "e2flx") { e2Go({view:"mini", d, k:"e2flx"}); return; }
+  if (a === "e2flgo") {
+    const i = +el.dataset.i, m = +el.dataset.m; if (e2FlT) clearInterval(e2FlT.h);
+    let left = m * 60; const end = Date.now() + left * 1000;
+    const tick = () => { left = Math.max(0, Math.round((end - Date.now()) / 1000)); const c = document.getElementById("e2flc"+i); if (c) c.textContent = Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+      if (left <= 0) { clearInterval(e2FlT.h); e2FlT = null; const st = e2FlSt(d); st.r[i] = 1; if (st.r.every(Boolean) && !st.ok) { st.ok = todayISO(); toast("4/3/2 selesai! Kelancaranmu lagi dilatih 💪"); } else toast("Waktu habis. Lanjut putaran berikutnya"); save(); render(); window.scrollTo({top:y}); } };
+    e2FlT = {h:setInterval(tick, 500)}; tick(); el.textContent = "…jalan"; return;
+  }
+  if (a === "e2flrec") {
+    if (ui.e2flRec) { try { ui.e2flRec.stop(); } catch(err){} return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { toast("Browser ini belum bisa merekam. Pakai aplikasi rekam suara HP ya"); return; }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(sm => { const ch = [], r = new MediaRecorder(sm); ui.e2flRec = r;
+      r.ondataavailable = e => ch.push(e.data); r.onstop = () => { sm.getTracks().forEach(t => t.stop()); if (ui.e2flUrl) URL.revokeObjectURL(ui.e2flUrl); ui.e2flUrl = URL.createObjectURL(new Blob(ch, {type:r.mimeType || "audio/webm"})); ui.e2flRec = null; render(); window.scrollTo({top:y}); };
+      r.start(); render(); window.scrollTo({top:y}); }, () => toast("Izin mikrofon ditolak"));
+    return;
+  }
+  if (a === "e2flcard") { const st = e2FlSt(d); let n = 0; String(st.note||"").split("\n").forEach(l => { const [w, m] = l.split("="); if (w && w.trim() && e2AddCard(w.trim(), (m||"").trim(), "", "Speaking 4/3/2: Day "+d) === true) n++; }); toast(n ? n+" kata masuk flashcard" : "Nggak ada kata baru"); render(); window.scrollTo({top:y}); return; }
+});
+document.addEventListener("input", ev => { const t = ev.target; if (!t || !t.dataset || !t.dataset.e2fl) return; e2FlSt(+t.dataset.e2fl).note = t.value.slice(0, 1500); save(); });
+
 function e2Weeks(sel){
   return '<div class="card stack"><div><span class="eyebrow">Rencana 8 minggu</span><h3>Rute keliling Eropa</h3></div><div class="e2-weeks">'+E2_WEEKS.map((W, i) => {
     const days = E2_PLAN.filter(D => D.w === i+1), dn = days.filter(D => e2DayDone(D.d)).length;
@@ -2351,6 +2438,7 @@ document.addEventListener("click", ev => {
     e2day(){ ui.e2day = +el.dataset.d; ui.e2v = null; render(); const t = document.querySelector(".e2-nav"); if (t) t.scrollIntoView({block:"start"}); },
     e2back(){ const v = ui.e2v; ui.e2day = v && v.d || ui.e2day; e2Go(null); },
     e2open(){ e2Go({view:"block", d:+el.dataset.d, b:+el.dataset.b}); },
+    e2mini(){ e2Go({view:"mini", d:+el.dataset.d, k:el.dataset.k}); },
     e2read(){ ui.e2rd = null; e2Go({view:"read", d:+el.dataset.d, b:+el.dataset.b}); },
     e2done(){ const d = +el.dataset.d, b = +el.dataset.b, I = e2Ins(E2_PLAN[d-1].blocks[b]), st = e.steps[e2Key(d,b)]||[];
       if (e2BDone(d, b)) { e2MarkDone(d, b, false); render(); window.scrollTo({top:y}); return; }
@@ -3517,6 +3605,9 @@ function e2GrCard(d){
           (ans ? '<div class="small e2-gr-why">'+(+ch === q[2] ? '✅ Benar. ' : '❌ Jawaban: <b>'+esc(q[1][q[2]])+'</b>. ')+esc(q[3])+'</div>' : '')+'</div>'; }).join("")+
       (all ? '<div class="e2-gr-res"><b>Skor: '+s.ok+'/'+s.tot+'</b>'+(st.sc0 != null && st.n > 1 ? ' <span class="small muted">(percobaan pertama '+st.sc0+'/'+s.tot+')</span>' : '')+'<p class="small" style="margin:4px 0">'+msg+'</p><button class="btn tiny" data-act="e2grr" data-d="'+d+'">↺ Ulangi drill</button></div>' : '')+
     '</div>'+
+    '<div class="stack e2-grw"><div><b>✍️ Tulis sendiri (3 menit)</b><p class="small muted" style="margin:2px 0 0">Tulis 2 kalimat tentang hidupmu sendiri (kuliah, keluarga, hobi) yang memakai <b>'+esc(G.t)+'</b>. Menulis sendiri melatih mengingat aktif, beda dengan cuma memilih jawaban.</p></div>'+
+      '<textarea rows="3" data-e2grw="'+d+'" placeholder="1. ...&#10;2. ...">'+esc(st.w||"")+'</textarea>'+
+      '<div class="row"><button class="btn tiny solid" data-act="e2grwc" data-d="'+d+'">📋 Salin prompt koreksi untuk GPT</button><span class="small muted">Tempel ke ChatGPT, lalu tulis ulang kalimat yang dikoreksi.</span></div></div>'+
     '<details class="small"><summary><b>③ Latihan tambahan dengan GPT</b> (opsional)</summary><p class="muted" style="margin:6px 0">Salin prompt ini ke ChatGPT. GPT yang tanya, kamu yang jawab (sesuai metode Step 2).</p><pre class="e2-gr-pr">'+esc(e2GrPrompt(G))+'</pre><button class="btn tiny solid" data-act="e2grp" data-d="'+d+'">📋 Salin prompt</button></details>'+
     '<p class="small muted" style="margin:0">Soal disusun sendiri mengikuti aturan Cambridge Grammar (bukan disalin). Hasilnya masuk ke Evaluasi hari ini, nggak ngaruh ke selesai/belum harinya. · Ruang Belajar Nadia</p>'+
   '</div>';
@@ -3525,6 +3616,9 @@ document.addEventListener("click", ev => {
   const el = ev.target.closest && ev.target.closest("[data-act]"); if (!el || !/^e2gr/.test(el.dataset.act)) return;
   const a = el.dataset.act, d = +el.dataset.d, y = window.scrollY;
   if (a === "e2grsay") { e2Say(el.dataset.t); return; }
+  if (a === "e2grwc") { const G = E2_GR[d-1], w = String(e2GrSt(d).w || "").trim(); if (!w) { toast("Tulis dulu 2 kalimatmu"); return; }
+    const t = "Kamu guru bahasa Inggris yang sabar. Saya pelajar level B1 dari Indonesia. Topik grammar hari ini: "+G.t+".\n\nIni kalimat saya:\n"+w+"\n\nTolong:\n1. Tandai kesalahan grammar di tiap kalimat (kalau ada), terutama yang berhubungan dengan "+G.t+".\n2. Jelaskan kenapa salah dalam bahasa Indonesia yang sederhana.\n3. Tulis versi yang benar, tetap sederhana dan alami, jangan diganti jadi terlalu canggih.\n4. Kasih 1 tips singkat supaya saya nggak salah lagi.\nJangan tulis ulang semuanya dari nol. Kalau sudah benar, bilang benar.";
+    try { navigator.clipboard.writeText(t).then(() => toast("Prompt koreksi disalin"), () => engCopyFallback(t)); } catch(err){ engCopyFallback(t); } return; }
   if (a === "e2grx") { ui.e2grX = ui.e2grX === d ? null : d; render(); window.scrollTo({top:y}); return; }
   if (a === "e2grp") { const G = E2_GR[d-1]; try { navigator.clipboard.writeText(e2GrPrompt(G)).then(() => toast("Prompt disalin"), () => toast("Salin manual dari kotak di atas")); } catch(err){ toast("Salin manual dari kotak di atas"); } return; }
   const st = e2GrSt(d);
@@ -3611,6 +3705,7 @@ document.addEventListener("click", ev => {
   if (a === "e2evok") { if (st.ok) st.ok = 0; else { if (st.mood == null) { toast("Pilih dulu rasanya hari ini"); return; } st.ok = todayISO(); toast("Evaluasi Day "+d+" tersimpan 📊"); } }
   save(); render(); window.scrollTo({top:y});
 });
+document.addEventListener("input", ev => { const t = ev.target; if (!t || !t.dataset || !t.dataset.e2grw) return; e2GrSt(+t.dataset.e2grw).w = t.value.slice(0, 800); save(); });
 document.addEventListener("input", ev => { const t = ev.target; if (!t || !t.dataset || !t.dataset.e2ev) return; const [d, k] = t.dataset.e2ev.split("|"); e2EvSt(+d)[k] = t.value.slice(0, 1000); save(); });
 
 /* ---------- 🗣 SPEAKING EPISODEN (2 hari sekali) · ditambah 2026-12-04 atas permintaan Nadia: Day 4, 6, 8, … 56 = 27 sesi ---------- */
