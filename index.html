@@ -258,8 +258,10 @@ svg .hit:hover{filter:brightness(1.08)}
 .bar .meter>i{background:var(--peri)}
 
 /* banner */
-.banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;max-width:min(560px,calc(100vw - 32px));box-shadow:0 14px 40px rgba(36,27,75,.3)}
+.banner{position:fixed;left:50%;transform:translateX(-50%);width:max-content;flex-wrap:wrap;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;max-width:min(560px,calc(100vw - 32px));box-shadow:0 14px 40px rgba(36,27,75,.3)}
 .banner .btn{border-color:#fff;color:#fff;background:transparent}
+.banner .bx{background:transparent;border:0;color:#CFC8F0;font-size:1.1rem;line-height:1;padding:2px 4px;cursor:pointer;align-self:flex-start}
+@media(max-width:560px){.banner{width:calc(100vw - 32px);gap:8px 10px}.banner>div:first-child{flex:1 1 100%!important}}
 .banner .btn.pop{background:var(--pop);border-color:var(--pop)}
 .toast{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));top:calc(80px + env(safe-area-inset-top,0px));z-index:41;background:var(--aqua);color:#fff;padding:8px 14px;border-radius:12px;font-weight:700}
 .empty{border:2px dashed var(--line);border-radius:16px;padding:20px;text-align:center;color:var(--muted)}
@@ -456,6 +458,10 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
 .e2-start{border:2px solid var(--pop);background:linear-gradient(135deg,#FFF0F6,#F3ECFF)!important}
 .e2-nav{justify-content:center;margin:2px 0}
 .e2-task .t span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
+.e2-grp{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#6b6585);margin:4px 2px -4px}
+.e2-grp.bonus{margin-top:10px}
+.e2-bonus{display:flex;flex-direction:column;gap:12px}
+.e2-bonus .e2-task:not(.open){opacity:.82;background:rgba(255,255,255,.55);border-style:dashed}
 .e2-mini.open{border-color:var(--peri);border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:-12px}
 .e2-mini-body>.card{border-top-left-radius:0;border-top-right-radius:0;margin:0}
 .e2-weeks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
@@ -1225,7 +1231,7 @@ const E2_LINKS = [
 
 /* ---------------- RUTE KOTA (8 minggu = 8 wilayah, finis di UK) ---------------- */
 const E2_WEEKS = [
-  {nm:"Swiss", em:"🇨🇭", title:"Minggu 1 · Mulai jalan: baca santai + dengar 6 menit", why:"Minggu pertama fokus membangun kebiasaan. Bahannya sengaja ringan: novel asli Winnie-the-Pooh karya A. A. Milne (1926), kalimatnya pendek dan lucu, dipotong jadi bagian ±900 kata per hari + podcast BBC 6 menit. Belum ada speaking/writing selain ringkasan 1 kalimat dan shadowing, karena fondasinya input dulu.", places:["chillon","zermatt","bern","lauterbrunnen","grindelwald","brienz","luzern"]},
+  {nm:"Swiss", em:"🇨🇭", title:"Minggu 1 · Mulai jalan: baca santai + dengar 6 menit", why:"Minggu pertama fokus membangun kebiasaan. Bahannya sengaja ringan: novel asli Winnie-the-Pooh karya A. A. Milne (1926), kalimatnya pendek dan lucu, dipotong jadi bagian ±900 kata per hari + podcast BBC 6 menit + grammar 1 topik per hari. Fokusnya input dulu; speaking ringan lewat Episoden (bonus, 2 hari sekali) dan shadowing.", places:["chillon","zermatt","bern","lauterbrunnen","grindelwald","brienz","luzern"]},
   {nm:"Austria & Jerman", em:"🇦🇹", title:"Minggu 2 · Volume naik pelan-pelan", why:"Kamu mulai kenal semua tokoh Hutan Seratus Ekar. Mulai perhatikan kecepatan bacamu di Progress: target naik ±10% dari minggu 1. Flashcard sekarang mulai berisi kartu review lama + kartu baru.", places:["wien","hallstatt","salzburg","neuschwanstein","berlin","speicherstadt","elbphilharmonie"]},
   {nm:"Belanda & Belgia", em:"🇳🇱", title:"Minggu 3 · Telinga mulai terbiasa", why:"Episode BBC minggu ini topiknya lebih 'akademik' (lingkungan, kedokteran, pendidikan). Ini juga topik favorit Writing Task 2. Coba putaran 1 tanpa transkrip dan perhatikan: sudah lebih banyak yang ketangkap, kan?", places:["amsterdam","keukenhof","kinderdijk","giethoorn","brugge","gent","brussel"]},
   {nm:"Prancis", em:"🇫🇷", title:"Minggu 4 · Tamatkan Pooh + tes diagnostik", why:"Minggu terakhir Bulan 1. Kamu menamatkan novel bahasa Inggris asli pertamamu (±22.000 kata!). Day 28 ada tes diagnostik Listening + Reading untuk mengukur titik awal sebelum Bulan 2.", places:["colmar","annecy","valensole","nice","montsaintmichel","versailles","paris"]},
@@ -1975,9 +1981,11 @@ function e2Home(){
   '</div>'+
   (n <= 1 && !Object.keys(e.done).length ? '<div class="card stack e2-start"><div><span class="eyebrow">Mulai di sini (5 menit)</span><h3>Halo Nadia, ini program 2 bulanmu 👋</h3></div><p class="small">Aku sudah siapkan SEMUA bahannya: novel (langsung bisa dibaca di sini), podcast, TED talk, soal IELTS, model answer, rubrik, dan flashcard. Kamu tinggal buka blok hari ini dan ikuti langkah bernomornya. Sebelum mulai, baca dulu <b>Cara kerja program</b> supaya kamu tahu KENAPA metodenya begini.</p><div class="row"><button class="btn solid" data-act="e2info">Baca cara kerja program</button><span class="small muted">Tanggal mulai: '+fmt(e.start)+' · bisa diubah di Pengaturan bawah.</span></div></div>' : '')+
   e2DayNav(d, cur)+
-  '<div class="stack"><div class="row" style="justify-content:space-between"><h3>'+(d === cur && !before ? 'Tugas hari ini' : 'Tugas Day '+d)+' · '+fmt(e2Date(d))+'</h3><span class="small muted">'+D.blocks.length+' blok · ±'+mins+' menit · kerjakan urut dari atas</span></div>'+
+  '<div class="stack"><div class="row" style="justify-content:space-between"><h3>'+(d === cur && !before ? 'Tugas hari ini' : 'Tugas Day '+d)+' · '+fmt(e2Date(d))+'</h3><span class="small muted">'+e2DaySum(d, mins)+'</span></div>'+
     (() => { const li = D.blocks.findIndex(B => /^listen/.test(B.k)), at = li < 0 ? D.blocks.length - 1 : li;
-      return D.blocks.map((B, b) => e2BlockRow(d, b) + (b === at ? e2GrMini(d) + e2DictMini(d) + e2SpeakMini(d) + e2SongMini(d) : "")).join("") + e2EvMini(d); })()+
+      const bonus = e2DictMini(d) + e2SpeakMini(d) + e2SongMini(d);
+      return '<div class="e2-grp">Wajib</div>' + D.blocks.map((B, b) => e2BlockRow(d, b) + (b === at ? e2GrMini(d) : "")).join("") + e2EvMini(d) +
+        (bonus ? '<div class="e2-grp bonus">Bonus · boleh dilewati kalau capek</div><div class="e2-bonus">' + bonus + '</div>' : ''); })()+
     (d === cur && !e2DayDone(d) ? '<div class="row"><button class="btn tiny ghost" data-act="e2busy">'+(e.busy[todayISO()] ? '✓ Hari padat aktif' : 'Hari padat? (minimal Flashcard + 1 blok input)')+'</button></div>' : '')+
   '</div>'+
   (late.length ? '<details class="more card"><summary>'+late.length+' hari belum selesai (boleh dikejar, maks 2 hari sekaligus)</summary><div class="row" style="margin-top:10px">'+late.map(x => '<button class="btn tiny" data-act="e2day" data-d="'+x+'">Day '+x+' · '+esc(e2P(E2_PLAN[x-1].place).nm.split(",")[0])+'</button>').join("")+'</div></details>' : '')+
@@ -1986,8 +1994,7 @@ function e2Home(){
     e2Scores()+
   '</div>'+
   e2Map()+
-  e2Weeks(d)+
-  e2Passport()+
+  '<details class="more card e2-fold"><summary>Rute 8 minggu & paspor perjalanan</summary><div class="stack" style="margin-top:12px">'+e2Weeks(d)+e2Passport()+'</div></details>'+
   '<div class="grid2">'+
     '<div class="card stack"><div><span class="eyebrow">Panduan</span><h3>Cara kerja & bahan</h3></div><p class="small muted">Riset di balik metode ini, aturan program, dan semua link bahan gratis.</p><div class="row"><button class="btn tiny solid" data-act="e2info">Cara kerja program</button><button class="btn tiny" data-act="e2old" data-v="1">Program lama (arsip)</button></div></div>'+
     '<div class="card stack"><div><span class="eyebrow">Pengaturan</span><h3>Jadwal & pengingat</h3></div>'+
@@ -1998,6 +2005,11 @@ function e2Home(){
       '<label class="small row"><input type="checkbox" id="e2Awl"'+(e.awl?' checked':'')+'> Tambah deck Academic Word List (120 kata akademik IELTS) kalau kartumu sendiri kurang dari jatah harian</label>'+
       '<div class="row"><button class="btn tiny" data-act="e2ics">Jadwal ke kalender HP (.ics)</button></div></div>'+
   '</div>';
+}
+function e2DaySum(d, mins){
+  const D = E2_PLAN[d-1], gr = d <= E2_GR_DAYS ? 10 : 0, wj = D.blocks.length + (gr ? 1 : 0) + 1, wm = mins + gr + 2;
+  const date = e2Date(d), ep = e2EPIdx ? e2EPIdx(date) : -1, bm = 12 + 5 + (ep >= 0 ? 15 : 0), bn = 2 + (ep >= 0 ? 1 : 0);
+  return wj+' wajib ±'+wm+' menit · '+bn+' bonus ±'+bm+' menit';
 }
 function e2DayNav(d, cur){
   return '<div class="row e2-nav"><button class="btn tiny" data-act="e2day" data-d="'+Math.max(1,d-1)+'"'+(d<=1?' disabled':'')+'>← Day '+(d-1)+'</button>'+(d !== cur ? '<button class="btn tiny solid" data-act="e2day" data-d="'+cur+'">Hari ini (Day '+cur+')</button>' : '')+'<button class="btn tiny" data-act="e2day" data-d="'+Math.min(56,d+1)+'"'+(d>=56?' disabled':'')+'>Day '+(d+1)+' →</button></div>';
@@ -2432,7 +2444,7 @@ function checkEngReminder(){
   const tm = (x.snz && x.snz[t]) || e.time;
   if (hm >= tm && !$("#bannerHost").innerHTML) {
     const D = E2_PLAN[n-1], what = D.blocks.map(B => e2Ins(B).nm).join(" + ");
-    $("#bannerHost").innerHTML = '<div class="banner" role="alert"><div style="flex:1"><b>Jam '+esc(tm)+': waktunya English, Nadia!</b><div class="small" style="color:#CFC8F0">Day '+n+' · '+esc(what)+' · tujuan: '+esc(E2_GEO[D.place][2])+'</div></div><button class="btn tiny" data-act="engsnooze">15 menit lagi</button><button class="btn tiny" data-act="engbanner">Buka</button></div>';
+    $("#bannerHost").innerHTML = '<div class="banner" role="alert"><div style="flex:1"><b>Jam '+esc(tm)+': waktunya English, Nadia!</b><div class="small" style="color:#CFC8F0">Day '+n+' · '+esc(what)+' · tujuan: '+esc(E2_GEO[D.place][2])+'</div></div><button class="btn tiny" data-act="engsnooze">15 menit lagi</button><button class="btn tiny" data-act="engbanner">Buka</button><button class="bx" data-act="engbx" aria-label="Tutup pengingat hari ini">✕</button></div>';
     try { if (window.Notification && Notification.permission === "granted") new Notification("Waktunya English, Nadia", {body:"Day "+n+": "+what}); } catch(err){}
   }
 }
@@ -7281,7 +7293,7 @@ function checkEngReminderOld(){
   const now = new Date(), hm = String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
   if (hm >= e.time && !$("#bannerHost").innerHTML) {
     const D = ENG_DAYS[n-1];
-    $("#bannerHost").innerHTML = '<div class="banner" role="alert"><div style="flex:1"><b>Jam '+esc(e.time)+': waktunya English, Nadia!</b><div class="small" style="color:#CFC8F0">Day '+n+' · '+esc(D.title)+'</div></div><button class="btn tiny" data-act="engsnooze">15 menit lagi</button><button class="btn tiny" data-act="engbanner">Buka</button></div>';
+    $("#bannerHost").innerHTML = '<div class="banner" role="alert"><div style="flex:1"><b>Jam '+esc(e.time)+': waktunya English, Nadia!</b><div class="small" style="color:#CFC8F0">Day '+n+' · '+esc(D.title)+'</div></div><button class="btn tiny" data-act="engsnooze">15 menit lagi</button><button class="btn tiny" data-act="engbanner">Buka</button><button class="bx" data-act="engbx" aria-label="Tutup pengingat hari ini">✕</button></div>';
     try { if (window.Notification && Notification.permission === "granted") new Notification("Waktunya English, Nadia", {body:"Day "+n+": "+D.title}); } catch(err){}
   }
 }
@@ -7334,6 +7346,7 @@ document.addEventListener("click", e => {
     engai(){ const id = el.dataset.id, txt = X.txt[id]||""; if (engWc(txt) < 30) { toast("Tulis/isi jawabanmu dulu ya"); return; } const out = $("#engAiOut"); out.hidden = false; out.textContent = "Claude lagi membaca jawabanmu… (biasanya 30–60 detik)"; el.disabled = true;
       ENG_SAMPLE(engPrompt(id), {onText:({text}) => { out.textContent = text; }, cache:false}).then(r => { const m = /OVERALL:\s*([0-9](?:\.[05])?)/i.exec(r.text); X.ai[id] = {text:r.text, at:todayISO(), band:m ? +m[1] : (X.ai[id]||{}).band}; save(); el.disabled = false; toast(m ? "Perkiraan band: "+m[1] : "Penilaian selesai"); })
         .catch(err => { el.disabled = false; out.textContent = err && err.code === "not_granted" ? "Izin ke Claude tidak diberikan. Pakai tombol \"Salin prompt penilaian\" ya." : "Gagal menilai ("+((err&&err.code)||"error")+"). Coba lagi sebentar atau pakai Salin prompt."; }); },
+    engbx(){ X.ack[todayISO()] = true; save(); $("#bannerHost").innerHTML = ""; toast("Pengingat hari ini ditutup"); },
     engbanner(){ X.ack[todayISO()] = true; save(); $("#bannerHost").innerHTML = ""; ui.engOpen = null; go("english"); },
     engsnooze(){ const d = new Date(Date.now()+15*60000); X.snz = X.snz || {}; X.snz[todayISO()] = String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); save(); $("#bannerHost").innerHTML = ""; toast("Diingatkan lagi 15 menit"); }
   };
