@@ -5055,7 +5055,7 @@ function bladderSVG(stretched){
 /* ============================================================
    RENDER
    ============================================================ */
-const VIEWS = ["beranda","kuliah","mikir","dasar","rangkuman","latsol","nonton","progres","pustaka","english","wawasan"];
+const VIEWS = ["beranda","kuliah","mikir","dasar","rangkuman","latsol","nonton","progres","pustaka","english","wawasan","koas"];
 let view = "beranda";
 let ui = {kOn:{}, kFocus:"fascia", nFocus:"pct", dasarTab:"atlas", sumId:null, quizId:null, caseId:"c1", caseStage:{}, caseSel:{}, bladder:false, speaking:false, labels:true};
 
@@ -5063,16 +5063,16 @@ function paintTop(){
   const b = block(); const t = todayISO();
   const dl = b.uab ? diffDays(t, b.uab) : null;
   $("#topRight").innerHTML =
-    '<select id="blockSel" aria-label="Pilih blok">'+S.blocks.map(x => '<option value="'+x.id+'"'+(view!=="english"&&view!=="wawasan"&&x.id===S.activeBlock?" selected":"")+'>Blok '+esc(x.name)+'</option>').join("")+'<option value="__english"'+(view==="english"?" selected":"")+'>English · IELTS ✈</option><option value="__wawasan"'+(view==="wawasan"?" selected":"")+'>Curiosity Corner ✦</option></select>'+
-    (dl!=null && view!=="english" && view!=="wawasan" ? '<span class="chip pop mono">UAB '+(dl>0?"H-"+dl:dl===0?"HARI INI":"lewat")+'</span>' : '')+
+    '<select id="blockSel" aria-label="Pilih blok">'+S.blocks.map(x => '<option value="'+x.id+'"'+(view!=="english"&&view!=="wawasan"&&view!=="koas"&&x.id===S.activeBlock?" selected":"")+'>Blok '+esc(x.name)+'</option>').join("")+'<option value="__english"'+(view==="english"?" selected":"")+'>English · IELTS ✈</option><option value="__wawasan"'+(view==="wawasan"?" selected":"")+'>Curiosity Corner ✦</option><option value="__koas"'+(view==="koas"?" selected":"")+'>Koas ⚕</option></select>'+
+    (dl!=null && view!=="english" && view!=="wawasan" && view!=="koas" ? '<span class="chip pop mono">UAB '+(dl>0?"H-"+dl:dl===0?"HARI INI":"lewat")+'</span>' : '')+
     '<span class="chip small sync-chip" title="Status penyimpanan">'+esc(syncLabel)+'</span>';
 }
 
 function render(){
   paintTop();
-  $("#tabs").style.display = (view === "english" || view === "wawasan") ? "none" : "";
+  $("#tabs").style.display = (view === "english" || view === "wawasan" || view === "koas") ? "none" : "";
   document.querySelectorAll("#tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href")==="#"+view ? "page" : "false"));
-  const fn = {beranda:vBeranda, kuliah:vKuliah, mikir:vMikir, dasar:vDasar, rangkuman:vRangkuman, latsol:vLatsol, nonton:vNonton, progres:vProgres, pustaka:vPustaka, english:vEnglish, wawasan:vWawasan}[view];
+  const fn = {beranda:vBeranda, kuliah:vKuliah, mikir:vMikir, dasar:vDasar, rangkuman:vRangkuman, latsol:vLatsol, nonton:vNonton, progres:vProgres, pustaka:vPustaka, english:vEnglish, wawasan:vWawasan, koas:vKoas}[view];
   $("#app").innerHTML = '<section class="view" id="v-'+view+'">'+fn()+'</section>';
   engBgPaint(); wvThumbs();
   const host = $("#wsHost"); const keepScroll = host.querySelector(".ws-body") ? host.querySelector(".ws-body").scrollTop : 0;
@@ -6009,7 +6009,7 @@ document.addEventListener("change", e => {
   if (e.target.dataset && e.target.dataset.wschk != null && ui.ws) { const d = wsData(ui.ws.lid, ui.ws.n); d.chk[e.target.dataset.wschk] = e.target.checked; save(); render(); return; }
   const sl = e.target.dataset && e.target.dataset.slide;
   if (sl) { const lid = e.target.dataset.l, n = e.target.dataset.n; S.slides = S.slides||{}; S.slides[lid] = S.slides[lid]||{}; S.slides[lid][n] = Object.assign({}, S.slides[lid][n], {[sl]: Math.max(0, parseInt(e.target.value,10)||0)}); const b = S.slides[lid][n]; save(); if (sl === "at" && b.total && b.at >= b.total && !stepOf(lid, +n).done) markStep(lid, +n, true); else toast("Penanda slide disimpan"); render(); return; }
-  if (e.target.id === "blockSel") { const v = e.target.value; if (v === "__english") { ui.engOpen = null; ui.engRev = null; engStop(); go("english"); } else if (v === "__wawasan") { engStop(); go("wawasan"); } else { S.activeBlock = v; save(); if (view === "english" || view === "wawasan") go("beranda"); else render(); } }
+  if (e.target.id === "blockSel") { const v = e.target.value; if (v === "__english") { ui.engOpen = null; ui.engRev = null; engStop(); go("english"); } else if (v === "__wawasan") { engStop(); go("wawasan"); } else if (v === "__koas") { engStop(); go("koas"); } else { S.activeBlock = v; save(); if (view === "english" || view === "wawasan" || view === "koas") go("beranda"); else render(); } }
   if (e.target.id === "caseSel") { ui.caseId = e.target.value; ui.caseBlind = null; render(); return; }
   if (e.target.id === "todayTime" && e.target.value) { S.times[todayISO()] = e.target.value; S.ack[todayISO()] = false; save(); render(); toast("Pengingat jam "+e.target.value); }
 });
@@ -7835,6 +7835,72 @@ document.addEventListener("input", e => {
   if (c) c.textContent = list.length+" video";
   if (g) { g.innerHTML = list.map(v => wvCard(v)).join(""); wvThumbs(); } else render();
 });
+
+/* ============================================================
+   KOAS (berdiri sendiri: daftar stase -> penyakit & skill)
+   ============================================================ */
+let KOAS = null, koasLoading = false;
+ui.koas = {st:null, q:"", open:{}, only:"all"};
+const KOAS_LV = [["","belum","#c9ccd6"],["m","merah","#e5484d"],["k","kuning","#f5b301"],["h","hijau","#2bb673"]];
+function KX(){ if (!S.koas || typeof S.koas !== "object") S.koas = {}; return S.koas; }
+function koasKey(st, name){ return st+"|"+name; }
+function koasLoad(){
+  if (KOAS || koasLoading) return; koasLoading = true;
+  fetch("koas.json").then(r => r.ok ? r.json() : null).then(j => { koasLoading = false; if (Array.isArray(j)) { KOAS = j; if (view === "koas") render(); } else koasLoading = "err"; }).catch(() => { koasLoading = "err"; if (view === "koas") render(); });
+}
+function koasCount(st){
+  const X = KX(); let n = 0, h = 0, k = 0, m = 0;
+  st.s.forEach(sec => sec.g.forEach(g => g.i.forEach(it => { n++; const v = X[koasKey(st.name, it[0])]||0; if (v===3) h++; else if (v===2) k++; else if (v===1) m++; })));
+  return {n:n, h:h, k:k, m:m};
+}
+function vKoas(){
+  koasLoad();
+  if (!KOAS) return '<div class="card"><h2>Koas ⚕</h2><p class="muted">'+(koasLoading==="err" ? "Daftar belum bisa dimuat. Coba muat ulang halaman." : "Memuat daftar stase…")+'</p></div>';
+  const K = ui.koas, st = K.st && KOAS.find(x => x.id === K.st);
+  if (!st) {
+    const tot = KOAS.reduce((a,x) => { const c = koasCount(x); a.n += c.n; a.h += c.h; return a; }, {n:0,h:0});
+    return '<div class="wv-hero"><div class="stack" style="gap:8px"><span class="eyebrow" style="color:#2F80ED">Persiapan koas · per stase</span>'+
+      '<h1 class="wv-h1">Koas <span>⚕</span></h1>'+
+      '<p class="wv-sub">Pilih stase. Di dalamnya ada semua penyakit dan skill dari daftar induk: Tuntas dulu, lalu Awal dan rujuk, lalu Tambahan, lalu skill. Satu penyakit bisa muncul di beberapa stase, dan penandamu ikut di semuanya per stase.</p>'+
+      '<div class="small muted">'+tot.n+' butir (dengan tumpang tindih) · '+tot.h+' sudah hijau</div></div></div>'+
+      '<div class="wv-grid">'+KOAS.map(x => { const c = koasCount(x), p = c.n ? Math.round(c.h/c.n*100) : 0;
+        return '<button class="card" style="text-align:left;cursor:pointer" data-act="koasopen" data-id="'+x.id+'"><b style="font-size:1.05rem">'+esc(x.name)+'</b>'+
+          '<div class="small muted">'+esc(x.lama||"")+'</div>'+
+          '<div class="small" style="margin-top:6px">'+c.n+' butir · '+p+'% hijau</div>'+
+          '<div class="wv-bar" style="margin-top:6px"><i style="width:'+p+'%"></i></div></button>'; }).join("")+'</div>'+
+      '<p class="small muted" style="margin-top:18px">Daftar disusun otomatis dari SKD 2026, SKDI 2012, dan tambahan spesialistik yang ditulis Claude. Daftar tambahan belum diverifikasi ke PNPK, jadi cek ke kampus dan konsulen. Kartu klinis tiap penyakit belum dibuat; pilot dimulai dari Obgyn.</p>';
+  }
+  const X = KX(), q = K.q.trim().toLowerCase(), c = koasCount(st);
+  const secHtml = st.s.map((sec, si) => {
+    const key = st.id+"/"+si;
+    const groups = sec.g.map(g => {
+      const items = g.i.filter(it => (!q || (it[0]+" "+g.t).toLowerCase().includes(q)) && (K.only==="all" || (K.only==="todo" ? (X[koasKey(st.name,it[0])]||0) < 3 : (X[koasKey(st.name,it[0])]||0) === 0)));
+      if (!items.length) return "";
+      return '<div style="margin:10px 0 4px"><b class="small">'+esc(g.t||"Lainnya")+' <span class="muted">('+items.length+')</span></b></div>'+
+        items.map(it => { const v = X[koasKey(st.name,it[0])]||0, L = KOAS_LV[v];
+          return '<div class="row" style="justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1;font-size:.92rem">'+esc(it[0])+'</span>'+
+            '<button class="btn tiny" title="Ketuk: belum, merah, kuning, hijau" data-act="koaslv" data-k="'+esc(koasKey(st.name,it[0]))+'" style="border-color:'+L[2]+'"><i style="width:10px;height:10px;border-radius:50%;background:'+L[2]+';display:inline-block"></i> '+L[1]+'</button></div>'; }).join("");
+    }).join("");
+    if (!groups) return "";
+    const n = sec.g.reduce((a,g) => a+g.i.length, 0);
+    return '<details class="card" style="margin:10px 0"'+((K.open[key]!==false && (q || si===0 || K.open[key])) ? " open" : "")+' data-koasd="'+key+'"><summary style="cursor:pointer;font-weight:800">'+esc(sec.t||"Daftar")+' <span class="muted small">· '+n+'</span></summary>'+groups+'</details>';
+  }).join("");
+  return '<div class="row" style="justify-content:space-between;gap:10px"><button class="btn tiny" data-act="koasback">← Semua stase</button><span class="small muted">'+c.h+' hijau · '+c.k+' kuning · '+c.m+' merah · '+c.n+' butir</span></div>'+
+    '<h1 class="wv-h1" style="margin-top:10px">'+esc(st.name)+'</h1><p class="small muted">'+esc(st.lama||"")+'</p>'+
+    '<div class="row wv-tools"><input id="koasQ" type="search" placeholder="Cari penyakit atau skill…" value="'+esc(K.q)+'">'+
+      ["all|Semua","todo|Belum hijau","new|Belum disentuh"].map(o => { const a = o.split("|"); return '<button class="wv-chip'+(K.only===a[0]?" on":"")+'" data-act="koasonly" data-v="'+a[0]+'">'+a[1]+'</button>'; }).join("")+'</div>'+
+    (secHtml || '<div class="card"><p class="muted">Tidak ada yang cocok.</p></div>');
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el || !/^koas/.test(el.dataset.act)) return;
+  const K = ui.koas, a = el.dataset.act;
+  if (a === "koasopen") { K.st = el.dataset.id; K.q = ""; K.only = "all"; render(); window.scrollTo({top:0}); }
+  if (a === "koasback") { K.st = null; render(); window.scrollTo({top:0}); }
+  if (a === "koasonly") { K.only = el.dataset.v; render(); }
+  if (a === "koaslv") { const X = KX(), k = el.dataset.k; X[k] = ((X[k]||0)+1) % 4; if (!X[k]) delete X[k]; save(); const y = window.scrollY; render(); window.scrollTo({top:y}); }
+});
+document.addEventListener("input", e => { if (e.target.id === "koasQ") { ui.koas.q = e.target.value; const p = e.target.selectionStart; render(); const i = $("#koasQ"); if (i) { i.focus(); try { i.setSelectionRange(p,p); } catch(_){} } } });
+document.addEventListener("toggle", e => { const k = e.target.dataset && e.target.dataset.koasd; if (k) ui.koas.open[k] = e.target.open; }, true);
 
 /* routing */
 function go(v){ if (location.hash !== "#"+v) location.hash = v; else { view = v; render(); window.scrollTo({top:0}); } }
