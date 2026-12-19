@@ -15,7 +15,7 @@ Kejang demam adalah **jenis kejang yang paling sering pada anak**, dialami sekit
 
 Sekitar sepertiga anak yang pernah mengalaminya akan **kambuh**, dan risikonya lebih besar bila kejang pertama terjadi sebelum umur 12 bulan. Alasannya, anak yang kejang pertama di umur 8 bulan masih punya **banyak tahun tersisa** di jendela rawan (6 bulan–5 tahun) dan banyak episode demam yang akan datang, sedangkan anak yang kejang pertama di umur 4 tahun hampir keluar dari jendela itu. Selain itu kejang pada umur sangat muda menandakan ambang kejang bawaan yang rendah. Sebagian besar anak dengan kejang demam **tidak menjadi epilepsi** (Adams and Victor). Alasannya, kejang demam sederhana adalah akibat otak yang **sementara** rentan, bukan cacat tetap, sedangkan epilepsi adalah kecenderungan kejang berulang **tanpa** pencetus, biasanya karena kelainan yang menetap. Epilepsi lebih mungkin pada kejang demam "rumit" (kompleks) dan pada anak yang sudah punya kelainan saraf sebelumnya, karena keduanya mengisyaratkan kelainan yang memang menetap.
 
-## 2. Fisiologi normal: bagaimana otak menyala dan dipadamkan
+## 2. Anatomi dan fisiologi normal: bagaimana otak menyala dan dipadamkan
 Supaya patofisiologi kejang demam masuk akal, kamu perlu paham dulu bagaimana satu sel saraf bekerja. Baca bagian ini sampai bisa menggambar ulang dari ingatan.
 
 ### 2.1 Sel saraf dan sinyal listriknya
@@ -78,7 +78,7 @@ Pada otak **muda**, NKCC1 banyak dan KCC2 sedikit, sehingga klorida di dalam sel
 
 Pada manusia, perubahan ini berlangsung pada bulan-bulan dan tahun-tahun pertama dan berbeda antarwilayah otak, dan waktu persisnya belum jelas. Karena itu, gagasan bahwa "sistem GABA anak kecil lebih lemah" adalah penyederhanaan yang masuk akal, tetapi detail mekanismenya pada kejang demam manusia masih diteliti. Yang aman dihafal: **otak muda punya rem GABA yang belum sepenuhnya andal karena pengaturan klorida belum matang**, sehingga ambang kejang lebih rendah.
 
-## 3. Etiologi: apa yang menyebabkan
+## 3. Etiologi dan faktor pencetus
 Penyebab kejang demam adalah **demam yang naik cepat pada otak yang belum matang**. Yang menentukan adalah **kecepatan naiknya suhu**, bukan angka akhirnya. Alasannya, neuron terus menyesuaikan kanal ion dan keseimbangan gas-rem saat suhu berubah; kenaikan pelan memberi waktu menyesuaikan, kenaikan cepat melampauinya sehingga neuron sempat menyala berlebihan, dan pada saat suhu naik cepat itu kadar sitokin di otak juga melonjak. Itu sebabnya kejang sering muncul di **hari pertama** demam, kadang sebelum orang tua sadar anaknya demam.
 
 Infeksi penyebab demam yang paling sering:
@@ -169,7 +169,7 @@ Bagian ini menjelaskan apa yang terjadi pada protein dan ion di setiap langkah 5
 
 **f. Berhenti dan akibatnya.** Kejang padam karena beberapa hal bekerja bersama: ATP dihabiskan dan dipecah menjadi **adenosin**, yang menempel pada reseptor **A1** dan membuka kanal kalium (**GIRK**) serta menutup kanal kalsium di ujung akson, sehingga neuron sulit menyala dan pelepasan neurotransmiter berkurang; kanal natrium menumpuk dalam keadaan inaktif karena menyala berkepanjangan; sinaps perangsang menjadi lelah (kehabisan vesikel); dan sel penghambat tetap melepas GABA. Bila kejang berlangsung lama, kalsium yang masuk lewat NMDA menumpuk di dalam sel, mengaktifkan enzim pemecah protein (**calpain**) dan mengganggu **mitokondria** (pembangkit energi sel), sehingga sel kekurangan ATP dan menghasilkan radikal bebas, lalu mati. Kerusakan akibat glutamat berlebih ini disebut **eksitotoksisitas**. Karena itulah kejang yang singkat tidak merusak sel, sedangkan kejang yang lama berbahaya.
 
-## 6. Klasifikasi: sederhana atau kompleks
+## 6. Klasifikasi
 Pembagian ini menentukan tatalaksana dan prognosis, jadi hafalkan dengan benar dan pahami alasan tiap batasnya.
 
 | Jenis | Lama | Bentuk | Dalam 24 jam |
@@ -185,7 +185,7 @@ Pembagian ini menentukan tatalaksana dan prognosis, jadi hafalkan dengan benar d
 
 Cukup **satu** ciri kompleks sudah membuat kejang digolongkan kompleks, karena setiap ciri sendiri sudah meningkatkan risiko epilepsi atau penyakit lain. Lebih baik salah mengelompokkan ke kompleks daripada melewatkan sesuatu. Istilah lain: **status epileptikus demam** untuk kejang demam >30 menit; **fokal** artinya berasal dari satu daerah otak; **umum** (*generalized*) artinya melibatkan seluruh otak sejak awal.
 
-## 7. Manifestasi klinis: apa yang terlihat
+## 7. Manifestasi klinis
 Bayangkan kejadian sebenarnya: seorang anak 18 bulan demam sejak pagi, lalu sore hari tiba-tiba **tidak sadar**. Kesadaran hilang karena kejang umum menyala di kedua belahan otak, termasuk jaringan pengatur kesadaran, dan neuron yang sibuk kejang tidak bisa mengolah informasi. **Matanya mendelik ke atas** karena otot penggerak bola mata ikut berkontraksi. **Tubuh kaku** (fase **tonik**), karena semua neuron motorik menyala bersamaan dan terus-menerus sehingga otot berkontraksi tanpa henti. Kemudian tubuh **menyentak-nyentak ritmis** (fase **klonik**), karena sel mulai lelah dan rem alami (GABA, adenosin) mulai masuk, sehingga kontraksi diselingi relaksasi sesaat; selang-seling itulah yang terlihat sebagai sentakan. Urutan tonik lalu klonik mengikuti **kelelahan dan pengereman bertahap** pada neuron. Bibir bisa **membiru** (**sianosis**) karena otot napas ikut kaku sehingga napas terhenti sebentar, kadar oksigen turun, dan darah yang kurang oksigen berwarna lebih gelap.
 
 Dalam beberapa menit semuanya berhenti, dan anak **mengantuk, lemas, atau menangis** (fase **postiktal**, masa pemulihan setelah kejang, bisa beberapa menit sampai satu jam). Itu terjadi karena neuron baru saja bekerja ekstrem: energi (glukosa dan ATP) dan neurotransmiter habis sementara adenosin menumpuk, jadi otak "mati sementara" sampai pulih. Setelah pulih, anak kembali **seperti biasa**. Kalau tidak kembali seperti biasa, curigai penyebab lain, karena kejang demam sederhana tidak merusak otak, sehingga gangguan yang menetap berarti ada proses lain (infeksi otak, perdarahan, gangguan metabolik).
@@ -197,7 +197,7 @@ Bentuk gerakan khas pada berbagai jenis kejang tampak pada gambar berikut. Untuk
 
 Tambahan pada kejang kompleks: setelah kejang fokal bisa terjadi **paresis Todd** (kelemahan sementara pada sisi tubuh yang tadi kejang, hilang dalam jam sampai hari), karena neuron di daerah yang tadi menyala kehabisan tenaga dan sementara tidak bisa bekerja, sehingga sisi tubuh yang dikendalikannya lemas sampai selnya pulih.
 
-## 8. Anamnesis: pertanyaan yang kamu ajukan ke orang tua
+## 8. Anamnesis
 Kamu menanyakan kepada orang tua yang **melihat kejadian**, bukan hanya pada anak. Urutkan seperti berikut, dan perhatikan alasan tiap pertanyaan.
 
 1. **Kejangnya sendiri.** Tanyakan kapan mulai dan **berapa lama** (minta orang tua melihat jam), karena lama menentukan sederhana atau kompleks (batas 15 menit) dan perlu tidaknya obat (batas 5 menit); panik membuat 2 menit terasa 20 menit. Tanyakan **seluruh tubuh atau sebagian** (apakah satu tangan atau satu sisi wajah lebih dulu), karena fokal berarti kompleks. Tanyakan apakah **lidah tergigit atau mengompol**, karena itu tanda kesadaran benar-benar hilang dan membedakan kejang dari menggigil hebat (anak sadar penuh). Tanyakan **kesadaran sesudahnya dan berapa lama pulih**, karena pulih cepat menenangkan sedangkan pulih lambat membuat kita curiga infeksi otak atau penyebab lain.
@@ -258,7 +258,7 @@ Prinsip: kejang demam sederhana pada anak yang sudah **kembali normal** **tidak 
 | **Menggigil hebat** (rigor) | Anak sadar sepenuhnya, karena otot bergetar akibat tubuh menaikkan titik setel, bukan karena otak menyala berlebih, dan getaran bisa dihentikan dengan menahan anggota badan |
 | **Intoksikasi atau trauma kepala** | Riwayat zat atau cedera, karena beberapa zat menurunkan ambang kejang dan cedera bisa menyebabkan perdarahan atau memar otak |
 
-## 12. Tatalaksana saat kejang (fase akut)
+## 12. Tatalaksana
 Tujuan: lindungi anak, hentikan kejang bila terlalu lama, cari penyebab demam. **Kebanyakan kejang berhenti sendiri dalam <5 menit**, karena tubuh punya mekanisme berhenti sendiri (neurotransmiter menipis, adenosin dan GABA menekan) dan kejang singkat tidak merusak otak. Memberi obat pada kejang yang akan berhenti sendiri hanya menambah risiko efek samping (napas melemah).
 
 ![Posisi pemulihan](koas-img/wc-recovery-position.jpg)
@@ -277,7 +277,7 @@ Urutan tindakan:
 6. **Turunkan demam** setelah kejang berhenti: **parasetamol 10–15 mg/kgBB per kali**, tiap 4–6 jam. Prioritas pertama adalah menghentikan kejang; menurunkan demam membuat anak nyaman tetapi **tidak mencegah kejang berikutnya** (lihat bagian 13). Kompres hangat boleh sebagai pelengkap, bukan pengganti obat, karena kompres hangat melebarkan pembuluh kulit sehingga panas lebih mudah dilepas, sedangkan air dingin atau alkohol membuat anak menggigil dan tubuh justru memproduksi lebih banyak panas.
 7. **Cari dan obati sumber demam.** Antibiotik hanya bila ada infeksi bakteri, karena infeksi virus tidak membaik dengan antibiotik dan pemberian yang tidak perlu menambah efek samping serta resistensi.
 
-## 13. Tatalaksana pencegahan kambuh
+## 13. Pencegahan dan tatalaksana jangka panjang
 Pertanyaan yang sering muncul: perlukah obat harian supaya tidak kejang lagi? Jawabannya **jarang**, dengan pertimbangan untung-rugi di setiap pilihan.
 
 - **Kejang demam sederhana: tidak ada indikasi obat antikejang rutin.** Alasannya, kejang demam sederhana hampir tidak merusak otak dan tidak menurunkan kecerdasan, sedangkan obat harian jangka panjang punya efek samping nyata (mengantuk, gangguan belajar dan perilaku, gangguan hati). Manfaatnya lebih kecil daripada risikonya.
@@ -318,7 +318,70 @@ Arti singkatan: **dd** = sehari, **cth** = sendok teh (5 ml), **p.r.n.** = bila 
 
 Hitung dosis parasetamol sebelum menulis, karena kesalahan dosis pada anak mudah terjadi (rentangnya sempit): 12 kg × 10–15 mg = 120–180 mg per kali. Sirup 120 mg/5 ml, satu sendok teh = 120 mg → masuk rentang aman.
 
-## 15. Edukasi dan non-farmakologi untuk orang tua
+### 14.3 Monografi obat gaya MIMS (rujukan cepat)
+Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
+
+#### Diazepam
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet mengandung diazepam 2 mg atau 5 mg; injeksi 5 mg/mL; supositoria 5 mg dan 10 mg |
+| **2. Merek dagang (contoh)** | Valisanbe, Stesolid, Diazepam generik |
+| **3. Klasifikasi MIMS** | Ansiolitik dan sedatif golongan benzodiazepin |
+| **4. Golongan obat (*poison class*)** | **Psikotropika golongan IV**; obat keras (K dalam lingkaran merah) dan memerlukan resep dokter |
+| **5. Kode ATC** | N05BA01 |
+| **6. Indikasi (penggunaan)** | Ansietas, kejang, spasme otot, sedasi; pada vertigo hanya untuk serangan akut berat jangka sangat pendek. |
+| **7. Dosis dan cara pakai** | Vertigo akut berat: 2–5 mg, boleh diulang dalam 8–12 jam, **maksimal 2–3 hari**. Alasannya, benzodiazepin menaikkan **frekuensi** pembukaan kanal klorida GABA-A sehingga hambatan di inti vestibularis dan pusat muntah menguat, tetapi toleransi dan ketergantungan berkembang cepat dan kompensasi vestibular terhambat. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Tanpa memandang makan. |
+| **9. Kontraindikasi** | Miastenia gravis; henti napas saat tidur berat; insufisiensi pernapasan berat; gangguan hati berat; glaukoma sudut sempit akut; hipersensitivitas. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada lansia (jatuh, bingung), gangguan napas, gangguan hati, riwayat penyalahgunaan zat, dan kehamilan. Jangan berhenti mendadak setelah pemakaian lama. Alasannya, reseptor GABA-A beradaptasi dan penghentian mendadak memicu kejang putus obat. |
+| **11. Efek samping (*adverse reactions*)** | Sangat sering: kantuk, lemas, pusing, ataksia. Sering: bingung, amnesia, jatuh pada lansia. Jarang: depresi napas, ketergantungan, reaksi paradoks. |
+| **12. Interaksi obat** | Alkohol, opioid, dan depresan SSP lain (depresi napas); simetidin dan omeprazol (menaikkan kadar); rifampisin dan karbamazepin (menurunkan kadar). |
+| **13. Kehamilan dan menyusui** | Dihindari pada kehamilan (terutama trimester pertama dan menjelang persalinan) dan menyusui. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet 2 mg dan 5 mg (strip 10, boks 10 strip); injeksi 5 mg/mL ampul; rektal 5 mg dan 10 mg |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung cahaya; simpan terkunci. |
+| **Peran pada penyakit ini** | Obat lini pertama menghentikan kejang demam yang sedang berlangsung (rektal) dan profilaksis intermiten. |
+
+#### Parasetamol (*paracetamol*, asetaminofen)
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet mengandung parasetamol 500 mg (sirup 120 mg/5 mL; drip 10 mg/mL) |
+| **2. Merek dagang (contoh)** | Sanmol, Panadol, Tempra, Pamol (merek dapat berubah; cek MIMS atau etiket) |
+| **3. Klasifikasi MIMS** | Analgesik non-opioid dan antipiretik (penurun demam) |
+| **4. Golongan obat (*poison class*)** | Obat bebas (lingkaran hijau) untuk sediaan 500 mg yang dijual bebas; sediaan injeksi dan kombinasi tertentu termasuk obat keras |
+| **5. Kode ATC** | N02BE01 |
+| **6. Indikasi (penggunaan)** | Nyeri ringan–sedang (nyeri kepala, nyeri gigi, nyeri otot) dan demam. |
+| **7. Dosis dan cara pakai** | Dewasa 500–1000 mg tiap 4–6 jam bila perlu, **maksimal 4 g per hari** (pada lansia, malnutrisi, atau penyakit hati dianjurkan ≤2–3 g). Anak 10–15 mg/kgBB per kali tiap 4–6 jam, maksimal 5 kali sehari. Alasannya, hati hanya dapat menetralkan metabolit beracunnya (NAPQI) selama persediaan glutation cukup, sehingga dosis harian harus dibatasi. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Boleh sebelum atau sesudah makan. Alasannya, parasetamol hampir tidak mengiritasi lambung; makanan hanya memperlambat penyerapan sedikit tanpa mengurangi jumlah obat yang terserap. |
+| **9. Kontraindikasi** | Hipersensitivitas terhadap parasetamol; gangguan hati berat. Alasannya, hati yang rusak tidak dapat menetralkan NAPQI. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada penyakit hati, alkoholisme kronik, malnutrisi, dan dehidrasi. Alasannya, ketiganya menurunkan cadangan glutation sehingga NAPQI lebih mudah merusak hati. Periksa kandungan parasetamol di obat flu atau kombinasi agar tidak terjadi dosis ganda. |
+| **11. Efek samping (*adverse reactions*)** | Jarang pada dosis terapi: ruam kulit, gangguan darah (trombositopenia, agranulositosis; sangat jarang), dan reaksi kulit berat (sindrom Stevens-Johnson; sangat jarang). Pada **dosis berlebih**: kerusakan hati akut; penawarnya N-asetilsistein. |
+| **12. Interaksi obat** | Warfarin (pemakaian rutin dosis tinggi menaikkan INR); karbamazepin, fenitoin, rifampisin (menginduksi enzim hati sehingga NAPQI naik); alkohol kronik; kolestiramin (mengurangi penyerapan). |
+| **13. Kehamilan dan menyusui** | Pilihan analgesik utama pada kehamilan dan menyusui dengan dosis terapi. Alasannya, bukti keamanannya paling banyak dibanding analgesik lain. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet 500 mg (strip 10, boks 10 strip); sirup 120 mg/5 mL (botol 60 mL); drops 100 mg/mL; infus 10 mg/mL |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung dari lembap dan cahaya. |
+| **Peran pada penyakit ini** | Antipiretik; tidak mencegah kejang, hanya kenyamanan anak. |
+
+#### Ibuprofen
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet salut mengandung ibuprofen 200 mg, 400 mg, atau 600 mg (sirup 100 mg/5 mL) |
+| **2. Merek dagang (contoh)** | Proris, Arfen, Bufect, Brufen (merek dapat berubah) |
+| **3. Klasifikasi MIMS** | Obat antiinflamasi nonsteroid (OAINS); analgesik, antipiretik, antiinflamasi |
+| **4. Golongan obat (*poison class*)** | Obat keras (huruf K dalam lingkaran merah) untuk sediaan 400 mg; sediaan 200 mg dalam kemasan kecil dapat obat bebas terbatas (lingkaran biru) tergantung etiket |
+| **5. Kode ATC** | M01AE01 |
+| **6. Indikasi (penggunaan)** | Nyeri ringan–sedang, nyeri kepala, nyeri haid, nyeri otot dan sendi, demam, dan peradangan seperti osteoartritis. |
+| **7. Dosis dan cara pakai** | Dewasa 200–400 mg tiap 6–8 jam bila perlu (bisa sampai 600–800 mg per kali pada nyeri berat), **maksimal 2400 mg per hari** (obat bebas: ≤1200 mg). Anak 5–10 mg/kgBB per kali tiap 6–8 jam. Alasannya, dosis lebih besar tidak menambah efek analgesik tetapi menambah risiko lambung dan ginjal. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | **Sesudah makan** atau bersama susu. Alasannya, ibuprofen menghambat COX-1 yang membuat lapisan pelindung lambung (prostaglandin), sehingga lambung kosong lebih mudah teriritasi. |
+| **9. Kontraindikasi** | Tukak peptik aktif atau perdarahan saluran cerna; alergi aspirin atau OAINS (asma, urtikaria); gagal ginjal berat; gagal jantung berat; trimester ketiga kehamilan; sebelum operasi bypass koroner. Alasannya, OAINS menutup duktus arteriosus janin pada trimester ketiga, dan memperburuk ginjal serta jantung yang bergantung prostaglandin. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada lansia, riwayat tukak lambung atau perdarahan saluran cerna, gangguan ginjal, gagal jantung, hipertensi, asma, dan dehidrasi. Alasannya, penghambatan prostaglandin mengurangi aliran darah ginjal dan melindungi lambung berkurang, serta menahan natrium dan air. Pakai dosis terendah yang efektif dan sesingkat mungkin. |
+| **11. Efek samping (*adverse reactions*)** | Sering: nyeri ulu hati, mual, diare. Jarang: tukak dan perdarahan lambung, gangguan ginjal, tekanan darah naik, edema, ruam, bronkospasme pada penderita asma sensitif aspirin. Jangka panjang: risiko kardiovaskular meningkat. |
+| **12. Interaksi obat** | Aspirin dosis rendah (ibuprofen dapat menghalangi efek antiplatelet aspirin); antikoagulan (warfarin) dan antiplatelet (risiko perdarahan); kortikosteroid (risiko tukak); ACE inhibitor, ARB, dan diuretik (risiko gangguan ginjal dan menurunnya efek antihipertensi); metotreksat dan litium (kadarnya naik); OAINS lain (jangan digabung). |
+| **13. Kehamilan dan menyusui** | Dihindari pada kehamilan, terutama trimester ketiga (menutup duktus arteriosus janin, mengurangi cairan ketuban). Boleh pada menyusui karena kadar di ASI sangat kecil. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet salut 200 mg dan 400 mg (strip 10, boks 10 strip); sirup 100 mg/5 mL (botol 60 mL) |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, kering, terlindung cahaya. |
+| **Peran pada penyakit ini** | Antipiretik alternatif; tidak mencegah kejang. |
+
+## 15. Edukasi dan terapi non-farmakologis
 Edukasi adalah **terapi utama** pada kejang demam sederhana. Alasannya, obat rutin tidak diperlukan, jadi yang paling bermanfaat adalah orang tua yang **tahu apa yang harus dilakukan**; kepanikan membuat orang tua melakukan hal berbahaya atau terlambat membawa anak. Banyak orang tua mengira anaknya akan meninggal atau menjadi bodoh, dan kecemasan itulah yang paling merugikan.
 
 - Jelaskan bahwa kejang demam umumnya **jinak dan tidak merusak otak** bila singkat, dengan prognosis baik. Alasannya, penelitian jangka panjang tidak menunjukkan penurunan kecerdasan pada kejang demam sederhana dan kematian hampir tidak ada.
@@ -336,7 +399,7 @@ Edukasi adalah **terapi utama** pada kejang demam sederhana. Alasannya, obat rut
 - **Kecemasan orang tua** dan pembatasan aktivitas anak yang berlebihan, karena kejang terlihat menakutkan.
 - Gangguan kecerdasan **tidak meningkat** pada kejang demam sederhana, karena kejangnya singkat sehingga tidak ada kekurangan oksigen yang menetap.
 
-## 17. Pencegahan dan prognosis
+## 17. Prognosis
 - **Pencegahan primer:** belum ada yang terbukti mencegah kejang demam pertama. Alasannya, pemicunya demam akibat infeksi umum dan ambang kejang tiap anak berbeda serta tidak bisa diketahui sebelum kejang terjadi.
 - **Pencegahan kambuh:** edukasi, penanganan demam, dan profilaksis hanya pada indikasi (bagian 13), karena obat punya efek samping dan kejang sederhana jarang berbahaya.
 - **Prognosis:** sangat baik. Perkembangan saraf dan kecerdasan sama dengan anak lain pada kejang demam sederhana, karena kejangnya singkat dan tidak merusak otak. Angka kematian praktis nol. Alasan lain: otak makin matang (rem GABA menguat, kanal ion stabil) sehingga jendela rawan menutup di sekitar umur 5 tahun.
@@ -369,5 +432,5 @@ Edukasi adalah **terapi utama** pada kejang demam sederhana. Alasannya, obat rut
 
 **Roleplay dengan GPT:** minta GPT berperan sebagai ibu pasien yang panik, lalu sebagai konsulen anak yang menyela dengan pertanyaan. Kamu menjawab, GPT yang menilai.
 
-## 20. Rujukan gambar di buku untuk kamu cek sendiri
+## 20. Rujukan gambar dan bacaan di buku
 Untuk gambar dan penjelasan tambahan yang tidak dimuat di sini, lihat: Color Atlas of Neurology (Rohkamm) hlm. 193–196 (jenis kejang, EEG, klasifikasi epilepsi); Crash Course Neurology hlm. 28 (ritme EEG) dan bab epilepsi; Adams and Victor 8th ed. bab 16 (kejang demam dalam bagian kejang pada anak); Harrison's Neurology in Clinical Medicine bab kejang dan epilepsi.

@@ -86,7 +86,7 @@ Juga ada hubungan ke **pusat muntah dan sistem saraf otonom** serta **sistem lim
 ### 2.5 Kompensasi sentral
 Telinga kiri dan kanan **menghasilkan laju tembak dasar yang sama** pada orang sehat, sehingga selisihnya nol dan tidak ada sensasi gerak. Bila satu sisi rusak, selisih ini muncul tiba-tiba dan otak menafsirkannya sebagai putaran terus-menerus (vertigo). Namun otak dapat **menyetel ulang dirinya** (kompensasi) dalam hari sampai minggu. Mekanisme ini dibahas di bagian 5.5 dan sangat penting untuk terapi (bagian 12 dan 13).
 
-## 3. Etiologi
+## 3. Etiologi dan faktor pencetus
 ### 3.1 Penyebab perifer (telinga dalam dan saraf vestibularis)
 - **BPPV (vertigo posisional paroksismal jinak)**: penyebab tersering (sekitar sepertiga sampai separuh kasus vertigo perifer). Otokonia lepas dan masuk kanal semisirkularis. Alasannya, otokonia yang bebas bergerak mengikuti gravitasi sehingga menimbulkan aliran cairan yang menggeser kupula pada setiap perubahan posisi (kartu BPPV).
 - **Neuritis vestibularis**: peradangan saraf vestibularis, diduga akibat reaktivasi virus herpes simpleks tipe 1 yang laten di ganglion vestibular (dugaan). Alasannya, virus ini ditemukan di ganglion vestibular pada otopsi, tetapi bukti langsung pada pasien hidup belum ada. Bila telinga juga terkena (hilang pendengaran), disebut **labirinitis**.
@@ -292,7 +292,7 @@ Alternatif sederhana: **STANDING** (SponTAneous nystagmus, Nystagmus Direction, 
 | **Cemas/panik** | Pusing disertai napas pendek, kesemutan, jantung berdebar | Skrining GAD-7 |
 | **Efek obat** | Pusing berhubungan waktu dengan obat | Tinjau obat |
 
-## 12. Tatalaksana akut
+## 12. Tatalaksana
 ### 12.1 Prinsip
 Tujuan tatalaksana adalah **(1) menyelamatkan nyawa dengan menyingkirkan stroke**, **(2) mengatasi gejala sesedikit mungkin dan sesingkat mungkin**, dan **(3) memperbaiki kompensasi**. Alasannya, penekan vestibular meredakan mual tetapi menumpulkan sinyal yang dibutuhkan otak untuk kompensasi, sehingga makin lama dipakai makin lambat pulih.
 ### 12.2 Langkah

@@ -48,7 +48,7 @@ Ujung serabut trigeminal tidak hanya menerima nyeri, tetapi juga **melepas zat k
 ![Kanal TRP dan pelepasan CGRP](koas-img/pmc-trp-cgrp.jpg)
 *Gambar: Kanal TRP di ujung serabut trigeminal (TRPV1, TRPA1, TRPV4, TRPM8) dan jalur pelepasan CGRP. Pengaktifan kanal memicu CGRP, yang melebarkan arteri dan menimbulkan peradangan saraf; antibodi anti-CGRP dan antagonis reseptor CGRP (gepant) memotong jalur ini. Sumber: Benemei S, Dussor G. Pharmaceuticals 2019;12:54. doi: 10.3390/ph12020054 (CC BY; PMC6631099).*
 
-## 3. Etiologi dan pencetus
+## 3. Etiologi dan faktor pencetus
 Penyebab dasar migren adalah **otak yang secara genetik lebih mudah terpicu** (bagian 5). Serangan sendiri biasanya **dipicu** oleh sesuatu yang mengganggu keseimbangan otak itu. Perhatikan bahwa pencetus bukan penyebab penyakitnya; ia hanya menekan ambang yang sudah rendah.
 
 - **Hormonal.** Penurunan estrogen sebelum haid, kehamilan trimester awal, kontrasepsi yang mengandung estrogen. Alasannya, estrogen memengaruhi reseptor serotonin dan kepekaan neuron, jadi saat estrogen turun mendadak, ambang serangan turun.
@@ -255,7 +255,7 @@ Contoh singkat: perempuan 26 tahun pada 7.1, dengan 8 serangan sebelumnya, nyeri
 | **Nyeri kepala akibat penggunaan obat berlebihan** | Nyeri hampir setiap hari pada pasien dengan riwayat migren dan penggunaan obat nyeri ≥10–15 hari per bulan |
 | **Sinusitis** | Nyeri di pipi dan dahi dengan hidung tersumbat, sekret purulen, demam; membaik dengan pengobatan sinusitis. Banyak yang disebut "sinusitis" ternyata migren karena nyerinya mirip dan hidung tersumbat bisa menyertai migren lewat refleks otonom |
 
-## 12. Tatalaksana serangan akut
+## 12. Tatalaksana
 Tujuan pengobatan serangan: **meredakan nyeri dengan cepat dan tuntas, mengembalikan fungsi, dan mencegah kambuh dalam beberapa hari**. Prinsip utama yang mengikuti patofisiologi 5.4: **obat diminum sedini mungkin di fase nyeri kepala**, karena sensitisasi sentral belum terbentuk dan obat bekerja paling baik. Pengobatan dipilih secara **bertahap** menurut beratnya serangan dan respons sebelumnya (*stratified care*).
 
 ![Tatalaksana bertahap migren](koas-img/pmc-migraine-stepwise.jpg)
@@ -281,7 +281,7 @@ Tujuan pengobatan serangan: **meredakan nyeri dengan cepat dan tuntas, mengembal
 - **Anak:** ibuprofen 7,5–10 mg/kgBB atau parasetamol 15 mg/kgBB; hindari aspirin pada anak karena risiko **sindrom Reye** (kerusakan hati dan otak setelah infeksi virus); triptan hanya jika sesuai pedoman spesialis; metoklopramid dihindari karena risiko distonia.
 - **Usia lanjut atau penyakit jantung:** hindari triptan dan ergot; gunakan OAINS dengan hati-hati (risiko lambung, ginjal, jantung).
 
-## 13. Terapi pencegahan
+## 13. Pencegahan dan tatalaksana jangka panjang
 ### 13.1 Kapan dipertimbangkan
 Terapi pencegahan (profilaksis) dimulai bila: (1) serangan **≥4 hari per bulan** atau sangat mengganggu fungsi, (2) serangan berat **>72 jam**, (3) obat akut **tidak efektif, tidak ditoleransi, atau kontraindikasi**, (4) penggunaan obat akut **terlalu sering** (menghindari nyeri kepala akibat penggunaan obat berlebihan), (5) **aura menakutkan atau berkepanjangan**, atau (6) pasien menginginkan. Alasannya, obat pencegahan harian punya efek samping, jadi hanya diberikan bila manfaatnya jelas melebihi risikonya. **Sasaran** adalah **menurunkan frekuensi serangan sedikitnya 50%**, bukan menghilangkan semuanya; hasil dinilai setelah **2–3 bulan** pada dosis yang memadai, dengan alasan efek obat membutuhkan waktu untuk mengubah ambang saraf. Prinsipnya **mulai dosis rendah dan naikkan perlahan** (*start low, go slow*) supaya efek samping dapat ditoleransi.
 
@@ -501,7 +501,7 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 | **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung cahaya. |
 | **Peran pada penyakit ini** | Pencegahan (khususnya bila ada vertigo); waspadai depresi. |
 
-## 15. Edukasi dan non-farmakologi
+## 15. Edukasi dan terapi non-farmakologis
 Edukasi adalah **bagian utama** pengobatan migren, karena penyakit ini kronik dan banyak dikendalikan oleh gaya hidup dan pemahaman pasien. Poin-poin dan alasannya:
 - **Jelaskan bahwa migren adalah penyakit saraf nyata dan bukan "cuma stres" atau "gila"**. Alasannya, pasien yang merasa tidak dipercaya cenderung berhenti berobat dan mengobati diri.
 - **Jaga keteraturan**: tidur dan bangun pada jam sama, makan teratur (jangan melewatkan sarapan), minum cukup. Alasannya, otak migren sangat bergantung pada keteraturan, dan hipotalamus sebagai pusat irama tubuh mudah terganggu.
@@ -522,7 +522,7 @@ Edukasi adalah **bagian utama** pengobatan migren, karena penyakit ini kronik da
 - **Stroke iskemik:** migren dengan aura meningkatkan risiko sekitar dua kali lipat, terutama pada perempuan muda (alasan di 13.3). Penyakit jantung dengan pirau kanan ke kiri (**foramen ovale paten**) sering ditemukan pada migren dengan aura, dan hubungannya masih diteliti.
 - **Kejang yang dipicu migren** (*migralepsy*, jarang) dan **dampak psikososial** (depresi, cemas, hilangnya produktivitas). Alasannya, migren dan gangguan suasana hati berbagi jalur serotonin dan ambang stres.
 
-## 17. Pencegahan dan prognosis
+## 17. Prognosis
 - **Pencegahan primer** (mencegah terjadinya migren) belum ada, karena dasarnya genetik. **Pencegahan serangan** dilakukan dengan menghindari pencetus pribadi dan menjaga keteraturan (bagian 15), serta profilaksis farmakologi bila ada indikasi (bagian 13).
 - **Pencegahan kronifikasi:** obati serangan sedini mungkin, batasi obat akut, tangani komorbid (tidur, depresi, obesitas, dengkur). Alasannya, faktor-faktor itu mempercepat sensitisasi sentral (bagian 4).
 - **Prognosis:** migren **tidak berbahaya bagi nyawa** dan umumnya dapat dikendalikan, tetapi **tidak sembuh total**. Frekuensi sering **menurun setelah umur 50 tahun** dan setelah menopause pada sebagian perempuan, dan **membaik selama kehamilan** pada banyak perempuan. Sebagian pasien mengalami **perbaikan jangka panjang**. Alasannya, hormon yang berfluktuasi menjadi stabil dan tingkat kepekaan neuron berubah dengan usia. Migren kronik dan MOH memerlukan penanganan yang lebih intensif.
@@ -557,5 +557,5 @@ Edukasi adalah **bagian utama** pengobatan migren, karena penyakit ini kronik da
 
 **Roleplay dengan GPT:** minta GPT berperan sebagai pasien migren yang cemas dan takut disebut "cuma stres", lalu sebagai konsulen saraf yang menyela dengan pertanyaan tentang tanda bahaya dan pilihan obat. Kamu menjawab, GPT yang menilai.
 
-## 20. Rujukan gambar di buku untuk kamu cek sendiri
+## 20. Rujukan gambar dan bacaan di buku
 Untuk gambar dan penjelasan tambahan yang tidak dimuat di sini: Color Atlas of Neurology (Rohkamm) hlm. 185 (halaman PDF 194, sistem trigeminovaskular) dan hlm. 182–190 (jenis nyeri kepala); Crash Course Neurology bab Headache (halaman PDF 66–69, termasuk Fig. 6.1 struktur peka nyeri dan Fig. 6.2 penyebab nyeri kepala episodik); Greenberg, Clinical Neurology 5th ed., bab Headache and Facial Pain (Figure 2–1: persarafan struktur peka nyeri); Adams and Victor 8th ed. dan Harrison's Neurology bab nyeri kepala (migren, patofisiologi, dan terapi).
