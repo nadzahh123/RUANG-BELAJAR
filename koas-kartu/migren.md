@@ -338,6 +338,169 @@ R/ Amitriptilin tab 25 mg   No. XV
 ```
 Arti: **dd** = sehari, **n.** = malam hari (*nocte*). Dimulai setengah tablet (12,5 mg) karena prinsip *start low, go slow*, dan malam hari karena efek kantuknya.
 
+### 14.3 Monografi obat gaya MIMS (rujukan cepat)
+Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
+
+#### Parasetamol (*paracetamol*, asetaminofen)
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet mengandung parasetamol 500 mg (sirup 120 mg/5 mL; drip 10 mg/mL) |
+| **2. Merek dagang (contoh)** | Sanmol, Panadol, Tempra, Pamol (merek dapat berubah; cek MIMS atau etiket) |
+| **3. Klasifikasi MIMS** | Analgesik non-opioid dan antipiretik (penurun demam) |
+| **4. Golongan obat (*poison class*)** | Obat bebas (lingkaran hijau) untuk sediaan 500 mg yang dijual bebas; sediaan injeksi dan kombinasi tertentu termasuk obat keras |
+| **5. Kode ATC** | N02BE01 |
+| **6. Indikasi (penggunaan)** | Nyeri ringan–sedang (nyeri kepala, nyeri gigi, nyeri otot) dan demam. |
+| **7. Dosis dan cara pakai** | Dewasa 500–1000 mg tiap 4–6 jam bila perlu, **maksimal 4 g per hari** (pada lansia, malnutrisi, atau penyakit hati dianjurkan ≤2–3 g). Anak 10–15 mg/kgBB per kali tiap 4–6 jam, maksimal 5 kali sehari. Alasannya, hati hanya dapat menetralkan metabolit beracunnya (NAPQI) selama persediaan glutation cukup, sehingga dosis harian harus dibatasi. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Boleh sebelum atau sesudah makan. Alasannya, parasetamol hampir tidak mengiritasi lambung; makanan hanya memperlambat penyerapan sedikit tanpa mengurangi jumlah obat yang terserap. |
+| **9. Kontraindikasi** | Hipersensitivitas terhadap parasetamol; gangguan hati berat. Alasannya, hati yang rusak tidak dapat menetralkan NAPQI. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada penyakit hati, alkoholisme kronik, malnutrisi, dan dehidrasi. Alasannya, ketiganya menurunkan cadangan glutation sehingga NAPQI lebih mudah merusak hati. Periksa kandungan parasetamol di obat flu atau kombinasi agar tidak terjadi dosis ganda. |
+| **11. Efek samping (*adverse reactions*)** | Jarang pada dosis terapi: ruam kulit, gangguan darah (trombositopenia, agranulositosis; sangat jarang), dan reaksi kulit berat (sindrom Stevens-Johnson; sangat jarang). Pada **dosis berlebih**: kerusakan hati akut; penawarnya N-asetilsistein. |
+| **12. Interaksi obat** | Warfarin (pemakaian rutin dosis tinggi menaikkan INR); karbamazepin, fenitoin, rifampisin (menginduksi enzim hati sehingga NAPQI naik); alkohol kronik; kolestiramin (mengurangi penyerapan). |
+| **13. Kehamilan dan menyusui** | Pilihan analgesik utama pada kehamilan dan menyusui dengan dosis terapi. Alasannya, bukti keamanannya paling banyak dibanding analgesik lain. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet 500 mg (strip 10, boks 10 strip); sirup 120 mg/5 mL (botol 60 mL); drops 100 mg/mL; infus 10 mg/mL |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung dari lembap dan cahaya. |
+| **Peran pada penyakit ini** | Serangan ringan dan pada kehamilan. |
+
+#### Ibuprofen
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet salut mengandung ibuprofen 200 mg, 400 mg, atau 600 mg (sirup 100 mg/5 mL) |
+| **2. Merek dagang (contoh)** | Proris, Arfen, Bufect, Brufen (merek dapat berubah) |
+| **3. Klasifikasi MIMS** | Obat antiinflamasi nonsteroid (OAINS); analgesik, antipiretik, antiinflamasi |
+| **4. Golongan obat (*poison class*)** | Obat keras (huruf K dalam lingkaran merah) untuk sediaan 400 mg; sediaan 200 mg dalam kemasan kecil dapat obat bebas terbatas (lingkaran biru) tergantung etiket |
+| **5. Kode ATC** | M01AE01 |
+| **6. Indikasi (penggunaan)** | Nyeri ringan–sedang, nyeri kepala, nyeri haid, nyeri otot dan sendi, demam, dan peradangan seperti osteoartritis. |
+| **7. Dosis dan cara pakai** | Dewasa 200–400 mg tiap 6–8 jam bila perlu (bisa sampai 600–800 mg per kali pada nyeri berat), **maksimal 2400 mg per hari** (obat bebas: ≤1200 mg). Anak 5–10 mg/kgBB per kali tiap 6–8 jam. Alasannya, dosis lebih besar tidak menambah efek analgesik tetapi menambah risiko lambung dan ginjal. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | **Sesudah makan** atau bersama susu. Alasannya, ibuprofen menghambat COX-1 yang membuat lapisan pelindung lambung (prostaglandin), sehingga lambung kosong lebih mudah teriritasi. |
+| **9. Kontraindikasi** | Tukak peptik aktif atau perdarahan saluran cerna; alergi aspirin atau OAINS (asma, urtikaria); gagal ginjal berat; gagal jantung berat; trimester ketiga kehamilan; sebelum operasi bypass koroner. Alasannya, OAINS menutup duktus arteriosus janin pada trimester ketiga, dan memperburuk ginjal serta jantung yang bergantung prostaglandin. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada lansia, riwayat tukak lambung atau perdarahan saluran cerna, gangguan ginjal, gagal jantung, hipertensi, asma, dan dehidrasi. Alasannya, penghambatan prostaglandin mengurangi aliran darah ginjal dan melindungi lambung berkurang, serta menahan natrium dan air. Pakai dosis terendah yang efektif dan sesingkat mungkin. |
+| **11. Efek samping (*adverse reactions*)** | Sering: nyeri ulu hati, mual, diare. Jarang: tukak dan perdarahan lambung, gangguan ginjal, tekanan darah naik, edema, ruam, bronkospasme pada penderita asma sensitif aspirin. Jangka panjang: risiko kardiovaskular meningkat. |
+| **12. Interaksi obat** | Aspirin dosis rendah (ibuprofen dapat menghalangi efek antiplatelet aspirin); antikoagulan (warfarin) dan antiplatelet (risiko perdarahan); kortikosteroid (risiko tukak); ACE inhibitor, ARB, dan diuretik (risiko gangguan ginjal dan menurunnya efek antihipertensi); metotreksat dan litium (kadarnya naik); OAINS lain (jangan digabung). |
+| **13. Kehamilan dan menyusui** | Dihindari pada kehamilan, terutama trimester ketiga (menutup duktus arteriosus janin, mengurangi cairan ketuban). Boleh pada menyusui karena kadar di ASI sangat kecil. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet salut 200 mg dan 400 mg (strip 10, boks 10 strip); sirup 100 mg/5 mL (botol 60 mL) |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, kering, terlindung cahaya. |
+| **Peran pada penyakit ini** | Serangan ringan–sedang; diminum sedini mungkin. |
+
+#### Metoklopramid (*metoclopramide*)
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet mengandung metoklopramid HCl 10 mg (sirup 5 mg/5 mL; injeksi 5 mg/mL) |
+| **2. Merek dagang (contoh)** | Primperan, Vomceran, Metoclopramide generik |
+| **3. Klasifikasi MIMS** | Antiemetik dan prokinetik (antagonis dopamin D2) |
+| **4. Golongan obat (*poison class*)** | Obat keras (K dalam lingkaran merah) |
+| **5. Kode ATC** | A03FA01 |
+| **6. Indikasi (penggunaan)** | Mual dan muntah (termasuk yang menyertai migren), gastroparesis, refluks, pemacu penyerapan obat oral pada migren. |
+| **7. Dosis dan cara pakai** | Dewasa 10 mg tiga kali sehari, **maksimal 30 mg per hari dan maksimal 5 hari**. Alasannya, pemakaian lama dan dosis besar menaikkan risiko gerakan tidak terkendali (diskinesia) yang bisa permanen. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | **30 menit sebelum makan** atau 15–30 menit sebelum obat nyeri pada migren. Alasannya, obat ini mempercepat pengosongan lambung sehingga obat nyeri terserap lebih cepat, sedangkan migren memperlambat pengosongan lambung (gastroparesis). |
+| **9. Kontraindikasi** | Perdarahan, sumbatan, atau perforasi saluran cerna; feokromositoma; epilepsi; penyakit Parkinson; riwayat diskinesia tardif; anak <1 tahun. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada gangguan ginjal (kurangi dosis), usia muda (<20 tahun, risiko distonia lebih tinggi), dan penyakit Parkinson. Alasannya, obat memblok dopamin di ganglia basal yang mengendalikan gerakan. |
+| **11. Efek samping (*adverse reactions*)** | Sering: kantuk, gelisah, lelah. Penting: **distonia akut** (otot leher dan wajah kaku mendadak; ditolong difenhidramin atau biperiden), akatisia (rasa gelisah ingin bergerak), parkinsonisme, diskinesia tardif jangka lama, dan hiperprolaktinemia. |
+| **12. Interaksi obat** | Antipsikotik dan obat antagonis dopamin lain (efek samping gerak bertambah); levodopa dan agonis dopamin (efek berlawanan); depresan SSP; antikolinergik (melawan efek prokinetik). |
+| **13. Kehamilan dan menyusui** | Boleh digunakan pada kehamilan bila perlu; masuk ASI dalam jumlah kecil. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet 10 mg (strip 10, boks 10 strip); injeksi 10 mg/2 mL ampul; sirup 5 mg/5 mL |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung cahaya. |
+| **Peran pada penyakit ini** | Mengatasi mual dan mempercepat penyerapan obat nyeri. |
+
+#### Sumatriptan
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet mengandung sumatriptan (sebagai suksinat) 50 mg atau 100 mg; injeksi subkutan 6 mg |
+| **2. Merek dagang (contoh)** | Imigran, Sumatriptan generik |
+| **3. Klasifikasi MIMS** | Antimigren, agonis reseptor serotonin 5-HT1B/1D (triptan) |
+| **4. Golongan obat (*poison class*)** | Obat keras (K dalam lingkaran merah) |
+| **5. Kode ATC** | N02CC01 |
+| **6. Indikasi (penggunaan)** | Pengobatan akut serangan migren dengan atau tanpa aura, dan nyeri kepala klaster (injeksi). |
+| **7. Dosis dan cara pakai** | 50–100 mg per oral pada awal nyeri; boleh diulang setelah ≥2 jam bila nyeri kembali, **maksimal 200 mg per hari**; injeksi SC 6 mg, maksimal 12 mg per hari. Alasannya, triptan paling baik diminum saat nyeri masih ringan, sebelum sensitisasi sentral berkembang. Hari pemakaian dibatasi <10 hari per bulan untuk mencegah nyeri kepala akibat obat berlebihan. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Dapat diminum tanpa memandang makan, dengan air putih utuh. Alasannya, penyerapannya tidak banyak dipengaruhi makanan, tetapi migren sering memperlambat pengosongan lambung sehingga metoklopramid dapat membantu. |
+| **9. Kontraindikasi** | Penyakit jantung iskemik, angina Prinzmetal, riwayat infark miokard, stroke atau TIA, penyakit pembuluh darah perifer, hipertensi tidak terkontrol, migren hemiplegik atau basilar, gangguan hati berat, pemakaian ergotamin atau MAOI dalam waktu berdekatan. Alasannya, penyempitan pembuluh dapat memicu iskemia pada penyakit tersebut. |
+| **10. Perhatian khusus (*special precautions*)** | Hanya untuk pasien dengan diagnosis migren yang pasti. Awasi nyeri dada atau sesak ringan sementara. Alasannya, reseptor 5-HT1B juga ada di pembuluh koroner sehingga obat ini dapat menyempitkannya. |
+| **11. Efek samping (*adverse reactions*)** | Sering: rasa kesemutan, hangat, berat atau tertekan di dada, leher, rahang, pusing, lelah, kantuk, mual. Jarang: spasme koroner, aritmia, hipertensi sementara. Sangat jarang: sindrom serotonin. |
+| **12. Interaksi obat** | Ergotamin dan turunannya (jarak ≥24 jam); MAOI (jarak ≥14 hari); SSRI, SNRI, tramadol, St John's wort (risiko sindrom serotonin); litium. |
+| **13. Kehamilan dan menyusui** | Dipakai hanya bila manfaat melebihi risiko; masuk ASI sehingga tunda menyusui 12 jam setelah dosis. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet 50 mg dan 100 mg (strip 2–6 tablet); injeksi SC 6 mg/0,5 mL |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung cahaya. |
+| **Peran pada penyakit ini** | Serangan sedang–berat atau gagal dengan OAINS; periksa penyakit jantung dan stroke dahulu. |
+
+#### Propranolol
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet mengandung propranolol HCl 10 mg atau 40 mg |
+| **2. Merek dagang (contoh)** | Inderal, Farmadral, Propranolol generik |
+| **3. Klasifikasi MIMS** | Penyekat beta (*beta-blocker*) nonselektif |
+| **4. Golongan obat (*poison class*)** | Obat keras (K dalam lingkaran merah) |
+| **5. Kode ATC** | C07AA05 |
+| **6. Indikasi (penggunaan)** | Hipertensi, angina, aritmia, tremor, tirotoksikosis; **pencegahan migren** (bukti kuat). |
+| **7. Dosis dan cara pakai** | Pencegahan migren: mulai 20–40 mg per hari, naikkan tiap 1–2 minggu sampai 80–160 mg per hari terbagi dua sampai tiga kali (bentuk lepas lambat sekali sehari). Nilai efek setelah 2–3 bulan. Alasannya, efek pencegahan butuh waktu dan dosis dinaikkan pelan untuk menghindari bradikardia dan hipotensi. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Sesudah makan. Alasannya, makanan menaikkan jumlah obat yang terserap dan konsistensinya lebih baik, sehingga sebaiknya selalu sama (selalu bersama makan). |
+| **9. Kontraindikasi** | **Asma dan PPOK berat (bronkospasme)**, bradikardia, blok AV derajat 2–3, syok kardiogenik, gagal jantung akut, sindrom sinus sakit. Alasannya, propranolol memblok reseptor beta-2 di bronkus dan beta-1 di jantung. |
+| **10. Perhatian khusus (*special precautions*)** | Periksa nadi dan tekanan darah sebelum dan selama terapi. Hati-hati pada diabetes (menutupi gejala hipoglikemia), depresi, penyakit pembuluh perifer, dan atlet. Jangan berhenti mendadak. Alasannya, reseptor beta yang sudah lama diblok menjadi lebih banyak sehingga penghentian mendadak memicu jantung berdebar dan tekanan naik (*rebound*). |
+| **11. Efek samping (*adverse reactions*)** | Sering: lelah, tangan dingin, bradikardia, mimpi buruk, insomnia, pusing. Jarang: bronkospasme, gagal jantung, depresi, impotensi, hipoglikemia tersamar. |
+| **12. Interaksi obat** | Verapamil dan diltiazem (bradikardia, blok AV berat); insulin dan antidiabetik (hipoglikemia tersamar); klonidin (rebound hipertensi bila dihentikan); amiodaron; rizatriptan (kadar triptan naik; dosis diturunkan); simetidin. |
+| **13. Kehamilan dan menyusui** | Dipakai hanya bila perlu; dapat menyebabkan janin kecil dan bradikardia janin. Boleh pada menyusui dengan pemantauan bayi. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet 10 mg dan 40 mg (strip 10, boks 10 strip) |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung cahaya. |
+| **Peran pada penyakit ini** | Pencegahan migren; hindari pada asma. |
+
+#### Amitriptilin (*amitriptyline*)
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet salut mengandung amitriptilin HCl 10 mg atau 25 mg |
+| **2. Merek dagang (contoh)** | Tryptanol (sering sulit didapat), Amitriptyline generik |
+| **3. Klasifikasi MIMS** | Antidepresan trisiklik (TCA); juga dipakai sebagai obat nyeri neuropatik dan pencegah nyeri kepala |
+| **4. Golongan obat (*poison class*)** | Obat keras (K dalam lingkaran merah) |
+| **5. Kode ATC** | N06AA09 |
+| **6. Indikasi (penggunaan)** | Depresi; **di luar label (*off-label*) yang didukung bukti: pencegahan nyeri kepala tipe tegang kronik dan migren, nyeri neuropatik.** |
+| **7. Dosis dan cara pakai** | Mulai **10 mg malam hari**, naikkan 10 mg tiap 1–2 minggu sampai **25–75 mg** (biasanya 30–50 mg). Pada lansia mulai 10 mg. Alasannya, efek samping (kantuk, mulut kering) muncul di awal sebelum efek nyeri, sehingga mulai rendah memberi waktu tubuh beradaptasi; dosis analgesik jauh di bawah dosis antidepresi (150 mg ke atas). |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Tidak tergantung makan; **diminum 1–2 jam sebelum tidur**. Alasannya, efek mengantuknya dimanfaatkan untuk tidur dan kantuk berkurang keesokan harinya. |
+| **9. Kontraindikasi** | Infark miokard baru; aritmia atau blok jantung; pemakaian MAOI dalam 14 hari; glaukoma sudut tertutup; retensi urin berat; hipersensitivitas. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada penyakit jantung (periksa EKG bila usia >40 atau ada riwayat jantung), glaukoma sudut sempit, hipertrofi prostat dan retensi urin, epilepsi, hipertiroid, dan gangguan bipolar (dapat memicu mania). Alasannya, obat ini memblok reseptor muskarinik dan kanal ion jantung, serta menurunkan ambang kejang. Jangan berhenti mendadak karena dapat timbul gejala putus obat. Beri jumlah terbatas pada pasien dengan risiko bunuh diri karena **overdosis berbahaya**. |
+| **11. Efek samping (*adverse reactions*)** | Sangat sering: mulut kering, kantuk, konstipasi, pandangan kabur, berat badan naik. Sering: pusing saat berdiri (hipotensi ortostatik), jantung berdebar, sulit kencing, berkeringat. Jarang: aritmia (QT memanjang), kejang, sindrom serotonin bila digabung dengan obat serotonergik. |
+| **12. Interaksi obat** | MAOI dan SSRI/SNRI/tramadol (sindrom serotonin; fluoksetin dan paroksetin juga menaikkan kadar amitriptilin lewat CYP2D6); obat pemanjang QT (misal makrolida, antipsikotik); obat antikolinergik lain; depresan SSP dan alkohol (sedasi bertambah); antihipertensi (hipotensi); karbamazepin (menurunkan kadar). |
+| **13. Kehamilan dan menyusui** | Dipakai hanya bila manfaat melebihi risiko; bukti pada manusia terbatas. Masuk ASI dalam jumlah kecil. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet salut 10 mg dan 25 mg (strip 10, boks 10 strip) |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung cahaya. |
+| **Peran pada penyakit ini** | Pencegahan, terutama bila ada gangguan tidur atau TTH bersamaan. |
+
+#### Topiramat (*topiramate*)
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet salut mengandung topiramat 25 mg, 50 mg, atau 100 mg |
+| **2. Merek dagang (contoh)** | Topamax, Topiramate generik |
+| **3. Klasifikasi MIMS** | Antiepilepsi; juga pencegah migren |
+| **4. Golongan obat (*poison class*)** | Obat keras (K dalam lingkaran merah) |
+| **5. Kode ATC** | N03AX11 |
+| **6. Indikasi (penggunaan)** | Epilepsi; **pencegahan migren** (bukti kuat). |
+| **7. Dosis dan cara pakai** | Mulai 25 mg malam, naikkan 25 mg tiap minggu sampai 50–100 mg per hari (maksimal 200 mg), dibagi dua kali. Alasannya, kenaikan lambat mengurangi efek samping kognitif dan kesemutan. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Tanpa memandang makan; minum banyak air. Alasannya, obat menghambat karbonik anhidrase sehingga risiko batu ginjal naik bila kurang minum. |
+| **9. Kontraindikasi** | Hipersensitivitas; kehamilan untuk indikasi migren; wanita usia subur tanpa kontrasepsi efektif. Alasannya, topiramat teratogenik (sumbing bibir/langit-langit) dan menurunkan efek kontrasepsi hormonal dosis tinggi. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada riwayat batu ginjal, gangguan ginjal (kurangi dosis), glaukoma, dan asidosis metabolik. Awasi gangguan berpikir dan mood. Alasannya, obat memblok kanal natrium, AMPA/kainat dan menaikkan GABA sehingga mengganggu fungsi kognitif. |
+| **11. Efek samping (*adverse reactions*)** | Sangat sering: kesemutan (parestesia), kantuk, pusing, lelah, penurunan nafsu makan dan berat badan, gangguan konsentrasi dan kata-kata. Jarang: batu ginjal, glaukoma sudut tertutup akut, asidosis metabolik, depresi. |
+| **12. Interaksi obat** | Kontrasepsi hormonal (efek turun pada dosis >200 mg); fenitoin dan karbamazepin (menurunkan kadar topiramat); valproat; metformin; obat penghambat karbonik anhidrase lain. |
+| **13. Kehamilan dan menyusui** | Tidak dianjurkan; menyusui dengan hati-hati. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet salut 25 mg, 50 mg, 100 mg (strip 10, boks 3 strip) |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, kering. |
+| **Peran pada penyakit ini** | Pencegahan; hindari pada perempuan hamil atau berencana hamil. |
+
+#### Flunarizin (*flunarizine*)
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap kapsul atau tablet mengandung flunarizin 5 mg atau 10 mg |
+| **2. Merek dagang (contoh)** | Sibelium, Flunarizine generik |
+| **3. Klasifikasi MIMS** | Penghambat kanal kalsium (*calcium-channel blocker*) selektif dengan efek antihistamin; antivertigo dan pencegah migren |
+| **4. Golongan obat (*poison class*)** | Obat keras (K dalam lingkaran merah) |
+| **5. Kode ATC** | N07CA03 |
+| **6. Indikasi (penggunaan)** | Pencegahan migren, vertigo vestibular, dan gangguan peredaran darah otak tertentu. |
+| **7. Dosis dan cara pakai** | Dewasa <65 tahun 10 mg malam hari, lansia 5 mg. Hentikan bila tidak berefek dalam 2–3 bulan. Alasannya, obat ini sangat larut lemak dan menumpuk di jaringan, sehingga dosis sekali malam cukup dan efek sampingnya bergantung dosis harian. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Sesudah makan malam. Alasannya, mengurangi gangguan lambung dan memanfaatkan efek kantuknya. |
+| **9. Kontraindikasi** | Riwayat depresi; penyakit Parkinson atau gangguan ekstrapiramidal; hipersensitivitas. |
+| **10. Perhatian khusus (*special precautions*)** | Awasi gejala depresi dan gerakan abnormal (ekstrapiramidal), terutama pada lansia dan wanita. Berat badan naik. Alasannya, flunarizin juga memblok reseptor dopamin D2 dan histamin H1. |
+| **11. Efek samping (*adverse reactions*)** | Sering: kantuk, kenaikan berat badan dan nafsu makan. Penting: depresi, parkinsonisme (tremor, kaku), diskinesia. |
+| **12. Interaksi obat** | Alkohol, sedatif, dan obat tidur (kantuk bertambah); penyekat beta (hipotensi); fenitoin dan karbamazepin (menurunkan kadar flunarizin). |
+| **13. Kehamilan dan menyusui** | Tidak dianjurkan pada kehamilan dan menyusui. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Kapsul/tablet 5 mg dan 10 mg (strip 10, boks 3–10 strip) |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung cahaya. |
+| **Peran pada penyakit ini** | Pencegahan (khususnya bila ada vertigo); waspadai depresi. |
+
 ## 15. Edukasi dan non-farmakologi
 Edukasi adalah **bagian utama** pengobatan migren, karena penyakit ini kronik dan banyak dikendalikan oleh gaya hidup dan pemahaman pasien. Poin-poin dan alasannya:
 - **Jelaskan bahwa migren adalah penyakit saraf nyata dan bukan "cuma stres" atau "gila"**. Alasannya, pasien yang merasa tidak dipercaya cenderung berhenti berobat dan mengobati diri.

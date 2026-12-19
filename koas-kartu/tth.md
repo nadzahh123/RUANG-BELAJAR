@@ -349,6 +349,109 @@ R/ Amitriptyline tab 10 mg   No. XXX
 ```
 Alasannya: dimulai dosis kecil agar efek samping dan kantuk muncul pelan dan pasien terbiasa; malam hari memanfaatkan efek sedatif; naik bertahap untuk mencapai dosis efektif 25–50 mg; kontrol 4 minggu untuk menilai buku harian. Edukasi: efek penuh baru terasa 4–8 minggu, jangan berhenti mendadak, hati-hati menyetir bila mengantuk.
 
+### 14.6 Monografi obat gaya MIMS (rujukan cepat)
+Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
+
+#### Parasetamol (*paracetamol*, asetaminofen)
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet mengandung parasetamol 500 mg (sirup 120 mg/5 mL; drip 10 mg/mL) |
+| **2. Merek dagang (contoh)** | Sanmol, Panadol, Tempra, Pamol (merek dapat berubah; cek MIMS atau etiket) |
+| **3. Klasifikasi MIMS** | Analgesik non-opioid dan antipiretik (penurun demam) |
+| **4. Golongan obat (*poison class*)** | Obat bebas (lingkaran hijau) untuk sediaan 500 mg yang dijual bebas; sediaan injeksi dan kombinasi tertentu termasuk obat keras |
+| **5. Kode ATC** | N02BE01 |
+| **6. Indikasi (penggunaan)** | Nyeri ringan–sedang (nyeri kepala, nyeri gigi, nyeri otot) dan demam. |
+| **7. Dosis dan cara pakai** | Dewasa 500–1000 mg tiap 4–6 jam bila perlu, **maksimal 4 g per hari** (pada lansia, malnutrisi, atau penyakit hati dianjurkan ≤2–3 g). Anak 10–15 mg/kgBB per kali tiap 4–6 jam, maksimal 5 kali sehari. Alasannya, hati hanya dapat menetralkan metabolit beracunnya (NAPQI) selama persediaan glutation cukup, sehingga dosis harian harus dibatasi. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Boleh sebelum atau sesudah makan. Alasannya, parasetamol hampir tidak mengiritasi lambung; makanan hanya memperlambat penyerapan sedikit tanpa mengurangi jumlah obat yang terserap. |
+| **9. Kontraindikasi** | Hipersensitivitas terhadap parasetamol; gangguan hati berat. Alasannya, hati yang rusak tidak dapat menetralkan NAPQI. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada penyakit hati, alkoholisme kronik, malnutrisi, dan dehidrasi. Alasannya, ketiganya menurunkan cadangan glutation sehingga NAPQI lebih mudah merusak hati. Periksa kandungan parasetamol di obat flu atau kombinasi agar tidak terjadi dosis ganda. |
+| **11. Efek samping (*adverse reactions*)** | Jarang pada dosis terapi: ruam kulit, gangguan darah (trombositopenia, agranulositosis; sangat jarang), dan reaksi kulit berat (sindrom Stevens-Johnson; sangat jarang). Pada **dosis berlebih**: kerusakan hati akut; penawarnya N-asetilsistein. |
+| **12. Interaksi obat** | Warfarin (pemakaian rutin dosis tinggi menaikkan INR); karbamazepin, fenitoin, rifampisin (menginduksi enzim hati sehingga NAPQI naik); alkohol kronik; kolestiramin (mengurangi penyerapan). |
+| **13. Kehamilan dan menyusui** | Pilihan analgesik utama pada kehamilan dan menyusui dengan dosis terapi. Alasannya, bukti keamanannya paling banyak dibanding analgesik lain. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet 500 mg (strip 10, boks 10 strip); sirup 120 mg/5 mL (botol 60 mL); drops 100 mg/mL; infus 10 mg/mL |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung dari lembap dan cahaya. |
+| **Peran pada penyakit ini** | Pilihan pertama serangan TTH episodik dan pilihan pada kehamilan atau penyakit lambung. |
+
+#### Ibuprofen
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet salut mengandung ibuprofen 200 mg, 400 mg, atau 600 mg (sirup 100 mg/5 mL) |
+| **2. Merek dagang (contoh)** | Proris, Arfen, Bufect, Brufen (merek dapat berubah) |
+| **3. Klasifikasi MIMS** | Obat antiinflamasi nonsteroid (OAINS); analgesik, antipiretik, antiinflamasi |
+| **4. Golongan obat (*poison class*)** | Obat keras (huruf K dalam lingkaran merah) untuk sediaan 400 mg; sediaan 200 mg dalam kemasan kecil dapat obat bebas terbatas (lingkaran biru) tergantung etiket |
+| **5. Kode ATC** | M01AE01 |
+| **6. Indikasi (penggunaan)** | Nyeri ringan–sedang, nyeri kepala, nyeri haid, nyeri otot dan sendi, demam, dan peradangan seperti osteoartritis. |
+| **7. Dosis dan cara pakai** | Dewasa 200–400 mg tiap 6–8 jam bila perlu (bisa sampai 600–800 mg per kali pada nyeri berat), **maksimal 2400 mg per hari** (obat bebas: ≤1200 mg). Anak 5–10 mg/kgBB per kali tiap 6–8 jam. Alasannya, dosis lebih besar tidak menambah efek analgesik tetapi menambah risiko lambung dan ginjal. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | **Sesudah makan** atau bersama susu. Alasannya, ibuprofen menghambat COX-1 yang membuat lapisan pelindung lambung (prostaglandin), sehingga lambung kosong lebih mudah teriritasi. |
+| **9. Kontraindikasi** | Tukak peptik aktif atau perdarahan saluran cerna; alergi aspirin atau OAINS (asma, urtikaria); gagal ginjal berat; gagal jantung berat; trimester ketiga kehamilan; sebelum operasi bypass koroner. Alasannya, OAINS menutup duktus arteriosus janin pada trimester ketiga, dan memperburuk ginjal serta jantung yang bergantung prostaglandin. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada lansia, riwayat tukak lambung atau perdarahan saluran cerna, gangguan ginjal, gagal jantung, hipertensi, asma, dan dehidrasi. Alasannya, penghambatan prostaglandin mengurangi aliran darah ginjal dan melindungi lambung berkurang, serta menahan natrium dan air. Pakai dosis terendah yang efektif dan sesingkat mungkin. |
+| **11. Efek samping (*adverse reactions*)** | Sering: nyeri ulu hati, mual, diare. Jarang: tukak dan perdarahan lambung, gangguan ginjal, tekanan darah naik, edema, ruam, bronkospasme pada penderita asma sensitif aspirin. Jangka panjang: risiko kardiovaskular meningkat. |
+| **12. Interaksi obat** | Aspirin dosis rendah (ibuprofen dapat menghalangi efek antiplatelet aspirin); antikoagulan (warfarin) dan antiplatelet (risiko perdarahan); kortikosteroid (risiko tukak); ACE inhibitor, ARB, dan diuretik (risiko gangguan ginjal dan menurunnya efek antihipertensi); metotreksat dan litium (kadarnya naik); OAINS lain (jangan digabung). |
+| **13. Kehamilan dan menyusui** | Dihindari pada kehamilan, terutama trimester ketiga (menutup duktus arteriosus janin, mengurangi cairan ketuban). Boleh pada menyusui karena kadar di ASI sangat kecil. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet salut 200 mg dan 400 mg (strip 10, boks 10 strip); sirup 100 mg/5 mL (botol 60 mL) |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, kering, terlindung cahaya. |
+| **Peran pada penyakit ini** | Pilihan serangan TTH; lebih unggul daripada parasetamol 1000 mg dalam uji klinis. Batasi hari pakai agar tidak terjadi nyeri kepala akibat obat berlebihan. |
+
+#### Naproksen (*naproxen*)
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet salut mengandung naproksen 250 mg atau 500 mg (naproksen natrium 275 mg dan 550 mg) |
+| **2. Merek dagang (contoh)** | Xenifar, Alif, Naproxen generik |
+| **3. Klasifikasi MIMS** | OAINS; analgesik dan antiinflamasi kerja panjang |
+| **4. Golongan obat (*poison class*)** | Obat keras (K dalam lingkaran merah) |
+| **5. Kode ATC** | M01AE02 |
+| **6. Indikasi (penggunaan)** | Nyeri ringan–sedang, nyeri haid, nyeri kepala, osteoartritis, artritis reumatoid, gout akut. |
+| **7. Dosis dan cara pakai** | Dewasa 250–500 mg tiap 12 jam, **maksimal 1000 mg per hari** untuk nyeri akut (hari pertama boleh 1250 mg). Alasannya, waktu paruhnya panjang (12–17 jam), sehingga dosis dua kali sehari cukup dan dosis lebih sering menumpuk di tubuh. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | **Sesudah makan.** Alasannya, sama dengan OAINS lain: menjaga lambung dari efek penghambatan COX-1. |
+| **9. Kontraindikasi** | Tukak atau perdarahan saluran cerna aktif; alergi aspirin atau OAINS; gagal ginjal berat; gagal jantung berat; trimester ketiga kehamilan. |
+| **10. Perhatian khusus (*special precautions*)** | Sama dengan ibuprofen (lambung, ginjal, jantung, asma, lansia). Risiko kardiovaskularnya cenderung paling rendah di antara OAINS nonselektif. |
+| **11. Efek samping (*adverse reactions*)** | Nyeri ulu hati, mual, sakit kepala, pusing, kantuk, edema; jarang tukak dan perdarahan, gangguan ginjal, reaksi kulit. |
+| **12. Interaksi obat** | Sama dengan ibuprofen: antikoagulan, kortikosteroid, ACE inhibitor/ARB, diuretik, metotreksat, litium; probenesid menaikkan kadar naproksen. |
+| **13. Kehamilan dan menyusui** | Dihindari pada kehamilan (terutama trimester ketiga); dihindari pada menyusui bila ada alternatif karena waktu paruhnya panjang. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet salut 250 mg dan 500 mg (strip 10, boks 5–10 strip) |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, kering. |
+| **Peran pada penyakit ini** | Alternatif bila ibuprofen kurang lama kerjanya. |
+
+#### Amitriptilin (*amitriptyline*)
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet salut mengandung amitriptilin HCl 10 mg atau 25 mg |
+| **2. Merek dagang (contoh)** | Tryptanol (sering sulit didapat), Amitriptyline generik |
+| **3. Klasifikasi MIMS** | Antidepresan trisiklik (TCA); juga dipakai sebagai obat nyeri neuropatik dan pencegah nyeri kepala |
+| **4. Golongan obat (*poison class*)** | Obat keras (K dalam lingkaran merah) |
+| **5. Kode ATC** | N06AA09 |
+| **6. Indikasi (penggunaan)** | Depresi; **di luar label (*off-label*) yang didukung bukti: pencegahan nyeri kepala tipe tegang kronik dan migren, nyeri neuropatik.** |
+| **7. Dosis dan cara pakai** | Mulai **10 mg malam hari**, naikkan 10 mg tiap 1–2 minggu sampai **25–75 mg** (biasanya 30–50 mg). Pada lansia mulai 10 mg. Alasannya, efek samping (kantuk, mulut kering) muncul di awal sebelum efek nyeri, sehingga mulai rendah memberi waktu tubuh beradaptasi; dosis analgesik jauh di bawah dosis antidepresi (150 mg ke atas). |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Tidak tergantung makan; **diminum 1–2 jam sebelum tidur**. Alasannya, efek mengantuknya dimanfaatkan untuk tidur dan kantuk berkurang keesokan harinya. |
+| **9. Kontraindikasi** | Infark miokard baru; aritmia atau blok jantung; pemakaian MAOI dalam 14 hari; glaukoma sudut tertutup; retensi urin berat; hipersensitivitas. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada penyakit jantung (periksa EKG bila usia >40 atau ada riwayat jantung), glaukoma sudut sempit, hipertrofi prostat dan retensi urin, epilepsi, hipertiroid, dan gangguan bipolar (dapat memicu mania). Alasannya, obat ini memblok reseptor muskarinik dan kanal ion jantung, serta menurunkan ambang kejang. Jangan berhenti mendadak karena dapat timbul gejala putus obat. Beri jumlah terbatas pada pasien dengan risiko bunuh diri karena **overdosis berbahaya**. |
+| **11. Efek samping (*adverse reactions*)** | Sangat sering: mulut kering, kantuk, konstipasi, pandangan kabur, berat badan naik. Sering: pusing saat berdiri (hipotensi ortostatik), jantung berdebar, sulit kencing, berkeringat. Jarang: aritmia (QT memanjang), kejang, sindrom serotonin bila digabung dengan obat serotonergik. |
+| **12. Interaksi obat** | MAOI dan SSRI/SNRI/tramadol (sindrom serotonin; fluoksetin dan paroksetin juga menaikkan kadar amitriptilin lewat CYP2D6); obat pemanjang QT (misal makrolida, antipsikotik); obat antikolinergik lain; depresan SSP dan alkohol (sedasi bertambah); antihipertensi (hipotensi); karbamazepin (menurunkan kadar). |
+| **13. Kehamilan dan menyusui** | Dipakai hanya bila manfaat melebihi risiko; bukti pada manusia terbatas. Masuk ASI dalam jumlah kecil. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet salut 10 mg dan 25 mg (strip 10, boks 10 strip) |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung cahaya. |
+| **Peran pada penyakit ini** | Pilihan pertama pencegahan TTH kronik atau episodik sering. |
+
+#### Mirtazapin (*mirtazapine*)
+| Bagian | Isi |
+|---|---|
+| **1. Nama generik dan kandungan** | Tiap tablet salut mengandung mirtazapin 15 mg atau 30 mg |
+| **2. Merek dagang (contoh)** | Remeron, Zispin (merek dapat berubah) |
+| **3. Klasifikasi MIMS** | Antidepresan (NaSSA, antidepresan serotonergik dan noradrenergik spesifik) |
+| **4. Golongan obat (*poison class*)** | Obat keras (K dalam lingkaran merah) |
+| **5. Kode ATC** | N06AX11 |
+| **6. Indikasi (penggunaan)** | Depresi; di luar label: alternatif pencegahan nyeri kepala tipe tegang kronik terutama bila ada insomnia dan penurunan nafsu makan. |
+| **7. Dosis dan cara pakai** | 15 mg malam, naikkan bertahap sampai 30 mg (maksimal 45 mg). Alasannya, kantuk lebih kuat pada dosis rendah (efek H1 dominan) dan berkurang pada dosis lebih tinggi. |
+| **8. Sebelum atau sesudah makan (*pre/post-prandial*)** | Tidak tergantung makan; diminum malam sebelum tidur. |
+| **9. Kontraindikasi** | Pemakaian MAOI dalam 14 hari; hipersensitivitas. |
+| **10. Perhatian khusus (*special precautions*)** | Hati-hati pada gangguan hati dan ginjal, epilepsi, glaukoma, retensi urin, dan riwayat kelainan darah. Awasi berat badan karena nafsu makan naik. Hentikan dan periksa darah bila demam, sakit tenggorokan atau infeksi yang tidak jelas (agranulositosis; jarang). Alasannya, obat ini menekan sumsum tulang pada orang yang rentan. |
+| **11. Efek samping (*adverse reactions*)** | Sangat sering: kantuk, nafsu makan dan berat badan naik, mulut kering. Jarang: edema, hiponatremia, peningkatan enzim hati, kejang, sindrom serotonin. |
+| **12. Interaksi obat** | MAOI; obat serotonergik lain (tramadol, triptan, SSRI); depresan SSP dan alkohol; karbamazepin dan fenitoin (menurunkan kadar mirtazapin); simetidin (menaikkan kadar). |
+| **13. Kehamilan dan menyusui** | Dipakai hanya bila benar-benar perlu; masuk ASI dalam jumlah kecil. |
+| **14. Sediaan dan kemasan (*presentation and packing*)** | Tablet salut 15 mg dan 30 mg (strip 10, boks 3 strip) |
+| **15. Penyimpanan** | Suhu ruang di bawah 30 °C, kering. |
+| **Peran pada penyakit ini** | Alternatif pencegahan bila amitriptilin tidak cocok. |
+
 ## 15. Edukasi dan terapi non-farmakologis
 ### 15.1 Yang dikatakan kepada pasien
 - **"Ini nyeri kepala jinak yang sangat umum, bukan tumor atau stroke."** Alasannya, kecemasan akan penyakit berat adalah alasan utama pasien datang, dan menenangkan dengan dasar (pemeriksaan normal) menurunkan stres yang ikut memperberat nyeri.
