@@ -1,130 +1,430 @@
 title: Nyeri kepala tipe tegang (Tension-type headache)
 stase: Neuro
-ref: PPK FKTP KMK 1186/2022; Konsensus PERDOSSI Nyeri Kepala; ICHD-3 (2018). Dosis perlu dicek ke PPK dan konsulen.
+ref: PPK FKTP KMK HK.01.07/MENKES/1186/2022; Konsensus Nasional PERDOSSI Penatalaksanaan Nyeri Kepala; ICHD-3 (International Classification of Headache Disorders, edisi ke-3, 2018); Rohkamm, Color Atlas of Neurology (Thieme 2004), hlm. 182–183 (halaman PDF 191–192); Crash Course Neurology 4th ed., bab Headache (halaman PDF 66–69); Greenberg, Clinical Neurology 5th ed., bab Headache and Facial Pain; Adams and Victor 8th ed., bab nyeri kepala; Gray's Anatomy of the Human Body (1918), Gambar 385; Onan D dkk., J Headache Pain 2023;24:92; Do TP dkk., J Headache Pain 2018;19:84; GBD 2016 Headache Collaborators, Lancet Neurol 2018;17:954; Edvinsson JCA dkk., J Headache Pain 2020;21:65. Bagian molekuler sebagian berasal dari percobaan hewan dan manusia dengan bukti terbatas, dan sudah kutandai sebagai dugaan. Dosis perlu dicek ke PPK dan konsulen sebelum dipakai pada pasien.
 
 ## 1. Definisi dan epidemiologi
-**Nyeri kepala tipe tegang (NKTT, tension-type headache)** adalah nyeri kepala primer yang terasa **menekan atau mengikat**, di **kedua sisi**, ringan sampai sedang, **tidak memburuk dengan aktivitas**, dan **tanpa mual hebat**. Ini nyeri kepala paling sering di dunia.
-- Prevalensi seumur hidup sekitar 30–78%.
-- Perempuan sedikit lebih banyak. Puncak umur 30–39 tahun.
-- Bentuk **kronik** (≥15 hari per bulan) sekitar 2–3% populasi.
+### 1.1 Apa itu nyeri kepala tipe tegang
+**Nyeri kepala tipe tegang** (*tension-type headache*, **TTH**) adalah nyeri kepala **primer** yang terasa seperti **tekanan atau ikatan yang mengencang** di **kedua sisi** kepala, dengan intensitas **ringan sampai sedang**, dan **tidak bertambah berat** oleh aktivitas fisik sehari-hari. Kata **primer** berarti nyeri kepalanya adalah penyakitnya sendiri, bukan tanda penyakit lain, sehingga pemeriksaan fisik dan pemeriksaan gambar otak biasanya normal dan diagnosisnya ditegakkan dari **cerita pasien**. Pasien sering menggambarkannya "seperti diikat tali," "seperti memakai helm yang sempit," atau "kepala berat dan kencang." Alasan sifatnya menekan dan bukan berdenyut adalah **sumbernya bukan denyut pembuluh darah yang sensitif seperti pada migren**, melainkan sinyal nyeri tumpul yang stabil dari otot dan jaringan di sekitar tengkorak (bagian 5).
 
-## 2. Fisiologi normal
-Rasa nyeri di kepala berasal dari otot dan fasia (selaput otot) kepala dan leher, kulit kepala, pembuluh darah, dan selaput otak. Sinyalnya lewat **saraf trigeminus** (wajah dan kepala depan) dan **saraf servikal atas C1–C3** (belakang kepala dan leher), lalu bertemu di **nukleus trigeminoservikal** di batang otak, dilanjutkan ke talamus dan korteks. Otak punya sistem **modulasi nyeri turun** (jalur dari otak ke sumsum tulang belakang yang meredam sinyal nyeri, memakai serotonin dan endorfin). Ambang nyeri yang normal membuat otot yang tegang sebentar tidak terasa sakit.
+TTH adalah **kebalikan migren** dalam banyak hal, dan perbandingan ini yang paling sering dipakai untuk membedakannya: migren **berdenyut, satu sisi, sedang–berat, memburuk dengan aktivitas, disertai mual dan fotofobia/fonofobia**; TTH **menekan, dua sisi, ringan–sedang, tidak memburuk dengan aktivitas, tanpa mual**. Alasan pembeda ini bekerja adalah keduanya melibatkan jalur nyeri yang sama (sistem trigeminal), tetapi pada migren sistem itu **diaktifkan hebat dan berdenyut** disertai batang otak dan talamus, sedangkan pada TTH aktivasinya **lebih ringan dan lebih bersifat otot**.
 
-## 3. Etiologi
-Tidak ada satu penyebab. Dipicu oleh stres psikologis, postur buruk, kelelahan, kurang tidur, kecemasan, depresi, dan ketegangan otot leher.
+### 1.2 Pembagian menurut frekuensi (ICHD-3)
+Pembagian ini penting karena menentukan pengobatan, dan alasannya mengikuti mekanismenya: makin sering nyeri kepala, makin besar kemungkinan **sensitisasi sentral** sudah terbentuk (bagian 5.4), sehingga makin perlu terapi pencegahan.
+
+| Jenis | Frekuensi |
+| --- | --- |
+| **Episodik jarang** | Kurang dari 1 hari per bulan (<12 hari per tahun) |
+| **Episodik sering** | 1–14 hari per bulan selama >3 bulan (12–179 hari per tahun) |
+| **Kronik** | ≥15 hari per bulan selama >3 bulan (≥180 hari per tahun) |
+
+Setiap bentuk dibagi lagi menjadi **dengan** atau **tanpa nyeri tekan perikranial** (nyeri tekan pada otot di sekitar tengkorak saat diraba). Pembagian ini dipakai karena nyeri tekan otot menunjukkan adanya komponen otot dan sensitisasi, yang memengaruhi pilihan terapi non-obat seperti fisioterapi.
+
+### 1.3 Seberapa sering
+TTH adalah **nyeri kepala primer yang paling sering di dunia**. Studi beban penyakit global (GBD 2016) memperkirakan sekitar **1,9 miliar** orang mengalaminya, jauh lebih banyak daripada migren (sekitar 1 miliar). Angka tepatnya bervariasi antarstudi, jadi anggap sebagai gambaran besar. Prevalensinya **memuncak pada umur 30–40 tahun** dan **lebih tinggi pada perempuan** (sekitar 1,2–1,4 kali), walaupun perbedaannya jauh lebih kecil daripada migren. Alasan puncak di umur produktif adalah **tuntutan kerja, stres, dan kurang tidur**, yang menjadi pemicu utama.
+
+![Prevalensi migren dan TTH menurut umur dan jenis kelamin](koas-img/pmc-gbd-prevalence.jpg)
+*Gambar: Prevalensi global menurut umur dan jenis kelamin pada tahun 2016. A, migren (puncak sekitar umur 35–40 tahun; perempuan, garis biru, jauh lebih tinggi daripada laki-laki, garis merah). B, nyeri kepala tipe tegang (puncak pada umur yang sama, tetapi selisih antara perempuan dan laki-laki jauh lebih kecil). Sumber: GBD 2016 Headache Collaborators. Lancet Neurol 2018;17:954–976. doi: 10.1016/S1474-4422(18)30322-3 (CC BY; PMC6191530).*
+
+Walaupun sangat sering, kebanyakan pasien TTH episodik **tidak pernah ke dokter** karena nyerinya ringan dan reda dengan obat bebas. Pasien yang datang ke dokter biasanya yang **sering atau kronik**, atau yang cemas ada penyakit berat, jadi tugas dokter umum adalah **menyingkirkan penyebab sekunder dan menenangkan pasien dengan alasan yang jelas**.
+
+## 2. Anatomi dan fisiologi normal: otot kepala-leher dan jalur nyerinya
+### 2.1 Otot di sekitar tengkorak (otot perikranial)
+Pada TTH, nyeri dikaitkan dengan **otot perikranial**, yaitu otot-otot yang menempel di tengkorak, wajah, dan leher. Kenali kelompoknya:
+- **Otot wajah dan dahi:** frontalis (dahi), temporalis (pelipis, mengunyah), dan masseter (pipi, mengunyah). Otot pengunyah dipersarafi **cabang mandibula nervus trigeminus (V3)**.
+- **Otot belakang kepala dan leher atas:** otot suboksipital dan splenius kapitis, yang dipersarafi **akar saraf servikal atas (C1–C3)**.
+- **Otot leher dan bahu:** sternokleidomastoideus (SCM) dan trapezius, yang dipersarafi **nervus aksesorius (saraf kranial XI)** dan akar servikal C2–C4.
+
+![Otot-otot leher](koas-img/wc-neck-muscles.jpg)
+*Gambar: Otot-otot leher tampak samping: sternokleidomastoideus (di tengah, berjalan dari prosesus mastoideus ke sternum dan klavikula), splenius (di belakang), levator skapula, skalenus, dan trapezius (di belakang bawah). Otot-otot ini menempel di dasar tengkorak dan sering terasa tegang pada TTH. Sumber: Gray H. Anatomy of the Human Body, 1918, Gambar 385 (domain publik, Wikimedia Commons).*
+
+Otot-otot ini menahan kepala yang beratnya sekitar 4–5 kilogram tegak di atas leher. Alasannya, karena kepala berada di depan titik tumpu leher, otot belakang leher harus **terus berkontraksi ringan sepanjang hari** untuk menahan kepala agar tidak jatuh ke depan. Bila postur buruk (menunduk lama ke layar atau ponsel), kontraksi ini bertambah dan terjadi **terus-menerus**, dan itulah salah satu pencetus TTH.
+
+### 2.2 Dari otot ke otak: jalur nyeri
+Otot punya ujung saraf penerima nyeri (**nosiseptor**) berupa serabut Aδ dan C (lihat bagian 2.2 kartu Migren). Ujung saraf ini menanggapi zat kimia yang dilepas jaringan: **ion H⁺ (asam)**, **ATP**, **K⁺**, **bradikinin**, **prostaglandin**, dan **serotonin**. Zat-zat ini menempel pada protein di membran ujung saraf: **kanal ASIC3** (*acid-sensing ion channel*, peka asam, penting karena otot yang bekerja lama dan kurang oksigen menghasilkan laktat dan H⁺), **reseptor P2X3** (peka ATP), **TRPV1** (peka panas dan asam), dan reseptor bradikinin. Bila aktif, kanal-kanal ini membuka dan Na⁺ serta Ca²⁺ masuk, menghasilkan potensial aksi yang naik menuju sistem saraf pusat.
+
+Sinyal dari otot kepala dan leher masuk ke **kompleks trigeminoservikal** (nukleus kaudalis trigeminal dan tanduk dorsal C1–C3 di batang otak bawah dan sumsum tulang belakang atas), **tempat sinyal dari wajah, kepala, dan leher bertemu pada neuron yang sama**. Alasannya, konvergensi ini adalah sebab nyeri leher terasa di kepala dan sebaliknya, dan itulah sebabnya **nyeri otot leher dapat dirasakan sebagai nyeri kepala**. Dari kompleks ini sinyal naik ke talamus, korteks, dan struktur limbik, sementara **sistem penghambat turun** (dari PAG dan medula rostral ventromedial, memakai serotonin dan noradrenalin) menekan transmisi di tingkat kompleks ini.
+
+![Jalur nyeri migren dan TTH](koas-img/pmc-tth-vs-migraine-pathways.jpg)
+*Gambar: Jalur nosiseptif pada migren (kiri) dan nyeri kepala tipe tegang (kanan). Pada kedua penyakit sinyal dari perifer naik lewat ganglion trigeminal dan nukleus spinalis trigeminal atau ganglion akar dorsal C1–C2 ke talamus (nukleus ventral posteromedial) dan korteks somatosensorik. Pada migren sumber utamanya nosiseptor di duramater dan pembuluh (hijau di selaput otak); pada TTH sumbernya nosiseptor otot dan jaringan perikranial. Sumber: Onan D dkk. J Headache Pain 2023;24:92. doi: 10.1186/s10194-023-01614-0 (CC BY; PMC10360340).*
+
+## 3. Etiologi dan pencetus
+Penyebab dasar TTH **belum diketahui pasti**, tetapi pencetusnya sangat dikenal. Setiap pencetus ditulis bersama alasannya.
+- **Stres psikologis dan kecemasan.** Alasannya, stres menaikkan ketegangan otot (otot rahang, bahu, dan leher mengencang tanpa disadari) dan juga menurunkan efektivitas sistem penghambat nyeri turun.
+- **Postur buruk dan kerja lama di depan layar atau ponsel** (leher menunduk). Alasannya, otot leher dan bahu berkontraksi terus-menerus melawan gravitasi (lihat 2.1), yang menimbulkan penumpukan asam laktat dan kelelahan otot.
+- **Kurang tidur atau tidur yang tidak teratur.** Alasannya, tidur memulihkan otot dan menyetel ulang sistem nyeri; kurang tidur menurunkan ambang nyeri.
+- **Melewatkan makan, dehidrasi, dan kafein (konsumsi berlebihan atau mendadak berhenti).** Alasannya, gula darah rendah dan dehidrasi menurunkan ambang nyeri, dan pembuluh serta reseptor adenosin bereaksi pada kafein.
+- **Gangguan penglihatan yang belum terkoreksi** (miopia, astigmatisme, presbiopia), terutama pada penderita yang menyipitkan mata. Alasannya, mengerutkan dahi dan menyipitkan mata membuat otot frontalis dan temporalis berkontraksi terus-menerus.
+- **Gangguan sendi temporomandibular dan bruksisme** (menggertakkan gigi), serta mengunyah berlebihan. Alasannya, otot pengunyah (masseter, temporalis) yang tegang menyalurkan nyeri ke pelipis dan kepala.
+- **Depresi dan gangguan cemas.** Alasannya, jalur serotonin dan noradrenalin yang mengatur suasana hati juga mengatur penghambatan nyeri, sehingga gangguan suasana hati menurunkan ambang nyeri.
+- **Obat nyeri yang terlalu sering.** Alasannya, menyebabkan nyeri kepala akibat penggunaan obat berlebihan (bagian 16).
+- **Penyakit lain yang memicu:** henti napas saat tidur (nyeri kepala pagi hari), hipotiroid, dan nyeri leher akibat degenerasi tulang belakang leher.
 
 ## 4. Faktor risiko
-Stres, kecemasan, depresi, kurang tidur, postur tubuh buruk (bekerja di depan komputer, membungkuk, "text neck": leher menunduk lama), bruxism (kebiasaan menggertakkan gigi), melewatkan makan, dehidrasi, dan penggunaan analgesik berlebihan (memperberat dan membuatnya kronik).
+### 4.1 Faktor yang membuat TTH lebih mudah muncul
+**Faktor risiko** (*risk factor*) adalah kondisi yang membuat seseorang lebih mungkin sakit, tanpa berarti pasti sakit. Pada TTH faktor risiko penting karena hampir semua orang pernah mengalaminya, sehingga pertanyaan klinisnya adalah siapa yang **sering** dan **menjadi kronik**.
+- **Perempuan.** Alasannya, TTH lebih sering pada perempuan, tetapi selisihnya kecil (sekitar 1,2 sampai 1,5 kali; lihat Gambar 1 di bagian 1.3), jauh lebih kecil daripada migren. Dugaannya, hormon seks tidak menjadi pemicu utama TTH sebagaimana pada migren, sehingga selisih jenis kelamin tidak besar.
+- **Stres psikologis dan beban kerja.** Alasannya, stres menaikkan aktivitas saraf simpatis dan kontraksi otot leher-bahu tanpa disadari, serta menurunkan ambang nyeri di sistem saraf pusat.
+- **Gangguan cemas dan depresi.** Alasannya, jalur serotonin dan noradrenalin yang mengatur suasana hati juga mengatur penghambatan nyeri turun (bagian 5), sehingga bila jalur ini lemah nyeri ringan pun terasa kuat.
+- **Tidur kurang atau tidak teratur.** Alasannya, tidur memulihkan sistem penghambat nyeri, sehingga kurang tidur membuat sensitivitas nyeri naik keesokan harinya.
+- **Posisi tubuh yang buruk dan duduk lama.** Alasannya, kepala yang maju ke depan membuat otot leher belakang bekerja terus untuk menahan kepala yang berat (kepala dewasa sekitar 4–5 kg), sehingga otot lelah dan nyeri.
+- **Gangguan sendi rahang (TMD) dan bruksisme.** Alasannya, otot pengunyah dan otot leher saling berhubungan secara saraf dan fungsi, sehingga ketegangan rahang menyebar ke pelipis dan leher.
+- **Riwayat keluarga.** Alasannya, bentuk **kronik** menunjukkan kecenderungan keluarga yang lebih jelas daripada bentuk episodik, tetapi gen spesifiknya belum ditemukan, jadi ini masih dugaan.
 
-## 5. Patofisiologi
-1. **Episodik:** ketegangan otot perikranial (otot sekitar tengkorak) dan nyeri tekan otot memicu aktivasi **nosiseptor perifer** (ujung saraf pendeteksi nyeri).
-2. Bila rangsang berulang dan lama, sinyal terus-menerus masuk ke batang otak, dan neuron nyeri di nukleus trigeminoservikal menjadi lebih peka (**sensitisasi sentral**: sistem saraf pusat jadi mudah merasa nyeri).
-3. Sistem **modulasi nyeri turun** melemah, sehingga rangsang ringan pun terasa sakit.
-4. Akibatnya nyeri kronik: otot dan kulit kepala terasa nyeri tekan (**alodinia**: rasa nyeri akibat rangsang yang biasanya tidak nyeri), dan penderita jadi lebih sensitif terhadap stres.
-5. Berbeda dari migren, sistem trigeminovaskular dan CGRP tidak sebesar peranannya, sehingga tidak ada denyut, mual hebat, atau fotofobia berat.
+### 4.2 Faktor yang membuat TTH menjadi kronik
+**Kronifikasi** (*chronification*) adalah perubahan dari TTH episodik menjadi kronik (≥15 hari per bulan). Faktor-faktornya dipetakan karena beberapa di antaranya bisa diubah.
+- **Frekuensi awal yang sudah tinggi.** Alasannya, makin sering nyeri datang, makin sering sistem saraf pusat disensitisasi (bagian 5.3), sehingga ambang nyeri makin turun.
+- **Penggunaan obat nyeri berlebihan.** Alasannya, obat yang dipakai terlalu sering mengubah sistem penghambat nyeri sehingga nyeri kepala menjadi lebih sering (bagian 16).
+- **Gangguan tidur dan henti napas saat tidur (*sleep apnea*).** Alasannya, tidur yang terganggu dan kadar oksigen yang turun saat tidur melemahkan penghambatan nyeri dan memicu nyeri kepala pagi hari.
+- **Obesitas.** Alasannya, obesitas berhubungan dengan peradangan tingkat rendah dan gangguan tidur, yang keduanya menurunkan ambang nyeri (dugaan, bukti dari penelitian kohort).
+- **Kafein berlebihan atau sering melewatkan makan.** Alasannya, kafein yang naik turun menyebabkan nyeri kepala putus kafein, yang tampil mirip TTH.
+- **Depresi dan cemas yang tidak diobati.** Alasannya, jalur penghambat nyeri yang lemah tidak pulih selama gangguan mood belum diobati.
+- **Kurang olahraga.** Alasannya, olahraga aerobik menaikkan pelepasan endorfin dan memperbaiki tidur, sehingga kurang olahraga menghilangkan perlindungan ini.
 
-![Jalur nyeri migren (kiri) dan nyeri kepala tipe te](koas-img/PMC10360340-Fig1.jpg)
-*Gambar: Jalur nyeri migren (kiri) dan nyeri kepala tipe tegang (kanan). Pada nyeri kepala tipe tegang nosiseptor yang terlibat berada di otot perikranial dan kulit, bukan di duramater. Sumber: J Headache Pain. 2023 Jul 21;24(1):92. doi: 10.1186/s10194-023-01614-0 (CC BY; PMC10360340, PubMed Central).*
+## 5. Patofisiologi: dari otot yang tegang sampai otak yang sensitif
+### 5.1 Gambaran besar
+Patofisiologi TTH belum diketahui sempurna. Model yang paling diterima adalah bahwa **TTH episodik** terutama berasal dari **perifer** (otot dan jaringan perikranial yang peka), sedangkan **TTH kronik** terutama berasal dari **sentral** (sistem saraf pusat yang menjadi terlalu sensitif). Alasan pembagian ini adalah dua temuan: pada TTH episodik, penekanan otot memicu nyeri dan analgesik biasa menolong; pada TTH kronik, nyeri tetap ada walaupun otot tidak tegang, dan analgesik biasa tidak menolong.
 
-![Model bottom-up: peningkatan transmisi nosiseptif ](koas-img/PMC6134706-Fig1.jpg)
-*Gambar: Model bottom-up: peningkatan transmisi nosiseptif perifer dari titik pemicu miofasial (trigger point) membuat sistem saraf pusat sensitif sehingga ambang nyeri menurun. Sumber: J Headache Pain. 2018 Sep 10;19(1):84. doi: 10.1186/s10194-018-0913-8 (CC BY; PMC6134706, PubMed Central).*
+![Model sensitisasi bottom-up dan top-down pada TTH](koas-img/pmc-tth-bottomup-topdown.jpg)
+*Gambar: Dua model TTH. Pada model bottom-up (dari bawah), nosiseptor perifer otot dan jaringan perikranial yang terus terangsang menyebabkan sensitisasi sentral. Pada model top-down (dari atas), sistem saraf pusat yang sudah sensitif (misalnya karena stres atau gangguan mood) melemahkan penghambatan nyeri turun sehingga rangsang perifer ringan terasa nyeri. Sumber: Do TP dkk. J Headache Pain 2018;19:84. doi: 10.1186/s10194-018-0913-8 (CC BY; PMC6134706).*
 
-## 6. Klasifikasi (ICHD-3)
-- **Episodik jarang:** <1 hari per bulan.
-- **Episodik sering:** 1–14 hari per bulan.
-- **Kronik:** ≥15 hari per bulan lebih dari 3 bulan.
-Masing-masing bisa disertai atau tanpa nyeri tekan otot perikranial.
+### 5.2 Mekanisme perifer: nosiseptor otot menjadi peka
+**Nosiseptor** (*nociceptor*) adalah ujung saraf sensorik yang mendeteksi rangsang yang berpotensi merusak dan mengirimnya sebagai sinyal nyeri. Di otot perikranial, nosiseptor ini adalah ujung bebas serabut tipe **Aδ** (tipis, bermielin, cepat) dan **C** (tanpa mielin, lambat), yang berasal dari saraf trigeminal dan saraf C1–C3.
+1. Otot yang berkontraksi lama (stres, postur, bruksisme) menekan pembuluh kecil di dalamnya. Alasannya, otot yang terus berkontraksi menjepit pembuluhnya sendiri, sehingga aliran darah dan oksigen turun (iskemia relatif).
+2. Sel otot yang kurang oksigen memakai metabolisme anaerob. Alasannya, tanpa oksigen sel hanya bisa menghasilkan energi lewat glikolisis, sehingga laktat dan ion hidrogen (H⁺) menumpuk dan pH jaringan turun (asidosis).
+3. Sel otot dan sel radang melepas zat nyeri: **ion kalium (K⁺)**, **ATP**, **bradikinin**, **prostaglandin E2 (PGE2)**, **serotonin (5-HT)** dan **substansi P**. Alasannya, sel yang kekurangan energi bocor, sehingga isi selnya (K⁺, ATP) keluar, sedangkan kerusakan ringan mengaktifkan enzim yang menghasilkan bradikinin dan PGE2.
+4. Zat-zat ini mengikat **reseptor dan kanal ion** di ujung nosiseptor: **ASIC3** (*acid-sensing ion channel 3*, kanal yang membuka oleh asam dan sangat peka pada otot), **P2X3** (reseptor ATP), **TRPV1** (kanal yang membuka oleh panas dan asam) serta reseptor bradikinin **B2**. Alasannya, setiap zat punya reseptor spesifik, sehingga campuran zat ini memberi sinyal yang kuat dari banyak jalur.
+5. Kanal-kanal itu adalah kanal kation, sehingga ketika terbuka, **Na⁺ dan Ca²⁺ masuk** dan membran ujung saraf terdepolarisasi. Alasannya, ion positif yang masuk menaikkan potensial membran sampai ambang, sehingga **potensial aksi** timbul.
+6. Zat seperti PGE2 dan bradikinin juga menambahkan **fosfat** pada kanal (lewat protein kinase A dan C). Alasannya, kanal yang terfosforilasi lebih mudah terbuka, sehingga ambang nosiseptor turun. Inilah **sensitisasi perifer** (*peripheral sensitization*), yaitu rangsangan ringan yang tadinya tidak nyeri sekarang terasa nyeri.
+7. Sinyal naik lewat serabut ke **nukleus kaudalis trigeminal** dan **tanduk dorsal C1–C3**. Alasannya, di sinilah serabut dari otot kepala, leher, dan dura bertemu pada neuron yang sama (**konvergensi**, bagian 2.2), sehingga otak mengira nyerinya berasal dari seluruh kepala.
+
+Bukti penunjang: pada pasien TTH, otot perikranial **lebih nyeri ditekan** (*pericranial tenderness*), dan kadar sebagian zat nyeri di otot dilaporkan lebih tinggi. Namun pada banyak studi, aktivitas listrik otot (EMG) hanya sedikit naik, sehingga "otot tegang" sebagai satu-satunya penyebab tidak didukung. Alasannya, ini menunjukkan bahwa yang berubah bukan sekadar kontraksi otot, tetapi **kepekaan** sistem nyeri. Karena itu istilah lama "nyeri kepala kontraksi otot" ditinggalkan.
+
+### 5.3 Mekanisme sentral: sensitisasi dan melemahnya penghambatan
+**Sensitisasi sentral** (*central sensitization*) adalah keadaan ketika neuron nyeri di sumsum tulang belakang dan otak menjadi **terlalu mudah teraktivasi** sehingga rangsang ringan terasa nyeri (**alodinia**, nyeri oleh rangsang yang tidak nyeri) atau rangsang nyeri terasa lebih nyeri (**hiperalgesia**).
+1. Rangsangan nosiseptor yang berulang melepas **glutamat** dan **substansi P** di tanduk dorsal. Alasannya, ini adalah neurotransmiter yang dipakai serabut nyeri untuk mengirim sinyal ke neuron berikutnya.
+2. Glutamat mengikat reseptor **AMPA** (cepat) dan **NMDA** (lambat, tersumbat oleh Mg²⁺ pada keadaan istirahat). Alasannya, bila depolarisasi berulang cukup kuat, Mg²⁺ terlepas dari kanal NMDA, sehingga **Ca²⁺ masuk** ke neuron.
+3. Ca²⁺ yang masuk mengaktifkan enzim (kinase dan **nitrat oksida sintase**, NOS). Alasannya, Ca²⁺ adalah pembawa pesan kedua yang mengubah fungsi sel, sehingga neuron membuat lebih banyak reseptor dan kanal di membran dan menjadi lebih mudah dirangsang (mirip pembelajaran sinaps yang disebut **potensiasi jangka panjang**).
+4. **Nitrat oksida (NO)** yang dibentuk berdifusi ke neuron lain dan menaikkan **cGMP** (siklik guanosin monofosfat). Alasannya, NO adalah gas yang tidak butuh reseptor di permukaan, sehingga ia menyebar dan menyensitisasi neuron di sekitarnya. Pada percobaan manusia, pemberian donor NO (gliseril trinitrat) memicu nyeri kepala yang lebih kuat dan lebih lama pada penderita TTH kronik daripada orang sehat, yang mendukung peran NO.
+5. Di sisi lain, **penghambatan nyeri turun** (*descending pain inhibition*) melemah. Jalur ini berasal dari **substansia grisea periakuaduktus** (PAG) di otak tengah dan **rostral ventromedial medulla** (RVM) di batang otak, lalu turun ke tanduk dorsal dan melepas **serotonin dan noradrenalin** yang menekan neuron nyeri. Alasannya, tubuh punya rem alami terhadap nyeri, dan bila rem ini lemah (stres kronik, depresi, kurang tidur), sinyal nyeri tidak diredam.
+6. Pada pasien TTH kronik, ditemukan **ambang nyeri yang rendah di seluruh tubuh** (bukan hanya kepala) dan **refleks penghambatan nosiseptif yang melemah**. Alasannya, ini menunjukkan kelainan sentral yang luas, bukan masalah lokal di otot kepala.
+7. Dengan sensitisasi sentral, **nyeri tetap ada walau rangsang perifer tidak ada**. Alasannya, otak sudah "menurunkan ambang alarm"-nya, sehingga sinyal normal dari otot ditafsirkan sebagai nyeri. Ini sebabnya TTH kronik tidak membaik dengan analgesik biasa dan butuh obat yang mengubah sistem sentral (amitriptilin, bagian 13–14).
+
+### 5.4 CGRP dan peran jalur migren pada TTH
+Pada migren, **CGRP** (*calcitonin gene-related peptide*) adalah mediator kunci. Pada TTH peran CGRP **lebih kecil dan masih diperdebatkan**: kadar CGRP tidak konsisten naik, dan pemberian CGRP pada penderita TTH kronik memicu nyeri kepala pada sebagian orang. Alasannya, ini menyiratkan jalur yang tumpang tindih dengan migren pada TTH kronik (dugaan), yang menjelaskan mengapa sebagian pasien TTH kronik berespons terhadap obat migren, dan mengapa pasien sering punya **kedua penyakit**. Obat anti-CGRP belum disetujui untuk TTH.
+
+### 5.5 Genetik
+Studi keluarga menunjukkan TTH **kronik** punya komponen genetik, tetapi tidak ada gen tunggal yang jelas, tidak seperti migren hemiplegik familial (gen CACNA1A, ATP1A2, SCN1A). Alasannya, TTH adalah penyakit **poligenik** (banyak gen kecil) ditambah lingkungan, sehingga satu gen tidak menjelaskan penyakitnya. Karena itu tidak ada pemeriksaan genetik untuk TTH.
+
+## 6. Klasifikasi
+### 6.1 Menurut ICHD-3
+- **TTH episodik jarang** (*infrequent episodic*): kurang dari 1 hari per bulan. Alasannya, ini sering tidak membuat pasien datang berobat, sehingga tidak butuh pengobatan pencegahan.
+- **TTH episodik sering** (*frequent episodic*): 1–14 hari per bulan lebih dari 3 bulan. Alasannya, frekuensi ini mulai mengganggu dan merupakan titik pertimbangan profilaksis.
+- **TTH kronik** (*chronic*): ≥15 hari per bulan lebih dari 3 bulan. Alasannya, pada frekuensi ini sensitisasi sentral dominan sehingga pengobatannya berbeda.
+- **Kemungkinan TTH** (*probable TTH*): memenuhi semua kriteria kecuali satu. Alasannya, ini memberi tempat untuk kasus yang hampir memenuhi kriteria tanpa memaksa diagnosis.
+- Masing-masing dibagi lagi **dengan atau tanpa nyeri tekan perikranial** (*pericranial tenderness*). Alasannya, nyeri tekan menunjukkan komponen otot perifer yang lebih besar dan berhubungan dengan sensitisasi.
+
+### 6.2 Klasifikasi praktis di FKTP
+Pembagian praktis untuk dokter umum: **(1) TTH episodik** (obat saat serangan + edukasi), **(2) TTH kronik** (profilaksis + terapi non-farmakologis + evaluasi obat berlebih), dan **(3) curiga sekunder** (ada tanda bahaya, harus dirujuk). Alasannya, keputusan terapi di layanan primer lebih bergantung pada frekuensi dan ada tidaknya tanda bahaya daripada pada subtipe ICHD yang rinci.
 
 ## 7. Manifestasi klinis
-- Nyeri **menekan seperti diikat tali atau dijepit**, **dua sisi**, intensitas **ringan–sedang**, berlangsung 30 menit sampai 7 hari.
-- **Tidak berdenyut**, tidak memburuk saat aktivitas fisik rutin.
-- Boleh ada **fotofobia atau fonofobia** (salah satu saja), tetapi **tidak ada mual atau muntah** (pada kronik boleh mual ringan).
-- Nyeri tekan otot leher dan bahu, leher kaku.
+### 7.1 Gejala khas
+![Tension-type headache: pencetus dan penjalaran nyeri](koas-img/ca-tension-headache.jpg)
+*Gambar: Nyeri kepala tipe tegang. Kiri, pencetus yang umum (stres, postur, kelelahan mata). Kanan, pola nyeri yang menjalar dari leher dan bahu ke seluruh kepala. Sumber: Rohkamm R. Color Atlas of Neurology, Thieme 2004, hlm. 183 (halaman PDF 192).*
+
+Menurut ICHD-3, ciri khas TTH adalah:
+- **Kualitas menekan atau mengikat**, **tidak berdenyut**. Alasannya, nyeri otot dan kulit kepala bersifat tumpul dan terus-menerus, sedangkan denyutan pada migren berasal dari pembuluh darah dan saraf yang berdenyut mengikuti nadi.
+- **Lokasi kedua sisi** (bilateral), sering seperti pita yang melingkari kepala (*band-like*) atau dari tengkuk ke dahi. Alasannya, otot yang tegang dan jalur nyeri yang melebar (konvergensi) mengenai kedua sisi, sedangkan migren sering sesisi.
+- **Intensitas ringan sampai sedang.** Alasannya, pasien masih bisa bekerja walau terganggu, karena TTH tidak melibatkan peradangan saraf yang hebat seperti migren.
+- **Tidak bertambah berat oleh aktivitas fisik rutin** (berjalan, naik tangga). Alasannya, aktivitas menaikkan aliran darah otak dan tekanan di dalam kepala sedikit, yang memperburuk nyeri migren (karena pembuluh dan saraf sudah sensitif), tetapi tidak memengaruhi nyeri otot.
+- **Tidak ada mual atau muntah.** Alasannya, pusat mual di batang otak tidak terlibat. Pada TTH kronik boleh ada mual ringan, tetapi bukan muntah.
+- **Paling banyak satu dari fotofobia atau fonofobia** (takut cahaya atau suara). Alasannya, bila keduanya ada, polanya lebih menunjuk ke migren.
+- **Durasi 30 menit sampai 7 hari** (episodik). Pada kronik, nyeri bisa terus-menerus. Alasannya, TTH tidak berhenti dengan cepat karena rangsang nyeri otot dan sensitivitas sentral berlangsung lama.
+
+### 7.2 Gejala yang menyertai
+- **Leher dan bahu kaku**, **nyeri tekan di otot** pelipis, tengkuk, atau bahu. Alasannya, otot-otot ini adalah sumber nyeri perifer (bagian 5.2).
+- **Sulit berkonsentrasi dan mudah lelah.** Alasannya, nyeri kronik dan tidur yang buruk menguras sumber daya perhatian.
+- **Gangguan tidur dan suasana hati.** Alasannya, sistem yang sama mengatur nyeri, tidur, dan mood (bagian 5.3).
+
+### 7.3 Perbedaan dengan migren secara singkat
+| Ciri | TTH | Migren |
+|---|---|---|
+| Kualitas | Menekan, mengikat | Berdenyut |
+| Sisi | Kedua sisi | Sering satu sisi |
+| Intensitas | Ringan–sedang | Sedang–berat |
+| Aktivitas | Tidak memperburuk | Memperburuk |
+| Mual atau muntah | Tidak ada | Sering |
+| Foto/fonofobia | Maksimal satu | Biasanya keduanya |
+| Aura | Tidak ada | Bisa ada |
 
 ## 8. Anamnesis
-- Lokasi (seluruh kepala, dahi, belakang kepala), sifat (menekan, diikat), intensitas, durasi, frekuensi (berapa hari per bulan).
-- Pencetus: stres, tidur, postur, kerja layar, makan.
-- Gejala penyerta: mual, muntah, aura, fotofobia (membedakan dari migren).
-- Pemakaian obat nyeri dan seberapa sering.
-- Riwayat cemas, depresi, tidur, pekerjaan, gigi (bruxism), mata (gangguan refraksi, mata lelah).
-- **Red flag (SNNOOP10):** nyeri thunderclap, demam, kaku kuduk, defisit neurologis, nyeri progresif, umur >50 tahun baru muncul, nyeri bangun tidur dengan muntah, keganasan atau HIV, trauma.
+### 8.1 Pertanyaan yang harus ditanyakan
+Anamnesis adalah **alat diagnostik utama** pada TTH. Alasannya, tidak ada tes darah atau gambar yang membuktikan TTH, sehingga ceritanya yang menegakkan diagnosis dan mengesampingkan penyakit berbahaya.
+1. **Karakter nyeri**: "Seperti apa nyerinya, ditekan atau berdenyut?" Alasannya, membedakan TTH dari migren.
+2. **Lokasi**: "Satu sisi atau kedua sisi? Mulai dari mana?" Alasannya, bilateral mendukung TTH; satu sisi tetap di sisi yang sama mengarah ke penyebab sekunder atau cluster.
+3. **Intensitas** dan **dampak aktivitas**: "Masih bisa bekerja? Bertambah bila berjalan atau naik tangga?" Alasannya, ini kriteria ICHD-3.
+4. **Gejala penyerta**: mual, muntah, silau, bising, aura. Alasannya, menyingkirkan migren.
+5. **Awitan dan pola waktu**: "Sejak kapan? Berapa hari per bulan? Muncul pagi atau sore?" Alasannya, menentukan episodik atau kronik, dan pola pagi hari dengan muntah menunjuk ke tekanan intrakranial tinggi.
+6. **Pencetus dan pereda**: stres, kurang tidur, duduk lama, melewatkan makan, kafein. Alasannya, ini menjadi dasar edukasi pencegahan.
+7. **Pola penggunaan obat**: nama obat, dosis, **berapa hari per bulan**. Alasannya, untuk mendeteksi nyeri kepala akibat obat berlebihan (MOH).
+8. **Tidur, mood, beban pikiran**: "Sulit tidur? Sedih? Cemas?" Alasannya, depresi dan cemas memperberat dan mengubah pengobatan.
+9. **Postur dan kebiasaan kerja**, **bruksisme**, **mengunyah**. Alasannya, mengidentifikasi faktor yang dapat diubah.
+10. **Riwayat keluarga** migren atau TTH. Alasannya, membantu membedakan dan menilai risiko.
+11. **Pengaruh terhadap hidup**: sekolah, kerja, hubungan. Alasannya, menentukan keparahan dan kebutuhan intervensi.
+
+### 8.2 Tanda bahaya (*red flags*) dengan SNNOOP10
+**Tanda bahaya** adalah temuan yang menunjukkan nyeri kepala **sekunder** (akibat penyakit lain) sehingga butuh pemeriksaan lanjutan. Singkatannya **SNNOOP10**:
+- **S**ystemic symptoms (demam, penurunan berat badan, ruam). Alasannya, menunjukkan infeksi, tumor, atau vaskulitis.
+- **N**eoplasm (riwayat kanker). Alasannya, metastasis otak.
+- **N**eurologic deficit (kelumpuhan, gangguan bicara, penglihatan ganda, penurunan kesadaran). Alasannya, ada lesi di otak.
+- **O**nset **s**udden (tiba-tiba, "terburuk seumur hidup", mencapai puncak dalam 1 menit). Alasannya, perdarahan subaraknoid (pecah aneurisma).
+- **O**lder (awitan baru setelah umur 50). Alasannya, arteritis sel raksasa, tumor, dan penyakit serebrovaskular lebih sering.
+- **P**attern change (pola berubah, makin sering, makin berat). Alasannya, menunjukkan proses yang berkembang.
+- **P**ositional (berubah dengan posisi). Alasannya, bertambah saat berbaring menunjukkan tekanan intrakranial tinggi, bertambah saat berdiri menunjukkan kebocoran cairan serebrospinal.
+- **P**recipitated by Valsalva (batuk, mengejan, bersin). Alasannya, menaikkan tekanan intrakranial, sehingga lesi desak ruang atau kelainan fossa posterior menjadi bergejala.
+- **P**apilledema (edema papil). Alasannya, tanda tekanan intrakranial tinggi.
+- **P**regnancy atau pascapersalinan. Alasannya, risiko preeklampsia, trombosis vena serebral, dan stroke.
+- **P**ainful eye with autonomic features. Alasannya, glaukoma sudut tertutup akut, cluster, atau diseksi karotis.
+- **P**ost-traumatic. Alasannya, hematoma subdural atau epidural.
+- **P**athology of immune system (HIV, imunosupresi). Alasannya, infeksi oportunistik seperti toksoplasmosis dan kriptokokus.
+- **P**ainkiller overuse. Alasannya, nyeri kepala akibat obat berlebihan.
 
 ## 9. Pemeriksaan fisik
-- Tanda vital, terutama tekanan darah.
-- **Palpasi otot** perikranial, trapezius, sternokleidomastoideus, suboksipital (nyeri tekan menunjang diagnosis).
-- **Neurologis lengkap** normal, termasuk **funduskopi** (tanpa papiledema).
-- Periksa mata (ketajaman), gigi dan sendi temporomandibular (rahang), serta leher.
+### 9.1 Tujuan
+Pemeriksaan fisik pada TTH bertujuan **mengonfirmasi nyeri tekan otot** dan **menyingkirkan penyebab sekunder**. Alasannya, TTH adalah diagnosis kriteria, sehingga pemeriksaan harus membuktikan bahwa tidak ada tanda penyakit lain.
+### 9.2 Langkah
+1. **Tanda vital**: tekanan darah, suhu, nadi. Alasannya, demam menunjukkan infeksi, dan tekanan darah yang sangat tinggi dapat menyebabkan nyeri kepala (hipertensi ringan tidak menyebabkan nyeri kepala).
+2. **Palpasi otot perikranial**: frontalis, temporalis, masseter, pterigoid, sternokleidomastoideus, splenius, trapezius, dan insersi di dasar tengkorak. Tekan dengan gerakan melingkar kecil dengan jari kedua dan ketiga. Alasannya, nyeri tekan di otot ini adalah temuan paling konsisten pada TTH (bagian 5.2).
+3. **Gerak leher dan postur**: fleksi, ekstensi, rotasi, apakah kepala maju. Alasannya, mencari kelainan servikal dan postur yang menjadi pencetus.
+4. **Sendi temporomandibular** (TMJ): bukaan mulut, klik, nyeri. Alasannya, TMD adalah pencetus dan tiruan TTH.
+5. **Mata**: visus dan fundoskopi. Alasannya, kelainan refraksi menyebabkan nyeri kepala ringan, dan edema papil adalah tanda bahaya.
+6. **Pemeriksaan neurologis lengkap**: kesadaran, saraf kranial, motorik, sensorik, refleks, serebelum, tanda rangsang meningeal. Alasannya, pada TTH hasilnya **normal**, sehingga kelainan sekecil apa pun membuka kemungkinan sekunder.
+7. **Hidung dan sinus, telinga, gigi.** Alasannya, menyingkirkan sinusitis, otitis, dan masalah gigi yang tidak jarang disangka TTH.
+8. **Pemeriksaan arteri temporalis** pada pasien >50 tahun. Alasannya, arteri yang nyeri dan tebal menunjukkan arteritis sel raksasa yang bisa membutakan.
+
+![Jalur nyeri trigeminal](koas-img/pmc-trigeminal-system.jpg)
+*Gambar: A, peta sensasi wajah menurut lokasi akhir serabut trigeminal di batang otak. B, tiga cabang nervus trigeminus: V1 (oftalmik), V2 (maksila), V3 (mandibula), dengan ganglion trigeminal tempat badan sel neuron sensorik berkumpul. Dari sinilah sinyal nyeri otot dan wajah naik ke batang otak, bertemu dengan sinyal selaput otak. Sumber: Edvinsson JCA dkk. J Headache Pain 2020;21:65. doi: 10.1186/s10194-020-01134-1 (CC BY; PMC7275328).*
 
 ## 10. Pemeriksaan penunjang
-- Pada kasus tipikal dengan pemeriksaan normal, **tidak perlu** penunjang.
-- Pencitraan (CT atau MRI) bila ada red flag.
-- Laboratorium sesuai dugaan (laju endap darah untuk arteritis temporalis pada >50 tahun).
-- Buku harian nyeri kepala.
+### 10.1 Prinsip
+Pada TTH tanpa tanda bahaya, **tidak ada pemeriksaan penunjang yang diperlukan**. Alasannya, TTH adalah diagnosis klinis, dan pemeriksaan gambar pada pasien tanpa tanda bahaya hampir selalu normal sehingga hanya menambah biaya, radiasi, dan kecemasan, serta bisa menemukan kelainan kebetulan yang tidak berhubungan.
+### 10.2 Yang boleh dilakukan di FKTP
+- **Buku harian nyeri kepala** (*headache diary*): catat tanggal, durasi, intensitas (skala 0–10), obat yang diminum, dan pencetus selama 4 minggu. Alasannya, ingatan pasien tentang frekuensi dan obat sering tidak akurat, sedangkan catatan harian objektif dan menjadi dasar menghitung hari obat (bagian 16).
+- **Pemeriksaan visus** dan rujuk ke dokter mata bila perlu kacamata. Alasannya, kelainan refraksi yang tidak dikoreksi adalah penyebab nyeri kepala yang mudah diperbaiki.
+- **Skrining mood**: PHQ-9 (depresi) dan GAD-7 (cemas). Alasannya, gangguan ini adalah faktor kronifikasi yang bisa diobati (bagian 4.2).
+- **Tekanan darah** berulang. Alasannya, memastikan nyeri kepala bukan akibat hipertensi berat.
+- **Gula darah, darah lengkap, LED/CRP, TSH** hanya bila dicurigai penyebab sistemik. Alasannya, anemia, hipoglikemia, hipotiroid, dan vaskulitis dapat memicu nyeri kepala, tetapi tidak perlu diperiksa rutin.
+### 10.3 Indikasi pencitraan (CT/MRI kepala)
+- Ada **tanda bahaya** (SNNOOP10, bagian 8.2) atau **kelainan neurologis**. Alasannya, ini adalah pasien yang risiko penyakit strukturalnya cukup tinggi.
+- **Nyeri kepala baru setelah umur 50.** Alasannya, tumor, stroke, dan arteritis lebih sering.
+- **Perubahan pola** yang jelas atau tidak membaik dengan terapi adekuat. Alasannya, menunjukkan proses lain.
+- **CT** dipilih untuk darurat (perdarahan, trauma). **MRI** lebih sensitif untuk tumor, fossa posterior, dan trombosis vena. **Pungsi lumbal** bila dicurigai meningitis atau perdarahan subaraknoid dengan CT normal. Alasannya, setiap pemeriksaan melihat hal yang berbeda.
 
 ## 11. Diagnosis dan diagnosis banding
-**Kriteria NKTT episodik (ICHD-3):** (A) ≥10 episode; (B) 30 menit–7 hari; (C) minimal dua dari: dua sisi, menekan atau mengikat, ringan–sedang, tidak memburuk dengan aktivitas; (D) tidak ada mual atau muntah, dan tidak lebih dari satu dari fotofobia atau fonofobia; (E) bukan penyakit lain.
+### 11.1 Kriteria diagnosis ICHD-3 untuk TTH episodik sering
+Diagnosis ditegakkan bila:
+- **A.** Minimal 10 episode nyeri kepala dengan rata-rata 1–14 hari per bulan selama >3 bulan (≥12 dan <180 hari per tahun). Alasannya, jumlah minimal ini menjamin pola berulang yang stabil, bukan kejadian tunggal.
+- **B.** Berlangsung 30 menit sampai 7 hari.
+- **C.** Minimal dua dari: lokasi bilateral, kualitas menekan/mengikat (tidak berdenyut), intensitas ringan–sedang, tidak diperburuk aktivitas rutin. Alasannya, dua kriteria cukup karena tiap ciri tidak spesifik sendirian.
+- **D.** Keduanya: tidak ada mual atau muntah (anoreksia boleh), dan tidak lebih dari satu dari fotofobia atau fonofobia. Alasannya, mual dan muntah serta gabungan foto dan fonofobia mengarah ke migren.
+- **E.** Tidak lebih baik dijelaskan diagnosis ICHD-3 lain. Alasannya, memastikan sekunder dan penyakit lain sudah dipikirkan.
 
-DD: **migren** (berdenyut, satu sisi, mual, memburuk dengan aktivitas), **nyeri kepala klaster** (nyeri hebat satu mata), **nyeri kepala sekunder** (tumor, meningitis, glaukoma, sinusitis, hipertensi berat, nyeri servikogenik, kelainan refraksi), **nyeri kepala akibat obat berlebihan**, **arteritis temporalis**.
+Untuk **TTH kronik**, frekuensi ≥15 hari per bulan (≥180 hari per tahun) selama >3 bulan, dengan mual ringan boleh ada tetapi bukan muntah, serta tidak boleh lebih dari satu dari fotofobia, fonofobia, atau mual ringan.
 
-## 12. Tatalaksana non-farmakologi
-- **Edukasi dan penenangan:** nyeri ini tidak berbahaya.
-- Manajemen stres: relaksasi napas, peregangan otot leher dan bahu, **biofeedback** (latihan mengendalikan ketegangan otot dengan umpan balik alat), terapi perilaku kognitif.
-- Perbaiki **postur** dan **ergonomi** kerja (layar sejajar mata, istirahat tiap 30–60 menit).
-- Tidur cukup 7–8 jam, makan teratur, minum cukup, olahraga ringan teratur.
-- Kompres hangat atau pijat ringan leher dan bahu; fisioterapi.
-- Batasi kafein dan hindari merokok.
+### 11.2 Algoritma singkat
+1. Ada tanda bahaya? **Ya** → penyebab sekunder harus dicari; rujuk. **Tidak** → lanjut. Alasannya, keselamatan didahulukan karena penyakit sekunder bisa fatal.
+2. Memenuhi kriteria TTH? **Ya** → hitung hari per bulan dan hari minum obat → tentukan episodik atau kronik dan cek MOH. **Tidak** → pikirkan migren, cluster, atau lainnya.
 
-## 13. Tatalaksana farmakologi
-**Serangan akut** (episodik):
-- **Parasetamol** 500–1000 mg, atau **NSAID** (ibuprofen 400 mg, naproksen 500 mg, asam asetilsalisilat 500–1000 mg). Obat pilihan pertama.
-- **Maksimal 2 hari per minggu** (hindari >10–15 hari per bulan) supaya tidak terjadi nyeri kepala akibat obat berlebihan.
-- Opioid dan obat kombinasi dengan kafein atau butalbital **dihindari**.
-- Triptan **tidak** efektif pada NKTT murni.
+### 11.3 Diagnosis banding
+| Penyakit | Beda dengan TTH |
+|---|---|
+| **Migren** | Berdenyut, sesisi, sedang–berat, diperburuk aktivitas, mual/muntah, foto/fonofobia, kadang aura. Bisa dua-duanya ada pada pasien yang sama. |
+| **Nyeri kepala klaster** (*cluster headache*) | Nyeri sangat berat di sekitar mata sesisi, 15–180 menit, dengan mata berair, hidung tersumbat, gelisah. TTH ringan–sedang dan tidak ada tanda otonom. |
+| **Nyeri kepala akibat obat berlebihan (MOH)** | Nyeri kepala ≥15 hari per bulan pada pasien yang memakai obat nyeri berlebihan >3 bulan. Membaik setelah obat dihentikan. |
+| **Nyeri kepala servikogenik** | Berasal dari leher, sesisi, dipicu gerak leher, rentang gerak menurun. |
+| **Sinusitis** | Nyeri wajah/dahi, hidung tersumbat, ingus purulen, demam, nyeri bertambah menunduk. |
+| **Gangguan sendi temporomandibular** | Nyeri di pipi/pelipis saat mengunyah, bunyi klik, bukaan mulut terbatas. |
+| **Tumor otak atau tekanan intrakranial tinggi** | Progresif, memburuk pagi hari atau saat Valsalva, muntah, edema papil, defisit neurologis. |
+| **Arteritis sel raksasa** | Umur >50, nyeri temporal, klaudikasio rahang, gangguan penglihatan, LED tinggi. |
+| **Glaukoma sudut tertutup akut** | Mata merah nyeri, pandangan kabur, halo, mual, pupil lebar. |
+| **Henti napas saat tidur** | Nyeri kepala pagi, mendengkur, mengantuk siang, obesitas. |
+| **Hipertensi berat** | Nyeri kepala hanya bila TD sangat tinggi; TD ringan tidak menyebabkan nyeri kepala. |
+| **Depresi** | Nyeri kepala hanyalah salah satu gejala somatik; mood rendah dan anhedonia menonjol. |
+| **Meningitis atau perdarahan subaraknoid** | Mendadak/berat, demam, kaku kuduk, penurunan kesadaran. |
 
-**Profilaksis** (NKTT kronik atau episodik sering yang mengganggu): **amitriptilin** 10–25 mg malam hari, naikkan bertahap sampai 30–75 mg (pilihan utama); alternatif mirtazapin atau venlafaksin. Evaluasi 4–8 minggu. Tambahkan terapi non-obat. Relaksan otot (tizanidin) bukan lini pertama.
+## 12. Tatalaksana akut
+### 12.1 Tujuan dan prinsip
+Tujuan pengobatan serangan adalah **meredakan nyeri dalam 1–2 jam** tanpa memicu nyeri kepala akibat obat. Alasannya, obat yang dipakai terlalu sering justru membuat nyeri kepala lebih sering (bagian 16), sehingga pengobatan harus **cepat, sederhana, dan dibatasi**. Prinsipnya **pakai obat sederhana dahulu, dosis cukup, minum saat nyeri mulai**, karena obat bekerja lebih baik sebelum sensitisasi sentral berkembang.
+
+### 12.2 Obat pilihan
+1. **Parasetamol** 500–1000 mg per oral, bila perlu, maksimal 4 g per hari. Alasannya, ini aman, murah, dan terbukti lebih baik daripada plasebo pada TTH, walau efek analgesiknya lebih kecil daripada OAINS.
+2. **Ibuprofen** 200–400 mg (sampai 800 mg bila perlu, maksimal 2400 mg per hari) per oral, sesudah makan. Alasannya, ibuprofen adalah OAINS (obat antiinflamasi nonsteroid) yang menghambat enzim siklooksigenase (COX) sehingga prostaglandin E2 yang mensensitisasi nosiseptor berkurang (bagian 5.2). Bukti menunjukkan ibuprofen 400 mg lebih unggul daripada parasetamol 1000 mg pada TTH.
+3. **Naproksen** 250–500 mg per oral, dapat diulang sesuai kebutuhan, maksimal 1000 mg per hari. Alasannya, masa kerjanya lebih panjang (12 jam), cocok untuk nyeri yang berlangsung lama.
+4. **Aspirin** 500–1000 mg. Alasannya, mekanismenya sama (hambat COX), tetapi lebih mudah mengiritasi lambung dan tidak diberikan pada anak (risiko sindrom Reye).
+5. **Diklofenak** 50 mg bila yang lain tidak cukup. Alasannya, potensinya lebih kuat tetapi risiko kardiovaskular dan lambung lebih besar, sehingga bukan pilihan awal.
+6. **Kombinasi dengan kafein** (misal parasetamol 500 mg + kafein 65 mg) bisa sedikit lebih efektif. Alasannya, kafein memblok reseptor adenosin dan mempercepat penyerapan analgesik, tetapi kafein mempercepat terjadinya MOH dan ketergantungan, sehingga dipakai hemat.
+
+### 12.3 Yang tidak dianjurkan
+- **Opioid** (kodein, tramadol) dan **butalbital**. Alasannya, menyebabkan ketergantungan dan MOH, dan manfaatnya tidak lebih baik.
+- **Benzodiazepin dan relaksan otot** (misalnya tizanidin, eperison). Alasannya, bukti manfaat pada TTH lemah, sedangkan efek samping mengantuk dan ketergantungan nyata. Boleh dipertimbangkan jangka sangat pendek bila ada spasme leher yang jelas.
+- **Triptan.** Alasannya, triptan bekerja lewat reseptor 5-HT1B/1D yang khas migren, dan tidak efektif pada TTH murni (kecuali pada pasien yang juga migren).
+- **Dosis berlebih atau minum berhari-hari.** Alasannya, risiko MOH dan efek samping lambung, ginjal.
+
+### 12.4 Non-farmakologis saat serangan
+- **Istirahat di tempat tenang**, tarik napas dalam. Alasannya, menurunkan aktivitas simpatis dan ketegangan otot.
+- **Kompres hangat** di leher dan bahu, **pijatan** lembut, **peregangan** leher. Alasannya, panas menaikkan aliran darah dan membuang metabolit nyeri (laktat, H⁺), sehingga otot rileks.
+- **Minum air, makan teratur.** Alasannya, dehidrasi dan lapar adalah pencetus.
+- **Hindari layar lama.** Alasannya, kelelahan mata dan postur menunduk memperberat.
+
+## 13. Pencegahan dan profilaksis
+### 13.1 Siapa yang perlu profilaksis
+Pertimbangkan bila **TTH episodik sering** yang mengganggu, **TTH kronik**, atau obat akut yang tidak membantu atau menimbulkan MOH. Alasannya, profilaksis menurunkan frekuensi sehingga paparan obat akut berkurang dan risiko MOH menurun. Tujuan realistis adalah mengurangi frekuensi atau intensitas **sekitar 50%**, bukan menghilangkan sama sekali. Obat dimulai dari dosis rendah, dinaikkan perlahan, dicoba **2–3 bulan** pada dosis efektif sebelum dinilai gagal. Alasannya, efeknya butuh waktu, sehingga menilai terlalu cepat membuat obat yang sebenarnya cocok ditinggalkan.
+
+### 13.2 Amitriptilin (pilihan pertama)
+**Amitriptilin** adalah antidepresan trisiklik (TCA). Dosis: mulai **10 mg malam hari**, dinaikkan 10 mg tiap 1–2 minggu sampai **25–75 mg** (biasanya 30–50 mg), diminum **1–2 jam sebelum tidur**. Alasannya:
+- **Mekanisme**: menghambat **transporter pengambilan kembali serotonin (SERT) dan noradrenalin (NET)**, sehingga kedua neurotransmiter bertahan lebih lama di sinaps. Alasannya, ini memperkuat **penghambatan nyeri turun** (bagian 5.3), dan efek ini **tidak tergantung efek antidepresan**, sehingga dosis analgesik (10–75 mg) jauh lebih kecil dari dosis antidepresi (150 mg ke atas).
+- **Efek lain**: menghambat kanal natrium dan reseptor NMDA (dugaan), serta memblok reseptor histamin H1 dan muskarinik. Alasannya, ini membantu tidur, tetapi menyebabkan efek samping.
+- **Minum malam** karena efek sedatif dari blokade H1 membantu tidur dan mengurangi kantuk siang.
+- **Efek samping**: mulut kering, konstipasi, retensi urin, pandangan kabur (efek antikolinergik); kantuk (H1); hipotensi ortostatik (α1); penambahan berat badan; takikardia dan perpanjangan interval QT (kanal jantung). Alasannya, setiap efek berasal dari reseptor tertentu yang diblok.
+- **Hati-hati/kontraindikasi**: glaukoma sudut tertutup, hipertrofi prostat, aritmia/penyakit jantung (periksa EKG pada umur >40 atau riwayat jantung), kehamilan, epilepsi tidak terkontrol, pemakaian bersama obat serotonergik lain (risiko sindrom serotonin) dan MAOI. Alasannya, efek antikolinergik dan kardiotoksik memperberat kondisi ini.
+- **Overdosis TCA berbahaya** (aritmia, kejang). Alasannya, jendela terapi sempit, sehingga resepkan jumlah terbatas bila ada risiko bunuh diri.
+
+### 13.3 Alternatif
+- **Mirtazapin** 15–30 mg malam. Alasannya, memblok reseptor α2 presinaptik sehingga melepas lebih banyak noradrenalin dan serotonin, dan lebih ditoleransi bila amitriptilin tidak cocok.
+- **Venlafaksin** 75–150 mg (penghambat SNRI). Alasannya, menaikkan serotonin dan noradrenalin tanpa efek antikolinergik. Bukti pada TTH terbatas.
+- **Obat migren** (propranolol, topiramat, flunarizin) bila TTH kronik bersamaan dengan migren. Alasannya, jalur yang tumpang tindih (bagian 5.4).
+- **Botulinum toksin** **tidak efektif** untuk TTH. Alasannya, uji klinis tidak menunjukkan keunggulan terhadap plasebo, meski mekanismenya memblok pelepasan asetilkolin di otot.
+- **SSRI** (fluoksetin dan lainnya) **tidak efektif** untuk TTH. Alasannya, mereka hanya menghambat SERT tanpa noradrenalin, dan uji klinis tidak menunjukkan manfaat.
+
+### 13.4 Non-farmakologis (setara obat untuk kronik)
+- **Fisioterapi dan latihan leher-bahu**, perbaikan postur, ergonomi meja kerja (layar sejajar mata, punggung tersangga, istirahat 5 menit tiap 30–60 menit). Alasannya, mengurangi beban statis pada otot leher dan mengembalikan kekuatan.
+- **Olahraga aerobik teratur** (jalan cepat, berenang, bersepeda 30 menit, 3–5 kali per minggu). Alasannya, meningkatkan endorfin dan fungsi penghambat nyeri.
+- **Relaksasi** (napas diafragma, relaksasi otot progresif) dan **biofeedback EMG**. Alasannya, melatih pasien menurunkan ketegangan otot dan aktivitas simpatis; biofeedback punya bukti terbaik di antara terapi non-obat.
+- **Terapi perilaku kognitif (CBT)** dan manajemen stres. Alasannya, mengubah respons terhadap stres dan nyeri, sehingga siklus nyeri-cemas terputus.
+- **Akupunktur** (bukti sedang pada kronik) dan **pijat**. Alasannya, mengurangi nyeri tekan otot dan menurunkan hari nyeri kepala pada sebagian pasien.
+- **Higiene tidur** (jam tidur teratur 7–8 jam, hindari layar sebelum tidur) dan **makan teratur**, **batasi kafein** ≤200 mg per hari (sekitar 2 cangkir kopi). Alasannya, memperbaiki ambang nyeri dan mencegah nyeri kepala putus kafein.
 
 ## 14. Farmakologi dan penulisan resep
-| Obat | Mekanisme | Dosis | Hati-hati |
-| --- | --- | --- | --- |
-| **Parasetamol** | Menghambat prostaglandin di sistem saraf pusat | 500–1000 mg per kali, maks 4 g/hari | Hati pada overdosis |
-| **Ibuprofen** | Menghambat COX, menurunkan prostaglandin perifer | 400 mg per kali, 3 kali/hari | Lambung, ginjal, hamil |
-| **Amitriptilin** | Menghambat ambilan kembali serotonin dan noradrenalin, memperkuat modulasi nyeri turun | 10–75 mg malam | Mulut kering, mengantuk, sembelit, aritmia, hindari pada glaukoma sudut tertutup dan penyakit jantung |
+### 14.1 Tabel obat dengan mekanisme molekuler
+| Obat | Target molekuler | Efek | Efek samping penting |
+|---|---|---|---|
+| **Parasetamol** | Menghambat COX di otak (varian COX-3/peroksidase, mekanisme tepatnya belum jelas); aktivasi jalur serotonergik turun; metabolit AM404 pada TRPV1/CB1 (dugaan) | Analgesik, antipiretik, antiinflamasi lemah | Hepatotoksik pada dosis berlebih (metabolit NAPQI) |
+| **Ibuprofen/naproksen/aspirin** | Menghambat COX-1 dan COX-2 sehingga sintesis PGE2 turun; aspirin menghambat ireversibel (asetilasi serin) | Analgesik, antiinflamasi | Iritasi lambung, tukak, perdarahan, gangguan ginjal, hipertensi |
+| **Kafein** | Antagonis reseptor adenosin A1/A2A | Potensiasi analgesik | Insomnia, jantung berdebar, MOH |
+| **Amitriptilin** | Menghambat SERT dan NET; antagonis H1, M1, α1 | Penguatan penghambatan nyeri turun | Antikolinergik, sedasi, hipotensi ortostatik, aritmia |
+| **Mirtazapin** | Antagonis α2, 5-HT2, 5-HT3, H1 | Menaikkan NA dan 5-HT | Mengantuk, nafsu makan dan berat badan naik |
+| **Venlafaksin** | Menghambat SERT dan NET | Penguatan penghambatan nyeri | Mual, tekanan darah naik, gejala putus obat |
 
-**Contoh resep (laki-laki 30 tahun, NKTT episodik):**
+### 14.2 Prinsip pemilihan obat
+1. Mulai dari **parasetamol atau ibuprofen**; **alasannya**, aman dan efektif untuk sebagian besar episodik.
+2. **Batasi hari obat** (<15 hari per bulan untuk analgesik sederhana, <10 hari untuk kombinasi); alasannya, mencegah MOH.
+3. **Profilaksis** untuk episodik sering/kronik; alasannya, memutus sensitisasi sentral.
+4. Sesuaikan dengan **penyakit penyerta**: lambung → parasetamol; hipertensi → hati-hati OAINS; gangguan tidur dan nyeri leher → amitriptilin; hamil → parasetamol saja.
+
+### 14.3 Singkatan resep dalam bahasa Latin
+- **R/** (*recipe*): "ambillah". Alasannya, tanda awal setiap obat.
+- **S** (*signa*): tulisan petunjuk pemakaian pasien.
+- **p.r.n.** (*pro re nata*): bila perlu.
+- **p.c.** (*post cibum*): sesudah makan; **a.c.** (*ante cibum*): sebelum makan.
+- **d.d.** (*da/detur dividendo*): per hari; **t.d.d.** (*ter in die*, 3 kali sehari), **b.d.d.** (2 kali).
+- **h.s.** (*hora somni*): sebelum tidur. 
+- **No.** (*numero*): jumlah. **m.f.** (*misce fac*): campur. **det.**: berikan. **ʃ**: tanda tangan/paraf.
+
+### 14.4 Contoh resep 1: serangan akut
+Pasien perempuan 32 tahun, karyawan kantor, BB 55 kg, TTH episodik sering, tanpa tanda bahaya, tanpa riwayat tukak lambung.
+```
+R/ Ibuprofen tab 400 mg   No. VI
+   S p.r.n. 1 tab p.c. (maks 3 tab/hari, maks 2–3 hari berturut-turut)
+```
+Alasannya: ibuprofen 400 mg efektif pada TTH; "p.c." mengurangi iritasi lambung; "maks 3 tab/hari" menjaga dosis ≤1200 mg/hari; jumlah enam tablet cukup dua kali serangan sehingga pasien tidak menyimpan obat berlebih (pencegahan MOH). Alternatif bila ada tukak:
 ```
 R/ Paracetamol tab 500 mg  No. X
-   S 3 dd tab I p.r.n. (bila nyeri)
-   Pro: Tn. C (30 th)
+   S p.r.n. 1–2 tab (maks 4 x sehari)
 ```
-**Profilaksis (NKTT kronik):**
+### 14.5 Contoh resep 2: profilaksis TTH kronik
+Pasien laki-laki 45 tahun, TTH kronik 20 hari per bulan, sulit tidur, tidak ada penyakit jantung (EKG normal), tanpa glaukoma atau prostat besar.
 ```
-R/ Amitriptyline tab 25 mg  No. XXX
-   S 1 dd tab 1/2 h.s. (malam sebelum tidur), minggu ke-2 tab I
+R/ Amitriptyline tab 10 mg   No. XXX
+   S 1 dd tab I h.s.  (minggu 1–2)
+   lalu naik 10 mg tiap 1–2 minggu sesuai toleransi
 ```
-**h.s.** (hora somni) = sebelum tidur.
+Alasannya: dimulai dosis kecil agar efek samping dan kantuk muncul pelan dan pasien terbiasa; malam hari memanfaatkan efek sedatif; naik bertahap untuk mencapai dosis efektif 25–50 mg; kontrol 4 minggu untuk menilai buku harian. Edukasi: efek penuh baru terasa 4–8 minggu, jangan berhenti mendadak, hati-hati menyetir bila mengantuk.
 
-## 15. Edukasi
-- Penyakit ini **jinak**, tidak menandakan tumor.
-- Kenali pencetus, kelola stres, perbaiki postur dan tidur.
-- **Jangan minum obat nyeri tiap hari**, karena justru memperburuk dan membuat nyeri kronik.
-- Kembali bila pola berubah, muncul gejala baru (lemah, bicara pelo, demam), atau nyeri makin berat.
+## 15. Edukasi dan terapi non-farmakologis
+### 15.1 Yang dikatakan kepada pasien
+- **"Ini nyeri kepala jinak yang sangat umum, bukan tumor atau stroke."** Alasannya, kecemasan akan penyakit berat adalah alasan utama pasien datang, dan menenangkan dengan dasar (pemeriksaan normal) menurunkan stres yang ikut memperberat nyeri.
+- **Jelaskan lingkaran nyeri**: stres/tegang → otot tegang → nyeri → cemas → lebih tegang. Alasannya, pasien paham bahwa memutus lingkaran di titik mana pun menolong.
+- **Pakai obat sesuai aturan**, jangan lebih dari 2 hari per minggu (≈ <10–15 hari per bulan). Alasannya, mencegah MOH.
+- **Isi buku harian.** Alasannya, menilai pengobatan secara objektif.
+- **Olahraga, tidur, makan teratur, batasi kafein, kelola stres.** Alasannya, ini mengubah ambang nyeri dan sama pentingnya dengan obat.
+- **Posisi kerja**: layar sejajar mata, kursi tersangga, istirahat berkala, peregangan leher. Alasannya, mengurangi beban statis otot.
+- **Kapan kembali segera**: nyeri mendadak sangat hebat, demam dan kaku kuduk, kelemahan, bicara pelo, penglihatan ganda, kejang, atau penurunan kesadaran; nyeri berubah pola. Alasannya, ini tanda penyakit sekunder.
+
+### 15.2 Latihan sederhana yang bisa diajarkan
+1. **Peregangan leher**: miringkan kepala ke samping hingga telinga mendekati bahu, tahan 15–20 detik, 3 kali tiap sisi. Alasannya, memanjangkan otot trapezius atas dan skalenus yang memendek.
+2. **Retraksi dagu**: tarik dagu ke belakang seperti membuat "dagu ganda", tahan 5 detik, 10 kali. Alasannya, menguatkan otot fleksor leher dalam dan memperbaiki postur kepala maju.
+3. **Relaksasi napas diafragma**: tarik napas 4 hitungan lewat hidung, buang 6 hitungan lewat mulut, 5 menit. Alasannya, napas lambat menaikkan tonus vagus dan menurunkan tonus simpatis.
 
 ## 16. Komplikasi
-- Nyeri kepala akibat obat berlebihan.
-- Menjadi kronik.
-- Gangguan tidur, cemas, depresi; penurunan produktivitas.
+### 16.1 Nyeri kepala akibat penggunaan obat berlebihan (MOH)
+**MOH** (*medication-overuse headache*) adalah nyeri kepala ≥15 hari per bulan pada pasien yang sudah punya nyeri kepala primer dan memakai obat akut terlalu sering **>3 bulan**:
+- **Analgesik sederhana** (parasetamol, aspirin, OAINS) ≥15 hari per bulan.
+- **Triptan, ergot, opioid, atau analgesik kombinasi** ≥10 hari per bulan.
+Alasannya angka ini lebih rendah untuk obat kuat: obat tersebut lebih mudah mengubah sistem nyeri.
+**Mekanisme (dugaan)**: pemakaian obat terus-menerus menyensitisasi sistem trigeminal, mengurangi penghambatan nyeri turun, dan mengubah kadar serotonin dan reseptornya, sehingga ambang nyeri turun dan nyeri kepala menjadi lebih sering. Alasannya, ini terlihat pada hewan (tikus yang diberi analgesik kronik) dan pencitraan otak manusia, tetapi mekanisme persisnya belum jelas.
+**Tatalaksana**: edukasi, **hentikan obat berlebih** (langsung untuk analgesik sederhana, bertahap untuk opioid dan barbiturat), beri **profilaksis** (amitriptilin), dan boleh **terapi jembatan** (misalnya naproksen atau prednison pendek) selama 1–2 minggu. Nyeri kepala **memburuk dulu 2–10 hari** setelah obat dihentikan (nyeri kepala putus obat), lalu membaik. Alasannya, pasien perlu diberi tahu ini agar tidak berhenti terapi.
+### 16.2 Komplikasi lain
+- **TTH kronik**: nyeri harian, disabilitas, penurunan produktivitas. Alasannya, sensitisasi sentral membuat nyeri menetap.
+- **Depresi dan cemas** sebagai komplikasi dan faktor yang memperberat. Alasannya, hubungannya dua arah lewat jalur neurotransmiter bersama.
+- **Gangguan tidur dan penurunan kualitas hidup.** Alasannya, nyeri kronik mengganggu tidur yang memperburuk nyeri.
+- **Efek samping obat**: tukak lambung dan gagal ginjal (OAINS jangka panjang), ketergantungan (opioid, benzodiazepin), toksisitas hati (parasetamol berlebih).
 
-## 17. Pencegahan dan prognosis
-- Pencegahan: pengelolaan stres, ergonomi, tidur, olahraga.
-- Prognosis baik pada bentuk episodik. Bentuk kronik lebih sulit tetapi dapat dikendalikan dengan kombinasi terapi.
+## 17. Prognosis
+- **TTH episodik** memiliki prognosis **baik**; sebagian besar membaik atau tetap ringan dengan edukasi dan obat sederhana. Alasannya, mekanisme perifer dominan dan responsif pada analgesik.
+- **TTH kronik** lebih sulit, tetapi sekitar **separuh** membaik dalam beberapa tahun, dan sebagian kembali ke episodik. Alasannya, sensitisasi sentral bisa pulih seiring waktu bila faktor pemicu dikendalikan.
+- Faktor yang memperburuk prognosis: **MOH, depresi/cemas, gangguan tidur, frekuensi awal tinggi, tanpa pengobatan non-farmakologis**. Alasannya, semuanya memperkuat sensitisasi sentral.
+- **Tidak mengancam nyawa** bila diagnosis sekunder sudah disingkirkan, tetapi mengganggu kualitas hidup.
 
 ## 18. Kapan merujuk dan contoh SBAR
-**Rujuk** bila: red flag, defisit neurologis, nyeri berubah pola, tidak respons terhadap profilaksis dan terapi non-obat, komorbid psikiatri berat, atau dugaan nyeri kepala sekunder.
+### 18.1 Kriteria rujukan
+- **Ada tanda bahaya** (SNNOOP10) atau **defisit neurologis**: rujuk segera. Alasannya, FKTP tidak punya CT/MRI dan butuh dokter spesialis saraf.
+- **Nyeri kepala mendadak sangat hebat** atau disertai demam dan kaku kuduk, penurunan kesadaran: **rujuk darurat** (IGD). Alasannya, kemungkinan perdarahan subaraknoid atau meningitis yang mengancam nyawa.
+- **Nyeri kepala baru setelah 50 tahun** atau perubahan pola: rujuk. Alasannya, penyakit sekunder lebih sering pada usia ini.
+- **Tidak membaik setelah 2–3 bulan terapi adekuat** (obat dan non-farmakologis). Alasannya, mungkin diagnosis salah atau butuh obat lain.
+- **MOH berat**, pemakaian opioid atau ketergantungan, **depresi berat atau pikiran bunuh diri**: rujuk ke spesialis saraf atau psikiater. Alasannya, membutuhkan detoksifikasi bertahap atau terapi psikiatri.
+- **Nyeri kepala pada kehamilan, anak, atau penyakit imun**. Alasannya, memerlukan evaluasi dan pilihan obat khusus.
 
-**SBAR:** "S: Dok, saya dr. A, pasien 55 tahun nyeri kepala baru 2 minggu yang makin berat. B: Dahulu tidak ada nyeri kepala, tidak ada trauma, ada nyeri tekan di pelipis dan nyeri rahang saat mengunyah. A: TD 130/80, neurologis normal, laju endap darah belum diperiksa; saya curiga arteritis temporalis. R: Mohon evaluasi dan pertimbangan kortikosteroid."
+### 18.2 Contoh SBAR (telepon ke IGD atau spesialis saraf)
+**S** (*Situation*): "Selamat siang dok, saya dr. Nadia dari Puskesmas X. Saya merujuk Tn. B, 52 tahun, dengan nyeri kepala baru yang makin berat 3 minggu disertai muntah."
+**B** (*Background*): "Tidak ada riwayat nyeri kepala sebelumnya. Hipertensi terkontrol dengan amlodipin. Nyeri kepala terutama pagi hari, bertambah bila batuk, muntah tanpa mual. Parasetamol tidak membantu."
+**A** (*Assessment*): "TD 140/90, nadi 78, afebris. Kesadaran compos mentis. Pemeriksaan neurologis: ada edema papil kiri, selain itu kekuatan dan sensorik normal. Saya curiga tekanan intrakranial tinggi, kemungkinan lesi desak ruang."
+**R** (*Recommendation*): "Saya mohon evaluasi dan CT/MRI kepala. Saya sudah beri akses infus dan akan kirim bersama surat rujukan. Mohon saran bila ada hal yang perlu saya lakukan selama transportasi."
+Alasannya SBAR dipakai: urutannya yang pendek dan terstruktur memastikan penerima langsung mengerti urgensi dan data kunci tanpa harus menggali.
 
 ## 19. Kasus latihan
-Seorang karyawan 32 tahun mengeluh nyeri kepala seperti diikat di dahi dan tengkuk sejak 2 bulan, hampir tiap hari sore hari, tidak mual, aktivitas tidak terganggu. Ia minum parasetamol hampir tiap hari. Kerja 10 jam di depan komputer, tidur 5 jam. Pemeriksaan: neurologis normal, otot trapezius tegang dan nyeri tekan.
-Pertanyaan: (1) diagnosis? (2) apa faktor yang memperburuk? (3) rencana terapi lengkap?
-Jawaban garis besar: NKTT kronik, mungkin disertai nyeri kepala akibat obat berlebihan; faktor: stres, tidur kurang, postur, pemakaian analgesik harian; terapi: edukasi, hentikan atau batasi analgesik, ergonomi dan tidur, amitriptilin dosis rendah bertahap, tindak lanjut 4 minggu.
+### 19.1 Kasus
+Ny. R, 35 tahun, guru, datang dengan nyeri kepala hampir tiap hari sejak 5 bulan. Nyeri seperti ditekan di seluruh kepala dan tengkuk, skala 4/10, tidak berdenyut, tidak mual, tidak silau; masih bisa mengajar tetapi sulit konsentrasi. Memburuk saat sore setelah mengoreksi tugas dan saat kurang tidur. Ia minum parasetamol hampir tiap hari sejak 3 bulan. Tidur 5 jam, merasa cemas, sulit rileks. PF: TD 118/76, nadi 80, afebris, otot trapezius dan temporalis nyeri tekan, gerak leher terbatas ringan akibat tegang, fundus normal, neurologis normal.
+**Pertanyaan**
+1. Apa diagnosis kerja dan alasannya?
+2. Diagnosis banding apa yang harus disingkirkan dan bagaimana?
+3. Apakah perlu CT scan?
+4. Komplikasi apa yang mungkin sudah terjadi?
+5. Tatalaksana apa yang akan kamu berikan, termasuk edukasi?
+6. Kapan akan dirujuk?
+**Jawaban singkat**
+1. **TTH kronik**, mungkin dengan MOH. Alasannya: nyeri bilateral, menekan, ringan–sedang, tanpa mual/fotofobia, ≥15 hari per bulan >3 bulan, nyeri tekan perikranial, PF normal.
+2. Migren (tidak berdenyut, tanpa mual), MOH (parasetamol hampir tiap hari >3 bulan: **ya, kemungkinan MOH**), depresi/cemas, sinusitis dan masalah mata, tumor (tanpa tanda bahaya).
+3. **Tidak perlu**: tidak ada tanda bahaya dan neurologis normal.
+4. **MOH**, gangguan tidur, dan kecemasan.
+5. Hentikan parasetamol harian (jelaskan nyeri bisa memburuk 2–10 hari), mulai **amitriptilin 10 mg malam** dinaikkan bertahap, buku harian, fisioterapi/peregangan, relaksasi dan higiene tidur, skrining GAD-7 dan PHQ-9, edukasi.
+6. Rujuk bila tidak membaik 2–3 bulan, muncul tanda bahaya, atau depresi/cemas berat.
+
+### 19.2 Latihan roleplay dengan GPT
+Salin perintah ini ke GPT: *"Kamu pasien Ny. R dengan nyeri kepala tipe tegang kronik dan kemungkinan MOH. Jawab pertanyaan anamnesisku sebagai pasien (jangan sebut diagnosis). Setelah aku selesai, nilai urutan pertanyaanku, apakah aku menanyakan SNNOOP10, pola obat (hari per bulan), tidur, dan mood, lalu beri skor dan koreksi."* Alasannya, mengulang anamnesis dengan lisan melatih urutan bertanya yang akan dipakai di stase.
+
+## 20. Rujukan gambar dan bacaan di buku
+- **Rohkamm R. Color Atlas of Neurology**, Thieme 2004, hlm. 182–183 (halaman PDF 191–192): nyeri kepala tipe tegang, pencetus dan penjalaran nyeri.
+- **Crash Course Neurology**, bab Headache (halaman PDF 66–69): klasifikasi, tanda bahaya, dan tatalaksana.
+- **Greenberg, Clinical Neurology**, bab Headache and Facial Pain (halaman PDF 48–51): kriteria dan terapi.
+- **Adams and Victor's Principles of Neurology**, 8th ed., bab nyeri kepala.
+- **Gray H. Anatomy of the Human Body**, 1918, Gambar 385: otot leher.
+- Artikel jurnal sumber gambar: Do TP dkk. 2018; Onan D dkk. 2023; GBD 2016 Headache Collaborators 2018; Edvinsson JCA dkk. 2020 (semuanya akses terbuka).
