@@ -7860,7 +7860,7 @@ function koasCount(st){
 let KK_MAN = null, KK_TXT = {};
 function kkLoad(){
   if (KK_MAN !== null) return; KK_MAN = {};
-  fetch("koas-kartu/index.json").then(r => r.ok ? r.json() : []).then(j => { j.forEach(x => { KK_MAN[x.t] = x.f; }); if (view === "koas") render(); }).catch(() => {});
+  fetch("koas-kartu/index.json?v="+Date.now()).then(r => r.ok ? r.json() : []).then(j => { j.forEach(x => { KK_MAN[x.t] = x.f; }); if (view === "koas") render(); }).catch(() => {});
 }
 function kkInline(t){
   t = esc(t);
@@ -7873,7 +7873,7 @@ function kkMd(src){
     const l = L[i];
     if (/^```/.test(l)) { let b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out += '<pre class="kk-pre">'+esc(b.join("\n"))+'</pre>'; continue; }
     let m = l.match(/^!\[(.*?)\]\((.+?)\)\s*$/);
-    if (m) { out += '<figure class="kk-fig"><img src="'+esc(m[2])+'" alt="'+esc(m[1])+'" loading="lazy">'; i++; while (i < L.length && !L[i].trim()) i++; if (i < L.length && /^\*Gambar:/.test(L[i])) { out += '<figcaption>'+kkInline(L[i])+'</figcaption>'; i++; } out += '</figure>'; continue; }
+    if (m) { out += '<figure class="kk-fig"><img src="'+esc(m[2])+'" alt="'+esc(m[1])+'">'; i++; while (i < L.length && !L[i].trim()) i++; if (i < L.length && /^\*Gambar:/.test(L[i])) { out += '<figcaption>'+kkInline(L[i])+'</figcaption>'; i++; } out += '</figure>'; continue; }
     if (/^\|/.test(l) && i+1 < L.length && /^\|\s*-/.test(L[i+1])) { const rows = []; while (i < L.length && /^\|/.test(L[i])) { rows.push(L[i]); i++; }
       const cells = r => r.replace(/^\||\|\s*$/g,"").split("|").map(c => c.trim());
       out += '<div class="kk-tw"><table class="kk-t"><thead><tr>'+cells(rows[0]).map(c => '<th>'+kkInline(c)+'</th>').join("")+'</tr></thead><tbody>'+rows.slice(2).map(r => '<tr>'+cells(r).map(c => '<td>'+kkInline(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'; continue; }
@@ -7889,7 +7889,7 @@ function kkMd(src){
 }
 function vKartu(){
   const K = ui.koas, f = K.card, t = KK_TXT[f];
-  if (!t) { fetch("koas-kartu/"+f).then(r => r.text()).then(x => { KK_TXT[f] = x; if (view === "koas") render(); }).catch(() => { KK_TXT[f] = "title: Gagal memuat\n\n## 1. Gagal memuat\nCoba muat ulang."; render(); }); return '<div class="card"><p class="muted">Memuat kartu…</p></div>'; }
+  if (!t) { fetch("koas-kartu/"+f+"?v="+Date.now()).then(r => r.text()).then(x => { KK_TXT[f] = x; if (view === "koas") render(); }).catch(() => { KK_TXT[f] = "title: Gagal memuat\n\n## 1. Gagal memuat\nCoba muat ulang."; render(); }); return '<div class="card"><p class="muted">Memuat kartu…</p></div>'; }
   const title = (t.match(/^title: (.*)$/m)||[])[1]||"", stase = (t.match(/^stase: (.*)$/m)||[])[1]||"", ref = (t.match(/^ref: (.*)$/m)||[])[1]||"";
   const body = t.replace(/^(title|stase|ref): .*$/gm,"");
   const parts = body.split(/^## /m).slice(1);
