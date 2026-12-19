@@ -418,6 +418,10 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
 .wv-h1{font-size:clamp(2rem,6vw,3rem);line-height:1;margin:0;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,#E5487A,#9B5CF6 60%,#5B6CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wv-h1 span{font-size:.6em;vertical-align:.3em}
 .wv-sub{margin:0;max-width:640px;color:#4A3F73}
+.kk{font-size:.95rem;line-height:1.65}.kk p{margin:.55em 0}.kk ul,.kk ol{padding-left:1.3em;margin:.5em 0}.kk li{margin:.2em 0}
+.kk-sec summary{cursor:pointer;font-size:1.02rem}.kk-pre{background:#f4f1ff;border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;font-size:.84rem;overflow:auto}
+.kk-tw{overflow-x:auto;margin:.6em 0}.kk-t{border-collapse:collapse;font-size:.86rem;min-width:100%}.kk-t th,.kk-t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.kk-t th{background:#efeaff}
+.kk-fig{margin:12px 0;text-align:center}.kk-fig img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}.kk-fig figcaption{font-size:.78rem;color:#6b6890;text-align:left;margin-top:4px}
 .wv-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.75);overflow:hidden;max-width:420px}
 .wv-bar i{display:block;height:100%;background:linear-gradient(90deg,#FF4F8B,#9B5CF6);border-radius:99px}
 .wv-dice{background:linear-gradient(90deg,#FF4F8B,#9B5CF6);border-color:transparent}
@@ -7853,10 +7857,54 @@ function koasCount(st){
   st.s.forEach(sec => sec.g.forEach(g => g.i.forEach(it => { n++; const v = X[koasKey(st.name, it[0])]||0; if (v===3) h++; else if (v===2) k++; else if (v===1) m++; })));
   return {n:n, h:h, k:k, m:m};
 }
+let KK_MAN = null, KK_TXT = {};
+function kkLoad(){
+  if (KK_MAN !== null) return; KK_MAN = {};
+  fetch("koas-kartu/index.json").then(r => r.ok ? r.json() : []).then(j => { j.forEach(x => { KK_MAN[x.t] = x.f; }); if (view === "koas") render(); }).catch(() => {});
+}
+function kkInline(t){
+  t = esc(t);
+  t = t.replace(/\*\*\*(.+?)\*\*\*/g,"<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\w)/g,"$1<i>$2</i>").replace(/`([^`]+)`/g,"<code>$1</code>");
+  return t;
+}
+function kkMd(src){
+  const L = src.split("\n"); let out = "", i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (/^```/.test(l)) { let b = []; i++; while (i < L.length && !/^```/.test(L[i])) b.push(L[i++]); i++; out += '<pre class="kk-pre">'+esc(b.join("\n"))+'</pre>'; continue; }
+    let m = l.match(/^!\[(.*?)\]\((.+?)\)\s*$/);
+    if (m) { out += '<figure class="kk-fig"><img src="'+esc(m[2])+'" alt="'+esc(m[1])+'" loading="lazy">'; i++; while (i < L.length && !L[i].trim()) i++; if (i < L.length && /^\*Gambar:/.test(L[i])) { out += '<figcaption>'+kkInline(L[i])+'</figcaption>'; i++; } out += '</figure>'; continue; }
+    if (/^\|/.test(l) && i+1 < L.length && /^\|\s*-/.test(L[i+1])) { const rows = []; while (i < L.length && /^\|/.test(L[i])) { rows.push(L[i]); i++; }
+      const cells = r => r.replace(/^\||\|\s*$/g,"").split("|").map(c => c.trim());
+      out += '<div class="kk-tw"><table class="kk-t"><thead><tr>'+cells(rows[0]).map(c => '<th>'+kkInline(c)+'</th>').join("")+'</tr></thead><tbody>'+rows.slice(2).map(r => '<tr>'+cells(r).map(c => '<td>'+kkInline(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'; continue; }
+    if (/^- /.test(l)) { out += "<ul>"; while (i < L.length && /^- /.test(L[i])) out += "<li>"+kkInline(L[i++].slice(2))+"</li>"; out += "</ul>"; continue; }
+    if (/^\d+\. /.test(l)) { out += "<ol>"; while (i < L.length && /^\d+\. /.test(L[i])) out += "<li>"+kkInline(L[i++].replace(/^\d+\. /,""))+"</li>"; out += "</ol>"; continue; }
+    if (!l.trim()) { i++; continue; }
+    let p = []; while (i < L.length && L[i].trim() && !/^(- |\d+\. |\||```|!\[)/.test(L[i])) p.push(L[i++]); out += "<p>"+kkInline(p.join(" "))+"</p>";
+  }
+  return out;
+}
+function vKartu(){
+  const K = ui.koas, f = K.card, t = KK_TXT[f];
+  if (!t) { fetch("koas-kartu/"+f).then(r => r.text()).then(x => { KK_TXT[f] = x; if (view === "koas") render(); }).catch(() => { KK_TXT[f] = "title: Gagal memuat\n\n## 1. Gagal memuat\nCoba muat ulang."; render(); }); return '<div class="card"><p class="muted">Memuat kartu…</p></div>'; }
+  const title = (t.match(/^title: (.*)$/m)||[])[1]||"", stase = (t.match(/^stase: (.*)$/m)||[])[1]||"", ref = (t.match(/^ref: (.*)$/m)||[])[1]||"";
+  const body = t.replace(/^(title|stase|ref): .*$/gm,"");
+  const parts = body.split(/^## /m).slice(1);
+  const X = KX(), key = "kartu|"+f;
+  const sec = parts.map((p, n) => { const nl = p.indexOf("\n"), h = p.slice(0,nl).trim(), b = p.slice(nl+1); const dk = X[key+"#"+n];
+    return '<details class="card kk-sec" id="kks'+n+'"'+(n===0?" open":"")+'><summary><b>'+esc(h)+'</b>'+(dk?' <span class="chip small">✓ paham</span>':'')+'</summary><div class="kk">'+kkMd(b)+'<div class="row" style="margin-top:12px"><button class="btn tiny" data-act="koaskdone" data-k="'+esc(key+"#"+n)+'">'+(dk?"Batal tandai":"✓ Aku sudah paham bagian ini")+'</button></div></div></details>'; }).join("");
+  const nd = parts.filter((p,n) => X[key+"#"+n]).length;
+  return '<div class="row" style="justify-content:space-between;gap:10px"><button class="btn tiny" data-act="koaskback2">← Kembali ke daftar</button><span class="small muted">'+nd+' dari '+parts.length+' bagian dipahami</span></div>'+
+    '<h1 class="wv-h1" style="margin-top:10px;font-size:1.7rem">'+esc(title)+'</h1><p class="small muted">Stase: '+esc(stase)+'</p>'+
+    '<div class="wv-bar" style="margin:6px 0 12px"><i style="width:'+Math.round(nd/Math.max(parts.length,1)*100)+'%"></i></div>'+
+    '<div class="card" style="margin-bottom:10px"><p class="small" style="margin:0"><b>Cara pakai:</b> baca satu bagian, tutup, lalu coba jelaskan lagi dari ingatan. Istilah sulit diberi arti di dalam kurung tepat setelah katanya. Dosis dan alur terapi tetap perlu dicek ke pedoman dan konsulen.</p></div>'+
+    sec+'<p class="small muted" style="margin-top:14px"><b>Sumber pengecekan:</b> '+esc(ref)+'</p>';
+}
 function vKoas(){
-  koasLoad();
+  koasLoad(); kkLoad();
   if (!KOAS) return '<div class="card"><h2>Koas ⚕</h2><p class="muted">'+(koasLoading==="err" ? "Daftar belum bisa dimuat. Coba muat ulang halaman." : "Memuat daftar stase…")+'</p></div>';
   const K = ui.koas, st = K.st && KOAS.find(x => x.id === K.st);
+  if (K.card) return vKartu();
   if (!st) {
     const tot = KOAS.reduce((a,x) => { const c = koasCount(x); a.n += c.n; a.h += c.h; return a; }, {n:0,h:0});
     return '<div class="wv-hero"><div class="stack" style="gap:8px"><span class="eyebrow" style="color:#2F80ED">Persiapan koas · per stase</span>'+
@@ -7878,7 +7926,7 @@ function vKoas(){
       if (!items.length) return "";
       return '<div style="margin:10px 0 4px"><b class="small">'+esc(g.t||"Lainnya")+' <span class="muted">('+items.length+')</span></b></div>'+
         items.map(it => { const v = X[koasKey(st.name,it[0])]||0, L = KOAS_LV[v];
-          return '<div class="row" style="justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1;font-size:.92rem">'+esc(it[0])+'</span>'+
+          return '<div class="row" style="justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)"><span style="flex:1;font-size:.92rem">'+esc(it[0])+(KK_MAN&&KK_MAN[it[0]] ? ' <button class="btn tiny solid" data-act="koaskartu" data-id="'+KK_MAN[it[0]]+'">📖 Kartu</button>' : '')+'</span>'+
             '<button class="btn tiny" title="Ketuk: belum, merah, kuning, hijau" data-act="koaslv" data-k="'+esc(koasKey(st.name,it[0]))+'" style="border-color:'+L[2]+'"><i style="width:10px;height:10px;border-radius:50%;background:'+L[2]+';display:inline-block"></i> '+L[1]+'</button></div>'; }).join("");
     }).join("");
     if (!groups) return "";
@@ -7897,6 +7945,9 @@ document.addEventListener("click", e => {
   if (a === "koasopen") { K.st = el.dataset.id; K.q = ""; K.only = "all"; render(); window.scrollTo({top:0}); }
   if (a === "koasback") { K.st = null; render(); window.scrollTo({top:0}); }
   if (a === "koasonly") { K.only = el.dataset.v; render(); }
+  if (a === "koaskartu") { K.card = el.dataset.id; render(); window.scrollTo({top:0}); }
+  if (a === "koaskback2") { K.card = null; render(); }
+  if (a === "koaskdone") { const X = KX(), k = el.dataset.k; if (X[k]) delete X[k]; else X[k] = 1; save(); const y = window.scrollY; const open = [...document.querySelectorAll(".kk-sec[open]")].map(d => d.id); render(); open.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; }); window.scrollTo({top:y}); }
   if (a === "koaslv") { const X = KX(), k = el.dataset.k; X[k] = ((X[k]||0)+1) % 4; if (!X[k]) delete X[k]; save(); const y = window.scrollY; render(); window.scrollTo({top:y}); }
 });
 document.addEventListener("input", e => { if (e.target.id === "koasQ") { ui.koas.q = e.target.value; const p = e.target.selectionStart; render(); const i = $("#koasQ"); if (i) { i.focus(); try { i.setSelectionRange(p,p); } catch(_){} } } });
