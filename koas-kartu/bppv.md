@@ -107,7 +107,7 @@ Setelah partikel dikeluarkan dari kanal dan kembali ke utrikulus, ia dapat **dis
 - Pada **lansia**, gejala bisa hanya **ketidakstabilan** atau **jatuh** tanpa vertigo jelas. Alasannya, respons kompensasi dan kesadaran yang menurun.
 
 ## 8. Anamnesis
-### 8.1 Pertanyaan kunci
+### 8.1 Pertanyaan yang harus ditanyakan
 1. **"Apa yang dirasakan: berputar?"** Alasannya, memastikan vertigo sejati.
 2. **"Berapa lama satu serangan?"** (detik–menit = BPPV; jam = Ménière atau migren; hari = neuritis atau stroke). Alasannya, durasi adalah pembeda terkuat.
 3. **"Apa yang memicunya?"** (berbaring, bangun, berbalik, menengadah, menunduk). Alasannya, pemicu posisi khas BPPV.
@@ -119,7 +119,7 @@ Setelah partikel dikeluarkan dari kanal dan kembali ke utrikulus, ia dapat **dis
 9. **Obat** (antihipertensi, antikoagulan). Alasannya, hipotensi ortostatik dan perdarahan.
 10. **Dampak** (jatuh, tidak bisa bekerja). Alasannya, menentukan urgensi dan tingkat keamanan.
 
-### 8.2 Tanda yang membuat diagnosis BPPV diragukan (tanda bahaya)
+### 8.2 Tanda bahaya (*red flags*): tanda yang membuat diagnosis BPPV diragukan
 - **Nistagmus vertikal murni atau berubah arah, tanpa latensi, tidak melelahkan, tidak ada vertigo.** Alasannya, *central positional nystagmus*, misalnya lesi serebelum vermis atau fossa posterior.
 - **Sakit kepala hebat baru, diplopia, disartria, kelemahan, ataksia.**
 - **Vertigo yang terus-menerus** (bukan episodik), atau **tidak membaik** setelah manuver benar.
@@ -261,7 +261,8 @@ Karena variasinya banyak, pada FKTP cukup mengenali kanal horizontal dan **meruj
 - **Pencegahan jatuh** pada lansia (bagian 15).
 
 ## 14. Farmakologi dan penulisan resep
-### 14.1 Peran obat pada BPPV
+
+### 14.1 Obat dan cara kerjanya di tingkat molekul
 **BPPV tidak diobati dengan obat**, dan karena itu bagian farmakologi pada kartu ini ringkas. Obat hanya dipakai untuk **mual hebat** yang menghalangi manuver atau untuk penyebab penyerta. Alasannya, obat vestibular bekerja di inti vestibularis dan sel rambut, sedangkan BPPV adalah masalah mekanik partikel di kanal yang hanya diselesaikan dengan manuver.
 | Obat | Target molekuler | Kegunaan pada BPPV | Catatan |
 |---|---|---|---|
@@ -271,14 +272,33 @@ Karena variasinya banyak, pada FKTP cukup mengenali kanal horizontal dan **meruj
 | **Betahistin** | Agonis lemah H1, antagonis H3 | **Tidak dianjurkan** untuk BPPV | Bukti tidak ada; dipakai pada Ménière |
 | **Vitamin D3 dan kalsium** | Meningkatkan kalsium dan metabolisme tulang | Pencegahan kambuh bila defisiensi | Cek kadar; hindari kelebihan (hiperkalsemia) |
 
-### 14.2 Prinsip penulisan resep pada BPPV
+### 14.2 Prinsip pemilihan obat
+Prinsip pemilihan obat pada BPPV berbeda dari penyakit lain, karena **terapi utamanya adalah manuver, bukan obat**.
+1. **Manuver reposisi kanalit (Epley, Semont, atau barbecue roll) dilakukan lebih dulu.** Alasannya, penyebab BPPV adalah kristal kalsium karbonat (otokonia) yang salah tempat di kanal, dan hanya manuver yang memindahkannya.
+2. **Obat hanya untuk gejala yang mengganggu manuver**, terutama mual dan muntah: dimenhidrinat, metoklopramid, atau ondansetron, dalam jangka sangat pendek. Alasannya, mengurangi mual saat manuver tanpa menambah risiko sedasi dan jatuh.
+3. **Hindari penekan vestibular jangka panjang (diazepam, sinarizin rutin).** Alasannya, obat ini menghambat kompensasi sentral dan tidak mengobati penyebab.
+4. **Betahistin** tidak punya bukti kuat pada BPPV murni. Alasannya, ia bekerja pada aliran darah koklea dan kanal dan tidak memindahkan otokonia; dipertimbangkan hanya bila ada keluhan sisa atau penyakit Ménière bersamaan.
+
+### 14.3 Singkatan resep dalam bahasa Latin
+Resep ditulis dengan singkatan Latin supaya ringkas dan seragam di seluruh dunia. Alasannya, apoteker dan perawat dari mana pun membaca singkatan yang sama sehingga risiko salah baca berkurang. Berikut singkatan yang dipakai di kartu ini:
+- **R/** (*recipe*): "ambillah"; tanda awal setiap obat.
+- **S** (*signa*): tulis petunjuk pemakaian untuk pasien.
+- **Pro**: untuk siapa obat itu (nama, umur, berat badan).
+- **No.** (*numero*): jumlah obat, ditulis angka Romawi (contoh VI = 6, X = 10, XXX = 30).
+- **p.r.n.** (*pro re nata*): bila perlu.
+- **p.c.** (*post cibum*): sesudah makan; **a.c.** (*ante cibum*): sebelum makan.
+- **d.d.** atau **dd** (*da/detur dividendo*): per hari; **s.d.d.** atau **1 dd** = sekali sehari, **b.d.d.** atau **2 dd** = dua kali, **t.d.d.** atau **3 dd** = tiga kali, **q.d.s.** atau **4 dd** = empat kali sehari.
+- **h.s.** (*hora somni*) atau **n.** (*nocte*): sebelum tidur atau malam hari.
+- **u.c.** (*usus cognitus*): cara pakai sudah dijelaskan; **supp**: supositoria (obat dubur); **tab**: tablet; **syr**: sirup; **fl.**: botol; **cth**: sendok teh (5 mL); **gtt.**: tetes; **i.m.** = suntik otot; **i.v.** = suntik pembuluh darah.
+- **o.d.** (*oculus dexter*): mata kanan; **o.s.** (*oculus sinister*): mata kiri; **o.u.**: kedua mata.
+- **m.f.** (*misce fac*): campur; **det.** (*detur*): berikan; **iter**: ulangi.
+
+### 14.4 Contoh resep
 1. **Resep tidak menggantikan manuver.** Alasannya, pasien yang hanya diberi obat tetap sakit dan terlambat sembuh.
 2. **Antiemetik hanya bila perlu dan sebentar.** Alasannya, menghindari efek sedasi dan jatuh.
 3. **Catat sisi dan kanal yang diobati dalam rekam medis** (misalnya "BPPV kanal posterior kanan, Epley 1x, Dix-Hallpike pasca-manuver negatif"). Alasannya, memudahkan evaluasi saat kambuh.
 
-Singkatan resep: **R/** (*recipe*, ambillah), **S** (*signa*, aturan pakai), **p.r.n.** (*pro re nata*, bila perlu), **p.c.** (*post cibum*, sesudah makan), **No.** (*numero*, jumlah), **Pro** (untuk siapa).
-
-### 14.3 Contoh resep: BPPV dengan mual saat manuver
+#### Resep 1: BPPV dengan mual saat manuver
 Perempuan 62 tahun, 58 kg, BPPV kanal posterior kanan, mual hebat saat Dix-Hallpike, tanpa glaukoma atau prostat besar. Manuver Epley sudah dilakukan.
 ```
 R/ Metoclopramide tab 10 mg   No. IV
@@ -289,7 +309,7 @@ R/ Vitamin D3 tab 1000 IU     No. XXX
 ```
 Alasannya: metoklopramid diberi dalam jumlah kecil dan dua hari karena hanya untuk mual dan efek samping distonia; vitamin D diberikan bila kadar rendah untuk menurunkan kemungkinan kambuh. **Edukasi** lebih penting daripada obat.
 
-### 14.4 Monografi obat gaya MIMS (rujukan cepat)
+### 14.5 Monografi obat gaya MIMS (rujukan cepat)
 Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
 
 #### Dimenhidrinat (*dimenhydrinate*)
@@ -372,7 +392,6 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 | **15. Penyimpanan** | Suhu ruang di bawah 30 °C, kering. |
 | **Peran pada penyakit ini** | **Tidak dianjurkan** untuk BPPV; ditampilkan sebagai pembanding karena sering diresepkan keliru. |
 
-
 ## 15. Edukasi dan terapi non-farmakologis
 ### 15.1 Yang dikatakan kepada pasien
 - **"Ini penyakit jinak: ada kristal kecil di telinga dalam yang salah tempat. Bisa dibereskan dengan gerakan khusus."** Alasannya, penjelasan sederhana menghilangkan ketakutan stroke atau tumor, dan pasien yang mengerti lebih patuh pada manuver.
@@ -383,7 +402,7 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 - **Keamanan:** bangun pelan dari tidur (duduk 30 detik di tepi tempat tidur), hindari memanjat dan menyetir saat serangan, hindari menengadah lama, gunakan alas kaki dan pegangan. Alasannya, jatuh adalah komplikasi utama.
 - **Kapan segera ke IGD:** sakit kepala hebat, bicara pelo, wajah mencong, kelemahan, penglihatan ganda, tidak bisa berjalan, atau vertigo terus-menerus. Alasannya, ini bukan BPPV.
 
-### 15.2 Latihan di rumah
+### 15.2 Terapi non-farmakologis: latihan di rumah
 - **Brandt-Daroff** (bagian 12.5): 5 kali per sisi, 3 kali sehari, 2 minggu atau sampai vertigo hilang 2 hari berturut-turut. Alasannya, habituasi dan penyebaran partikel.
 - **Self-Epley** hanya setelah diajari langsung oleh dokter atau fisioterapis. Alasannya, kesalahan urutan atau arah memperburuk.
 
@@ -429,7 +448,9 @@ Tn. I, 45 tahun, vertigo setiap bangun tidur selama 2 hari. Pada Dix-Hallpike ad
 **Jawaban:** **Bukan BPPV**: nistagmus *downbeat* tanpa torsi, tanpa latensi, tidak melelahkan, ditambah tanda serebelum adalah tanda **vertigo posisional sentral** (lesi serebelum atau fossa posterior). **Rujuk segera** untuk MRI otak dan penilaian neurologis.
 
 ### 19.3 Latihan roleplay dengan GPT
-Salin ke GPT: *"Kamu pasien Ny. H dengan BPPV kanal posterior kanan. Jawab pertanyaan anamnesisku. Setelah aku selesai, minta aku menjelaskan langkah Dix-Hallpike dan Epley satu per satu (sisi kepala, sudut, durasi, apa yang diamati) dan koreksi bila ada langkah yang salah atau terbalik arah."* Alasannya, manuver adalah keterampilan prosedural yang paling mudah salah arah (kiri-kanan), sehingga menyebutkannya berulang membuatnya otomatis.
+Salin prompt berikut ke ChatGPT lalu jawab seperti di ruang praktik. Alasannya, mengulang anamnesis, pemeriksaan, dan keputusan dengan lisan melatih urutan berpikir yang akan dipakai di stase.
+
+> Kamu pasien Ny. H dengan BPPV kanal posterior kanan. Jawab pertanyaan anamnesisku. Setelah aku selesai, minta aku menjelaskan langkah Dix-Hallpike dan Epley satu per satu (sisi kepala, sudut, durasi, apa yang diamati) dan koreksi bila ada langkah yang salah atau terbalik arah.
 
 ## 20. Rujukan gambar dan bacaan di buku
 - **Rohkamm R. Color Atlas of Neurology**, Thieme 2004, hlm. 58 (halaman PDF 67): vertigo posisional.

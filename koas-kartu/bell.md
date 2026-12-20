@@ -161,7 +161,7 @@ Neurapraksia (ringan, sembuh cepat), aksonotmesis (sedang-berat, sembuh lambat, 
 Gejala memuncak hari ke-3, lalu **mulai membaik dalam 2–3 minggu** pada sebagian besar pasien, atau dalam **3 bulan** pada yang lebih berat. Sinkinesis dan air mata buaya muncul bulan ke-3–6.
 
 ## 8. Anamnesis
-### 8.1 Pertanyaan kunci
+### 8.1 Pertanyaan yang harus ditanyakan
 1. **Onset:** "Kapan mulai? Mendadak? Berapa lama sampai puncaknya?" Alasannya, Bell memuncak dalam 72 jam; onset sangat mendadak (menit) dengan gejala lain menunjuk stroke; progresif >3 minggu menunjuk tumor.
 2. **Pola:** "Satu sisi atau dua sisi? Pertama kali atau berulang? Sisi yang sama?" Alasannya, dua sisi menunjuk GBS atau Lyme; berulang menunjuk Melkersson-Rosenthal atau tumor.
 3. **Nyeri telinga, lepuh di telinga atau mulut.** Alasannya, herpes zoster oticus.
@@ -295,7 +295,8 @@ Tujuan pengobatan Bell adalah **(1) mempercepat dan menyempurnakan pemulihan sar
 - **Rekonstruksi** (reanimasi) pada kasus yang tidak pulih: operasi spesialis.
 
 ## 14. Farmakologi dan penulisan resep
-### 14.1 Tabel obat dan cara kerjanya
+
+### 14.1 Obat dan cara kerjanya di tingkat molekul
 | Obat | Target molekuler | Peran pada Bell | Hati-hati |
 |---|---|---|---|
 | **Prednison / prednisolon** | Agonis reseptor glukokortikoid (menghambat NF-κB, AP-1, COX-2, sitokin) | Terapi utama (mengurangi edema saraf) | Gula darah, tekanan darah, lambung, infeksi, mood |
@@ -305,13 +306,32 @@ Tujuan pengobatan Bell adalah **(1) mempercepat dan menyempurnakan pemulihan sar
 | **Mekobalamin** | Koenzim metionin sintase (sintesis metionin dan mielin) | Tambahan (bukti lemah) | Tidak menggantikan steroid |
 | **Parasetamol atau OAINS** | Penghambat COX | Nyeri telinga | Lambung (OAINS + steroid), ginjal |
 
-### 14.2 Mengapa dosis steroid dimulai tinggi lalu turun
+### 14.2 Prinsip pemilihan obat
+Pilihan obat pada paralisis Bell mengikuti urutan manfaat yang terbukti: **(1) steroid, (2) perlindungan mata, (3) antivirus bila berat, (4) lainnya.**
+1. **Kortikosteroid oral** dimulai **dalam 72 jam** sejak gejala. Alasannya, steroid mengurangi edema saraf di kanal tulang yang sempit sehingga iskemia berkurang, dan manfaat paling besar bila diberi dini.
+2. **Antivirus** (valasiklovir atau asiklovir) hanya **tambahan** pada kasus berat atau sindrom Ramsay Hunt. Alasannya, dugaan penyebab adalah reaktivasi virus herpes, tetapi uji klinis tidak menunjukkan manfaat antivirus tunggal, hanya tambahan kecil bersama steroid.
+3. **Perlindungan mata wajib** pada semua pasien yang mata tidak menutup rapat: air mata buatan siang hari dan salep mata malam hari. Alasannya, kornea kering tanpa kedipan bisa luka dan menyebabkan buta.
+4. **Vitamin B12 (mekobalamin)** bersifat pendukung dengan bukti lemah.
+
+#### Mengapa dosis steroid dimulai tinggi lalu turun
 Dosis tinggi di hari 1–5 menekan peradangan puncak, sedangkan penurunan bertahap selama 5 hari berikutnya mencegah **kebangkitan peradangan** dan memberi waktu sumbu **hipotalamus-hipofisis-adrenal** pulih. Alasannya, glukokortikoid eksogen menekan ACTH dan produksi kortisol, tetapi pada pemakaian <2 minggu pemulihan cepat sehingga risiko krisis adrenal kecil.
 
-### 14.3 Singkatan resep
-**R/** (*recipe*, ambillah), **S** (*signa*, aturan pakai), **p.c.** (*post cibum*, sesudah makan), **d.d.** atau **dd** (*da/detur dividendo*, per hari), **t.d.d.** (3 kali sehari), **gtt.** (*guttae*, tetes), **o.d.** (*oculus dexter*, mata kanan), **o.s.** (*oculus sinister*, mata kiri), **o.u.** (*oculus uterque*, kedua mata), **h.s.** (*hora somni*, sebelum tidur), **ung.** (*unguentum*, salep), **No.** (*numero*, jumlah), **Pro** (untuk siapa).
+### 14.3 Singkatan resep dalam bahasa Latin
+Resep ditulis dengan singkatan Latin supaya ringkas dan seragam di seluruh dunia. Alasannya, apoteker dan perawat dari mana pun membaca singkatan yang sama sehingga risiko salah baca berkurang. Berikut singkatan yang dipakai di kartu ini:
+- **R/** (*recipe*): "ambillah"; tanda awal setiap obat.
+- **S** (*signa*): tulis petunjuk pemakaian untuk pasien.
+- **Pro**: untuk siapa obat itu (nama, umur, berat badan).
+- **No.** (*numero*): jumlah obat, ditulis angka Romawi (contoh VI = 6, X = 10, XXX = 30).
+- **p.r.n.** (*pro re nata*): bila perlu.
+- **p.c.** (*post cibum*): sesudah makan; **a.c.** (*ante cibum*): sebelum makan.
+- **d.d.** atau **dd** (*da/detur dividendo*): per hari; **s.d.d.** atau **1 dd** = sekali sehari, **b.d.d.** atau **2 dd** = dua kali, **t.d.d.** atau **3 dd** = tiga kali, **q.d.s.** atau **4 dd** = empat kali sehari.
+- **h.s.** (*hora somni*) atau **n.** (*nocte*): sebelum tidur atau malam hari.
+- **u.c.** (*usus cognitus*): cara pakai sudah dijelaskan; **supp**: supositoria (obat dubur); **tab**: tablet; **syr**: sirup; **fl.**: botol; **cth**: sendok teh (5 mL); **gtt.**: tetes; **i.m.** = suntik otot; **i.v.** = suntik pembuluh darah.
+- **o.d.** (*oculus dexter*): mata kanan; **o.s.** (*oculus sinister*): mata kiri; **o.u.**: kedua mata.
+- **m.f.** (*misce fac*): campur; **det.** (*detur*): berikan; **iter**: ulangi.
 
-### 14.4 Contoh resep 1: Bell ringan hari ke-1 (tanpa komorbid)
+### 14.4 Contoh resep
+#### Resep 1: Bell ringan hari ke-1 (tanpa komorbid)
 Laki-laki 35 tahun, 68 kg, wajah kiri lumpuh sejak kemarin pagi, dahi tidak bisa berkerut, mata kiri tidak menutup, tidak ada lepuh, gula darah sewaktu 98 mg/dL.
 ```
 R/ Prednison tab 20 mg   No. XXIII
@@ -331,7 +351,7 @@ R/ Parasetamol tab 500 mg  No. X
 ```
 Tablet prednison yang paling umum di Indonesia berkekuatan 5 mg; bila hanya tersedia 5 mg, kalikan jumlah tablet empat kali (lihat resep 2). Penulisan dengan tablet 20 mg memudahkan pasien mengikuti jadwal (jumlah total 22,5 tablet dibulatkan menjadi 23). Alasannya: prednison dosis 60 mg (1 mg/kgBB maksimal 60 mg) diberikan **satu kali pagi setelah makan** untuk meniru ritme kortisol dan mengurangi insomnia; penurunan 10 mg per hari memudahkan pasien mengikuti; air mata buatan dan salep melindungi kornea selama mata tidak menutup; parasetamol untuk nyeri belakang telinga. **Edukasi** diberikan bersama resep (bagian 15). Kontrol 1–2 minggu.
 
-### 14.5 Contoh resep 2: Bell berat (House-Brackmann V) dengan diabetes
+#### Resep 2: Bell berat (House-Brackmann V) dengan diabetes
 Perempuan 55 tahun, 70 kg, DM tipe 2 dengan metformin, kelumpuhan wajah kanan total sejak 2 hari, nyeri telinga, GDS 168.
 ```
 R/ Prednison tab 5 mg   No. XC
@@ -343,7 +363,8 @@ R/ Ung. mata tube I        S h.s. o.d.
    Pro: Ny. K (55 th, 70 kg)
 ```
 Alasannya: kelumpuhan berat memberi alasan menambah **valasiklovir**; pada **diabetes**, steroid boleh tetapi **pantau gula darah** (pasien diminta cek tiap hari atau dua hari dan datang bila >250 mg/dL), metformin dilanjutkan, dan dosis insulin atau obat oral bisa perlu dinaikkan sementara.
-### 14.6 Monografi obat gaya MIMS (rujukan cepat)
+
+### 14.5 Monografi obat gaya MIMS (rujukan cepat)
 Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
 
 #### Prednison dan prednisolon (*prednisone/prednisolone*)
@@ -446,7 +467,6 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 | **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung cahaya (sensitif cahaya). |
 | **Peran pada penyakit ini** | Tambahan opsional; bukti lemah. |
 
-
 ## 15. Edukasi dan terapi non-farmakologis
 ### 15.1 Yang dikatakan kepada pasien
 - **"Ini bukan stroke. Saraf wajah Anda bengkak karena infeksi virus dan terjepit di kanal tulang kecil. Sebagian besar sembuh sempurna."** Alasannya, ketakutan stroke adalah hal pertama yang dipikirkan pasien, dan menjelaskan perbedaan (dahi ikut lumpuh, tidak ada kelemahan tubuh) menenangkan.
@@ -458,7 +478,7 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 - **"Bila gula darah tinggi (diabetes), cek gula darah selama minum steroid."**
 - **Kapan segera datang atau ke IGD:** mata merah, nyeri, atau penglihatan kabur; kelemahan tubuh, bicara pelo; sakit kepala hebat, demam tinggi, kaku kuduk; kelumpuhan memburuk setelah 3 hari atau muncul di sisi lain; tidak ada perbaikan setelah 3 minggu.
 
-### 15.2 Latihan wajah sederhana (setelah fase akut, bila tidak ada kontraindikasi)
+### 15.2 Terapi non-farmakologis: latihan wajah sederhana (setelah fase akut, bila tidak ada kontraindikasi)
 Lakukan di depan cermin, **perlahan, 10 kali tiap gerakan, tanpa memaksa**:
 1. **Angkat alis.**
 2. **Pejamkan mata pelan-pelan** (bantu dengan jari bila perlu).
@@ -513,7 +533,9 @@ Ny. N, 60 tahun, hipertensi, wajah kanan mencong mendadak 2 jam lalu, lengan kan
 **Jawaban:** **Stroke** (UMN: dahi selamat, ada defisit lain). **Bukan Bell.** Rujuk segera ke IGD (CT otak, evaluasi trombolisis); jangan beri steroid untuk Bell.
 
 ### 19.3 Latihan roleplay dengan GPT
-Salin ke GPT: *"Kamu pasien Tn. M dengan paralisis Bell. Jawab pertanyaan anamnesisku. Setelah aku selesai, minta aku menyebutkan cara membedakan Bell dari stroke, pemeriksaan wajah yang kulakukan (7 gerakan), derajat House-Brackmann, dan resep lengkap prednison tapering beserta perlindungan mata, lalu koreksi."* Alasannya, membedakan LMN dan UMN dan menulis tapering steroid dengan benar adalah dua hal yang sering salah.
+Salin prompt berikut ke ChatGPT lalu jawab seperti di ruang praktik. Alasannya, mengulang anamnesis, pemeriksaan, dan keputusan dengan lisan melatih urutan berpikir yang akan dipakai di stase.
+
+> Kamu pasien Tn. M dengan paralisis Bell. Jawab pertanyaan anamnesisku. Setelah aku selesai, minta aku menyebutkan cara membedakan Bell dari stroke, pemeriksaan wajah yang kulakukan (7 gerakan), derajat House-Brackmann, dan resep lengkap prednison tapering beserta perlindungan mata, lalu koreksi.
 
 ## 20. Rujukan gambar dan bacaan di buku
 - **Rohkamm R. Color Atlas of Neurology**, Thieme 2004, hlm. 96–98 (halaman PDF 105–107): saraf fasialis, jalur sentral dan perifer, tabel lesi saraf fasialis.

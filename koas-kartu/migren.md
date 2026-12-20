@@ -179,6 +179,8 @@ Setiap gejala punya alasannya sendiri, dan sebagian besar sudah kamu temui di pa
 Aura bisa terjadi **tanpa nyeri kepala** (*aura tanpa nyeri kepala*), terutama pada usia lanjut, dan pada sebagian pasien nyeri kepala tidak mengikuti aura.
 
 ## 8. Anamnesis
+
+### 8.1 Pertanyaan yang harus ditanyakan
 Pada migren anamnesis adalah **alat diagnosis utama**, jadi tanyakan secara terstruktur. Setiap pertanyaan punya tujuan, yang ditulis tepat setelahnya.
 
 1. **Pola waktu.** Sudah berapa lama, berapa kali per bulan, berapa jam tiap serangan, dan apakah ada **perubahan pola** belakangan. Alasannya, migren adalah penyakit **berulang dengan pola yang stabil**; nyeri kepala yang baru muncul atau berubah pola harus dicurigai penyebab lain.
@@ -189,21 +191,22 @@ Pada migren anamnesis adalah **alat diagnosis utama**, jadi tanyakan secara ters
 6. **Riwayat keluarga migren.** Alasannya, faktor genetik kuat sehingga riwayat keluarga mendukung diagnosis.
 7. **Riwayat obat.** Obat nyeri yang dipakai, **berapa hari per bulan**, serta obat lain (kontrasepsi estrogen, nitrat, vasodilator). Alasannya, penggunaan obat nyeri terlalu sering menyebabkan **nyeri kepala akibat penggunaan obat berlebihan** (MOH), yang justru memperburuk migren, dan estrogen mengubah risiko stroke pada migren dengan aura.
 8. **Dampak.** Berapa hari tidak bisa bekerja atau belajar. Alasannya, dampak menentukan perlunya terapi pencegahan.
-9. **Tanda bahaya (*red flag*)** yang menunjukkan **nyeri kepala sekunder** (karena penyakit lain). Mnemonik **SNNOOP10** (Do dkk. 2019) membantu mengingat; alasan tiap tanda ditulis tepat sesudahnya:
-   - **S**ystemic symptoms: demam, penurunan berat badan, ruam. Alasannya, infeksi, keganasan, atau penyakit pembuluh peradangan (arteritis).
-   - **N**eoplasm: riwayat kanker. Alasannya, metastasis otak.
-   - **N**eurologic deficit atau penurunan kesadaran. Alasannya, ada lesi di otak yang menekan atau merusak jaringan.
-   - **O**nset **mendadak** (*thunderclap*, puncak dalam detik sampai satu menit). Alasannya, **perdarahan subaraknoid** (pecahnya aneurisma) atau diseksi arteri; nyeri migren memuncak bertahap.
-   - **O**lder: nyeri kepala baru pada umur >50 tahun. Alasannya, migren jarang baru muncul pada umur lanjut; **arteritis sel raksasa** dan tumor lebih mungkin.
-   - **P**attern change atau **progresif**. Alasannya, penyakit struktural cenderung memburuk bertahap.
-   - **P**ositional: nyeri berubah dengan posisi. Alasannya, perubahan tekanan cairan serebrospinal (kebocoran atau tekanan tinggi).
-   - **P**recipitated by Valsalva (batuk, mengejan) yang menjadi **satu-satunya pencetus**. Alasannya, tekanan dalam kepala naik, tanda lesi di fossa posterior atau tekanan intrakranial tinggi.
-   - **P**apilledema (edema papil, dilihat di fundus). Alasannya, tekanan intrakranial tinggi.
-   - **P**regnancy atau pascapersalinan. Alasannya, trombosis sinus vena, preeklampsia.
-   - **P**ainful eye dengan fitur otonom. Alasannya, glaukoma sudut tertutup (kedaruratan mata).
-   - **P**ost-traumatic: setelah cedera kepala. Alasannya, perdarahan subdural atau epidural.
-   - **P**athology of the immune system: HIV, imunosupresi. Alasannya, infeksi oportunistik otak (toksoplasma, kriptokokus).
-   - **P**ainkiller overuse. Alasannya, nyeri kepala akibat penggunaan obat berlebihan.
+### 8.2 Tanda bahaya (*red flags*)
+Tanda bahaya yang menunjukkan **nyeri kepala sekunder** (karena penyakit lain). Mnemonik **SNNOOP10** (Do dkk. 2019) membantu mengingat; alasan tiap tanda ditulis tepat sesudahnya:
+- **S**ystemic symptoms: demam, penurunan berat badan, ruam. Alasannya, infeksi, keganasan, atau penyakit pembuluh peradangan (arteritis).
+- **N**eoplasm: riwayat kanker. Alasannya, metastasis otak.
+- **N**eurologic deficit atau penurunan kesadaran. Alasannya, ada lesi di otak yang menekan atau merusak jaringan.
+- **O**nset **mendadak** (*thunderclap*, puncak dalam detik sampai satu menit). Alasannya, **perdarahan subaraknoid** (pecahnya aneurisma) atau diseksi arteri; nyeri migren memuncak bertahap.
+- **O**lder: nyeri kepala baru pada umur >50 tahun. Alasannya, migren jarang baru muncul pada umur lanjut; **arteritis sel raksasa** dan tumor lebih mungkin.
+- **P**attern change atau **progresif**. Alasannya, penyakit struktural cenderung memburuk bertahap.
+- **P**ositional: nyeri berubah dengan posisi. Alasannya, perubahan tekanan cairan serebrospinal (kebocoran atau tekanan tinggi).
+- **P**recipitated by Valsalva (batuk, mengejan) yang menjadi **satu-satunya pencetus**. Alasannya, tekanan dalam kepala naik, tanda lesi di fossa posterior atau tekanan intrakranial tinggi.
+- **P**apilledema (edema papil, dilihat di fundus). Alasannya, tekanan intrakranial tinggi.
+- **P**regnancy atau pascapersalinan. Alasannya, trombosis sinus vena, preeklampsia.
+- **P**ainful eye dengan fitur otonom. Alasannya, glaukoma sudut tertutup (kedaruratan mata).
+- **P**ost-traumatic: setelah cedera kepala. Alasannya, perdarahan subdural atau epidural.
+- **P**athology of the immune system: HIV, imunosupresi. Alasannya, infeksi oportunistik otak (toksoplasma, kriptokokus).
+- **P**ainkiller overuse. Alasannya, nyeri kepala akibat penggunaan obat berlebihan.
 
 ## 9. Pemeriksaan fisik
 Pada migren pemeriksaan fisik **biasanya normal di antara serangan**. Pemeriksaan dilakukan terutama untuk **menyingkirkan penyebab sekunder**, dan itulah alasan pemeriksaan harus tetap lengkap meski sering "normal".
@@ -228,7 +231,7 @@ Prinsip: **migren tidak memerlukan pemeriksaan penunjang bila anamnesis dan peme
 - **Buku harian nyeri kepala** (*headache diary*): catat tanggal, durasi, keparahan, pencetus, dan obat. Alasannya, ingatan pasien tentang frekuensi dan pencetus sering keliru, dan catatan ini juga menunjukkan apakah obat dipakai terlalu sering.
 
 ## 11. Diagnosis dan diagnosis banding
-### 11.1 Kriteria diagnosis ICHD-3
+### 11.1 Kriteria diagnosis (ICHD-3)
 **Migren tanpa aura** ditegakkan bila:
 - **A.** Ada **≥5 serangan** yang memenuhi B–D. Alasannya, lima serangan membuat diagnosis lebih pasti dan menyingkirkan satu kejadian yang kebetulan.
 - **B.** Serangan berlangsung **4–72 jam** (tanpa pengobatan atau pengobatan gagal). Alasannya, nyeri yang jauh lebih singkat menunjuk ke kelompok trigeminal-otonom atau neuralgia, dan nyeri yang terus-menerus lebih lama menunjuk ke bentuk lain.
@@ -299,7 +302,8 @@ Terapi pencegahan (profilaksis) dimulai bila: (1) serangan **≥4 hari per bulan
 - **Berhenti merokok**, karena rokok menambah risiko stroke dan mengaktifkan TRPA1.
 
 ## 14. Farmakologi dan penulisan resep
-### 14.1 Obat yang dipakai dan cara kerjanya di tingkat molekul
+
+### 14.1 Obat dan cara kerjanya di tingkat molekul
 | Obat | Cara kerja molekuler | Dipakai untuk | Dosis dewasa | Hati-hati |
 | --- | --- | --- | --- | --- |
 | **Ibuprofen** (OAINS) | Menghambat enzim **COX-1 dan COX-2** secara bersaing dan reversibel sehingga prostaglandin (penyebab sensitisasi dan pelebaran pembuluh) turun | Serangan ringan–sedang | 400–600 mg per kali, maks 2400 mg/hari | Lambung, ginjal, asma aspirin; hindari pada kehamilan trimester III |
@@ -315,10 +319,33 @@ Terapi pencegahan (profilaksis) dimulai bila: (1) serangan **≥4 hari per bulan
 
 Pilihan obat ini selaras dengan patofisiologi: **OAINS** memotong prostaglandin di radang neurogenik, **triptan dan ditan** memotong CGRP lewat reseptor serotonin, **gepant dan antibodi** memotong CGRP langsung, dan **obat pencegahan** menurunkan eksitabilitas korteks atau memperkuat penghambatan nyeri. Pada triptan, reseptor 5-HT1B/1D/1F bergandeng protein Gi/o, sehingga pengaktifannya **menurunkan cAMP**, dan cAMP yang turun berarti pelepasan CGRP dan pelebaran pembuluh berkurang, kebalikan dari CGRP yang menaikkan cAMP lewat Gs.
 
-### 14.2 Cara menulis resep
+### 14.2 Prinsip pemilihan obat
+Pilihan obat migren ditentukan oleh **fase** (serangan akut atau pencegahan) dan **berat serangan**.
+1. **Serangan ringan sampai sedang:** mulai dengan **OAINS (ibuprofen, naproksen) atau parasetamol**. Alasannya, obat ini menghambat COX sehingga prostaglandin penyebab sensitisasi nosiseptor berkurang, murah, dan aman.
+2. **Serangan sedang sampai berat atau OAINS gagal:** tambahkan **triptan (sumatriptan)**. Alasannya, triptan mengaktifkan reseptor 5-HT1B/1D sehingga pembuluh meningeal menyempit dan pelepasan CGRP dari saraf trigeminal berkurang. **Hindari triptan** pada penyakit jantung iskemik, stroke, hipertensi tidak terkontrol, dan migren hemiplegik atau batang otak, karena penyempitan pembuluh dapat memicu iskemia.
+3. **Mual dan muntah:** beri **antiemetik prokinetik (metoklopramid)** 30 menit sebelum analgesik. Alasannya, saat migren lambung melambat sehingga obat oral tidak terserap, dan metoklopramid mempercepat pengosongan lambung.
+4. **Batasi hari pemakaian obat akut:** OAINS maksimal sekitar 15 hari per bulan dan triptan maksimal sekitar 10 hari per bulan. Alasannya, pemakaian lebih sering menyebabkan **nyeri kepala akibat penggunaan obat berlebihan (MOH)**.
+5. **Pencegahan** dipertimbangkan bila serangan ≥4 hari per bulan, sangat mengganggu, atau memicu MOH. Pilih sesuai **penyakit penyerta**: propranolol bila ada hipertensi, amitriptilin bila ada gangguan tidur atau nyeri kepala tegang, topiramat bila berat badan berlebih (hindari pada rencana hamil), flunarizin bila perlu (waspada depresi dan parkinsonisme). Alasannya, satu obat yang cocok dengan penyakit penyerta mengobati dua masalah sekaligus.
+
+### 14.3 Singkatan resep dalam bahasa Latin
+Resep ditulis dengan singkatan Latin supaya ringkas dan seragam di seluruh dunia. Alasannya, apoteker dan perawat dari mana pun membaca singkatan yang sama sehingga risiko salah baca berkurang. Berikut singkatan yang dipakai di kartu ini:
+- **R/** (*recipe*): "ambillah"; tanda awal setiap obat.
+- **S** (*signa*): tulis petunjuk pemakaian untuk pasien.
+- **Pro**: untuk siapa obat itu (nama, umur, berat badan).
+- **No.** (*numero*): jumlah obat, ditulis angka Romawi (contoh VI = 6, X = 10, XXX = 30).
+- **p.r.n.** (*pro re nata*): bila perlu.
+- **p.c.** (*post cibum*): sesudah makan; **a.c.** (*ante cibum*): sebelum makan.
+- **d.d.** atau **dd** (*da/detur dividendo*): per hari; **s.d.d.** atau **1 dd** = sekali sehari, **b.d.d.** atau **2 dd** = dua kali, **t.d.d.** atau **3 dd** = tiga kali, **q.d.s.** atau **4 dd** = empat kali sehari.
+- **h.s.** (*hora somni*) atau **n.** (*nocte*): sebelum tidur atau malam hari.
+- **u.c.** (*usus cognitus*): cara pakai sudah dijelaskan; **supp**: supositoria (obat dubur); **tab**: tablet; **syr**: sirup; **fl.**: botol; **cth**: sendok teh (5 mL); **gtt.**: tetes; **i.m.** = suntik otot; **i.v.** = suntik pembuluh darah.
+- **o.d.** (*oculus dexter*): mata kanan; **o.s.** (*oculus sinister*): mata kiri; **o.u.**: kedua mata.
+- **m.f.** (*misce fac*): campur; **det.** (*detur*): berikan; **iter**: ulangi.
+
+### 14.4 Contoh resep
 Resep memuat bagian-bagian yang masing-masing punya fungsi keselamatan: **Pro** menunjukkan untuk siapa obat itu (dosis bergantung umur dan berat), **S** (*signa*) memberi aturan pakai agar apoteker dan pasien tidak salah, **No.** membatasi jumlah agar tidak berlebihan. Isinya: nama dan alamat dokter, tanggal, **R/** (*recipe*, "ambillah"), nama obat dan kekuatan, jumlah (angka romawi), aturan pakai, nama dan umur pasien.
 
-**Contoh: perempuan 26 tahun, 55 kg, migren dengan aura, 3 serangan per bulan, tidak ada penyakit jantung, tidak hamil.** Dibekali obat untuk serangan berikutnya, dan diminta mencatat buku harian.
+#### Resep 1: Perempuan 26 tahun, 55 kg, migren dengan aura, 3 serangan per bulan, tidak ada penyakit jantung, tidak hamil
+Dibekali obat untuk serangan berikutnya, dan diminta mencatat buku harian.
 ```
 R/ Ibuprofen tab 400 mg   No. X
    S p.r.n. 1 tab, bila nyeri kepala mulai, p.c. (maks 3 x sehari)
@@ -328,17 +355,16 @@ R/ Sumatriptan tab 50 mg   No. IV
    S p.r.n. 1 tab bila ibuprofen tidak cukup setelah 2 jam, maks 2 tab/hari
    Pro: Ny. A (26 th, 55 kg)
 ```
-Arti singkatan: **p.r.n.** = bila perlu, **p.c.** = sesudah makan (OAINS dibawa dengan makanan untuk melindungi lambung), **No.** = jumlah, **tab** = tablet. Jumlah obat dibatasi (10 tablet ibuprofen, 5 metoklopramid, 4 sumatriptan) karena **pemakaian obat akut harus dibatasi** supaya tidak menyebabkan nyeri kepala akibat penggunaan obat berlebihan. Resep ini menggunakan obat terbatas dan tidak ada obat harian, karena frekuensi serangan (3 per bulan) belum memenuhi syarat pencegahan.
 
-**Contoh profilaksis** (bila kemudian serangan ≥4 hari per bulan dan pasien mengalami gangguan tidur):
+#### Resep 2: Profilaksis
+(bila kemudian serangan ≥4 hari per bulan dan pasien mengalami gangguan tidur):
 ```
 R/ Amitriptilin tab 25 mg   No. XV
    S 1 dd 1/2 tab n. (malam hari) selama 2 minggu, lalu 1 tab n.
    Pro: Ny. A
 ```
-Arti: **dd** = sehari, **n.** = malam hari (*nocte*). Dimulai setengah tablet (12,5 mg) karena prinsip *start low, go slow*, dan malam hari karena efek kantuknya.
 
-### 14.3 Monografi obat gaya MIMS (rujukan cepat)
+### 14.5 Monografi obat gaya MIMS (rujukan cepat)
 Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
 
 #### Parasetamol (*paracetamol*, asetaminofen)
@@ -502,8 +528,11 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 | **Peran pada penyakit ini** | Pencegahan (khususnya bila ada vertigo); waspadai depresi. |
 
 ## 15. Edukasi dan terapi non-farmakologis
+
+### 15.1 Yang dikatakan kepada pasien
 Edukasi adalah **bagian utama** pengobatan migren, karena penyakit ini kronik dan banyak dikendalikan oleh gaya hidup dan pemahaman pasien. Poin-poin dan alasannya:
 - **Jelaskan bahwa migren adalah penyakit saraf nyata dan bukan "cuma stres" atau "gila"**. Alasannya, pasien yang merasa tidak dipercaya cenderung berhenti berobat dan mengobati diri.
+### 15.2 Terapi non-farmakologis dan gaya hidup
 - **Jaga keteraturan**: tidur dan bangun pada jam sama, makan teratur (jangan melewatkan sarapan), minum cukup. Alasannya, otak migren sangat bergantung pada keteraturan, dan hipotalamus sebagai pusat irama tubuh mudah terganggu.
 - **Catat buku harian** (tanggal, waktu, pencetus, obat). Alasannya, pencetus berbeda pada tiap orang dan hanya dapat dikenali dari catatan.
 - **Olahraga aerobik teratur** (jalan cepat, bersepeda, 30 menit, 3 kali seminggu). Alasannya, olahraga menurunkan frekuensi migren (diduga lewat endorfin dan perbaikan tidur dan suasana hati). Mulailah pelan karena olahraga berat mendadak dapat memicu serangan.
@@ -528,6 +557,7 @@ Edukasi adalah **bagian utama** pengobatan migren, karena penyakit ini kronik da
 - **Prognosis:** migren **tidak berbahaya bagi nyawa** dan umumnya dapat dikendalikan, tetapi **tidak sembuh total**. Frekuensi sering **menurun setelah umur 50 tahun** dan setelah menopause pada sebagian perempuan, dan **membaik selama kehamilan** pada banyak perempuan. Sebagian pasien mengalami **perbaikan jangka panjang**. Alasannya, hormon yang berfluktuasi menjadi stabil dan tingkat kepekaan neuron berubah dengan usia. Migren kronik dan MOH memerlukan penanganan yang lebih intensif.
 
 ## 18. Kapan merujuk dan contoh SBAR
+### 18.1 Kriteria rujukan
 **Rujuk** (atau konsultasi spesialis saraf) bila:
 - Ada **tanda bahaya** (SNNOOP10) yang membuat nyeri kepala sekunder mungkin, karena penyakit penyebab harus dicari dengan pencitraan dan pemeriksaan lanjut.
 - **Status migrainosus** atau serangan berat yang tidak membaik dengan obat awal, karena membutuhkan cairan dan obat suntik serta pemantauan.
@@ -536,6 +566,7 @@ Edukasi adalah **bagian utama** pengobatan migren, karena penyakit ini kronik da
 - **Gagal pada 2–3 obat pencegahan** pada dosis memadai, karena opsi lanjutan ada di tingkat spesialis.
 - **Diagnosis tidak pasti**, atau kehamilan dengan migren berat.
 
+### 18.2 Contoh SBAR
 **SBAR** (*Situation, Background, Assessment, Recommendation*) adalah cara melapor singkat dan terstruktur. Konsulen harus mendengar hal terpenting dulu dan dalam urutan yang sama setiap kali.
 - **S:** "Selamat siang dok, saya dr. A dari puskesmas X. Perempuan 30 tahun dengan migren yang sudah berlangsung 4 hari, muntah terus, dan tidak membaik dengan obat."
 - **B:** "Riwayat migren dengan aura sejak umur 20, serangan biasanya 6–10 jam. Kali ini nyeri berdenyut di sisi kanan sejak 4 hari lalu, mual dan muntah berulang. Sudah minum ibuprofen dan sumatriptan 100 mg dua kali tanpa perbaikan. Tidak ada demam, tidak ada trauma, tidak ada riwayat penyakit jantung."
@@ -543,6 +574,7 @@ Edukasi adalah **bagian utama** pengobatan migren, karena penyakit ini kronik da
 - **R:** "Mohon dirujuk untuk rehidrasi, antiemetik dan analgesik suntik, serta observasi. Kami berikan infus NaCl dan metoklopramid sebelum rujuk."
 
 ## 19. Kasus latihan
+### 19.1 Kasus 1
 **Kasus.** Seorang mahasiswi 22 tahun datang dengan nyeri kepala sebelah kiri yang berdenyut sejak pagi. Sejak 1 jam sebelum nyeri ia melihat **garis zigzag bercahaya di lapang pandang kanan** yang melebar selama 15 menit lalu hilang. Kini nyeri sedang-berat, ia mual dan muntah satu kali, **tidak tahan cahaya dan suara**, dan nyeri memburuk bila berjalan. Ini serangan keempat dalam 2 bulan; ibunya juga sering nyeri kepala serupa. Ia memakai pil KB kombinasi. Pemeriksaan: tekanan darah 110/70 mmHg, afebris, pemeriksaan saraf normal, tidak ada kaku kuduk, fundus normal.
 
 **Pertanyaan latihan:**
@@ -555,7 +587,18 @@ Edukasi adalah **bagian utama** pengobatan migren, karena penyakit ini kronik da
 
 **Jawaban garis besar:** (1) migren dengan aura: ≥2 serangan dengan aura visual yang berkembang bertahap 15 menit (≥5 menit), unilateral, positif, diikuti nyeri kepala berdenyut unilateral dengan mual, fotofobia, fonofobia, dan memburuk dengan aktivitas; (2) tidak ada tanda bahaya, pemeriksaan neurologis normal, riwayat keluarga mendukung, dan peluang kelainan struktural sangat kecil; (3) CSD merambat sekitar 3 mm per menit di korteks visual yang memetakan lapang pandang secara retinotopik, sehingga gangguan bergerak dari tengah ke tepi dan melebar; (4) ibuprofen + metoklopramid (mengatasi gastroparesis agar obat terserap) +/- sumatriptan bila gagal, dengan jumlah terbatas; (5) kontrasepsi estrogen dikontraindikasikan pada migren dengan aura karena risiko stroke berlipat, ganti ke progestin saja atau AKDR; (6) nyeri mendadak terburuk, demam dan kaku kuduk, defisit fokal menetap, aura baru >40 tahun, edema papil.
 
-**Roleplay dengan GPT:** minta GPT berperan sebagai pasien migren yang cemas dan takut disebut "cuma stres", lalu sebagai konsulen saraf yang menyela dengan pertanyaan tentang tanda bahaya dan pilihan obat. Kamu menjawab, GPT yang menilai.
+### 19.2 Kasus 2
+**Kasus.** Laki-laki 48 tahun datang ke IGD dengan nyeri kepala **mendadak, terburuk seumur hidup**, muncul saat mengangkat beban 2 jam lalu, disertai muntah. Tidak ada riwayat migren. Tekanan darah 170/100, leher kaku, kesadaran baik.
+**Pertanyaan latihan:** (1) Apakah ini migren? (2) Tanda bahaya SNNOOP10 mana yang ada? (3) Obat apa yang **tidak** boleh kamu beri dulu dan mengapa? (4) Langkah selanjutnya?
+**Jawaban garis besar:** (1) **bukan migren**; curiga **perdarahan subaraknoid**; (2) onset mendadak (*thunderclap*), usia >40 dan tanpa riwayat migren, dicetuskan Valsalva, tanda rangsang meningeal; (3) **jangan beri triptan** karena menyempitkan pembuluh dan dapat memperburuk iskemia, dan jangan menurunkan tekanan darah agresif tanpa arahan; (4) **CT kepala tanpa kontras segera**, analgesik aman, akses vena, **rujuk emergensi** ke fasilitas dengan neurobedah.
+
+### 19.3 Latihan roleplay dengan GPT
+Salin prompt berikut ke ChatGPT lalu jawab seperti di ruang praktik. Alasannya, mengulang anamnesis, pemeriksaan, dan keputusan dengan lisan melatih urutan berpikir yang akan dipakai di stase.
+
+> Kamu pasien perempuan 22 tahun dengan migren dengan aura yang takut disebut "cuma stres". Jawab pertanyaan anamnesisku tanpa menyebut diagnosis. Setelah aku selesai, nilai apakah aku menanyakan pola waktu, aura, pencetus, hari memakai obat, pil KB, dan tanda bahaya SNNOOP10; apakah aku memilih obat serangan dan pencegahan yang tepat dengan alasan. Beri skor per bagian dan 3 saran perbaikan.
 
 ## 20. Rujukan gambar dan bacaan di buku
-Untuk gambar dan penjelasan tambahan yang tidak dimuat di sini: Color Atlas of Neurology (Rohkamm) hlm. 185 (halaman PDF 194, sistem trigeminovaskular) dan hlm. 182–190 (jenis nyeri kepala); Crash Course Neurology bab Headache (halaman PDF 66–69, termasuk Fig. 6.1 struktur peka nyeri dan Fig. 6.2 penyebab nyeri kepala episodik); Greenberg, Clinical Neurology 5th ed., bab Headache and Facial Pain (Figure 2–1: persarafan struktur peka nyeri); Adams and Victor 8th ed. dan Harrison's Neurology bab nyeri kepala (migren, patofisiologi, dan terapi).
+- **Rohkamm R. Color Atlas of Neurology**, hlm. 185 (halaman PDF 194): sistem trigeminovaskular; hlm. 182–190: jenis nyeri kepala.
+- **Crash Course Neurology**, bab Headache (halaman PDF 66–69): Fig. 6.1 struktur peka nyeri dan Fig. 6.2 penyebab nyeri kepala episodik.
+- **Greenberg, Clinical Neurology**, 5th ed., bab Headache and Facial Pain: Figure 2–1, persarafan struktur peka nyeri.
+- **Adams and Victor's Principles of Neurology**, 8th ed., dan **Harrison's**, bab nyeri kepala: migren, patofisiologi, dan terapi.

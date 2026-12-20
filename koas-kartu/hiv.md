@@ -143,6 +143,8 @@ Alasannya, gejala ini mencerminkan ledakan viremia dan respons imun awal; **VL s
 **Pada anak:** gagal tumbuh, diare dan infeksi telinga berulang, kandidiasis mulut menetap, pembesaran parotis, TB. Alasannya, imunitas anak masih berkembang dan HIV menekan pertumbuhan.
 
 ## 8. Anamnesis
+
+### 8.1 Pertanyaan yang harus ditanyakan
 Anamnesis HIV harus **nonjudgmental** (tidak menghakimi) dan menjaga **kerahasiaan**. Alasannya, rasa takut dihakimi membuat pasien menyembunyikan faktor risiko dan tidak kembali ke layanan.
 
 1. **Keluhan utama dan lamanya:** demam, penurunan berat badan, diare, batuk, sariawan, ruam. Alasannya, memberi gambaran stadium klinis.
@@ -156,6 +158,7 @@ Anamnesis HIV harus **nonjudgmental** (tidak menghakimi) dan menjaga **kerahasia
 9. **Alkohol, napza, kondisi jiwa** (depresi, ide bunuh diri). Alasannya, memengaruhi kepatuhan dan pilihan obat (efavirenz bermasalah pada depresi).
 10. **Dukungan sosial, pasangan, anak, dan kesiapan minum obat.** Alasannya, **kepatuhan** adalah penentu keberhasilan terapi.
 
+### 8.2 Tanda bahaya (*red flags*)
 **Tanda bahaya (rujuk segera):** sakit kepala berat dengan demam dan kaku kuduk, kejang atau penurunan kesadaran, sesak napas berat, diare berat dengan dehidrasi, penurunan berat badan cepat, gangguan penglihatan mendadak, demam tinggi persisten dengan batuk darah. Alasannya, semuanya mengarah pada infeksi oportunistik atau penyakit berat yang butuh rawat inap.
 
 ## 9. Pemeriksaan fisik
@@ -194,8 +197,11 @@ Anamnesis HIV harus **nonjudgmental** (tidak menghakimi) dan menjaga **kerahasia
 *Gambar: Contoh alur pemantauan viral load setelah memulai ART (pedoman Afrika Selatan; di Indonesia jadwal serupa tetapi cek pedoman Kemenkes). Sumber: Nel dkk., South Afr J HIV Med 2020, PMC7564911 (CC BY).*
 
 ## 11. Diagnosis dan diagnosis banding
+
+### 11.1 Kriteria diagnosis
 **Diagnosis HIV** ditegakkan bila **tes strategi tiga reagen reaktif** (atau PCR positif pada bayi) setelah konseling, bersama penentuan **stadium klinis WHO**. Alasannya, diagnosis lewat algoritme standar menjamin hasil benar dan mencegah label keliru yang berakibat berat bagi pasien.
 
+### 11.2 Diagnosis banding
 **Diagnosis banding menurut gejala awal:**
 | Gejala | Dibedakan dari |
 |---|---|
@@ -267,7 +273,8 @@ Prinsip tatalaksana HIV tanpa komplikasi di layanan primer dan IPD, berurutan: (
 - **Rujuk balik:** setelah stabil, pasien dapat kontrol rutin di Puskesmas. Alasannya, mendekatkan layanan dan memperbaiki kepatuhan.
 
 ## 14. Farmakologi dan penulisan resep
-### 14.1 Obat dan cara kerja molekulnya
+
+### 14.1 Obat dan cara kerjanya di tingkat molekul
 **Kelas ARV dan sasarannya** (lihat gambar peta target obat di bagian 5.3).
 
 **1. Penghambat transkriptase balik nukleosida/nukleotida (NRTI): tenofovir, lamivudin, emtrisitabin, abakavir, zidovudin.**
@@ -297,10 +304,31 @@ Protease HIV adalah **dimer aspartil protease** dengan dua residu **Asp25** di p
 
 **Isoniazid.** Prodrug yang diaktifkan enzim **KatG** *M. tuberculosis* dan menghambat **InhA** sehingga **sintesis asam mikolat** (komponen dinding sel mikobakteri) terhenti. Alasannya, selektif untuk mikobakteri. **Piridoksin** diberikan karena isoniazid menghabiskan vitamin B6 dan menyebabkan neuropati.
 
-### 14.2 Cara menulis resep
-**Singkatan Latin:** **R/** = *recipe*; **tab** = tablet; **No.** = jumlah; **S** = *signa* (aturan pakai); **s.d.d.** atau **1 dd** = sekali sehari; **vesp.** = malam hari; **a.c.** = sebelum makan; **p.c.** = sesudah makan; **m.i.** = *mihi ipsi* (untuk saya sendiri); **iter** = ulangi.
+### 14.2 Prinsip pemilihan obat
+Prinsip pemilihan ARV:
+1. **Selalu kombinasi tiga obat (dua NRTI + satu obat kelas lain).** Alasannya, RT membuat banyak mutasi sehingga satu atau dua obat dengan cepat memilih virus resisten, sedangkan tiga obat dari dua kelas mensyaratkan virus memiliki banyak mutasi sekaligus.
+2. **Lini pertama pilihan: TLD (tenofovir + lamivudin + dolutegravir).** Alasannya, dolutegravir memiliki penghalang resistensi tinggi dan menekan virus cepat, dan satu tablet sehari memudahkan kepatuhan.
+3. **Sesuaikan dengan penyakit penyerta:** hepatitis B (tenofovir dan lamivudin wajib ada), gangguan ginjal (hindari tenofovir), TB dengan rifampisin (dolutegravir 2×/hari), kehamilan (TLD aman), depresi (hindari efavirenz).
+4. **Periksa interaksi sebelum menambah obat:** antasida dan suplemen mineral, rifampisin, metformin, antikonvulsan.
+5. **Profilaksis infeksi oportunistik** mengikuti CD4 dan skrining TB (kotrimoksazol, isoniazid + B6).
 
-**Contoh 1 (dewasa 60 kg, HIV baru, CD4 150, belum TB, kebutuhan satu bulan di layanan ARV).**
+### 14.3 Singkatan resep dalam bahasa Latin
+Resep ditulis dengan singkatan Latin supaya ringkas dan seragam di seluruh dunia. Alasannya, apoteker dan perawat dari mana pun membaca singkatan yang sama sehingga risiko salah baca berkurang. Berikut singkatan yang dipakai di kartu ini:
+- **R/** (*recipe*): "ambillah"; tanda awal setiap obat.
+- **S** (*signa*): tulis petunjuk pemakaian untuk pasien.
+- **Pro**: untuk siapa obat itu (nama, umur, berat badan).
+- **No.** (*numero*): jumlah obat, ditulis angka Romawi (contoh VI = 6, X = 10, XXX = 30).
+- **p.r.n.** (*pro re nata*): bila perlu.
+- **p.c.** (*post cibum*): sesudah makan; **a.c.** (*ante cibum*): sebelum makan.
+- **d.d.** atau **dd** (*da/detur dividendo*): per hari; **s.d.d.** atau **1 dd** = sekali sehari, **b.d.d.** atau **2 dd** = dua kali, **t.d.d.** atau **3 dd** = tiga kali, **q.d.s.** atau **4 dd** = empat kali sehari.
+- **h.s.** (*hora somni*) atau **n.** (*nocte*): sebelum tidur atau malam hari.
+- **u.c.** (*usus cognitus*): cara pakai sudah dijelaskan; **supp**: supositoria (obat dubur); **tab**: tablet; **syr**: sirup; **fl.**: botol; **cth**: sendok teh (5 mL); **gtt.**: tetes; **i.m.** = suntik otot; **i.v.** = suntik pembuluh darah.
+- **o.d.** (*oculus dexter*): mata kanan; **o.s.** (*oculus sinister*): mata kiri; **o.u.**: kedua mata.
+- **m.f.** (*misce fac*): campur; **det.** (*detur*): berikan; **iter**: ulangi.
+
+### 14.4 Contoh resep
+#### Resep 1: Dewasa 60 kg, HIV baru, CD4 150, belum TB, kebutuhan satu bulan di layanan ARV
+
 ```
 R/ TLD (Tenofovir 300 mg / Lamivudin 300 mg / Dolutegravir 50 mg) tab   No. XXX
    S 1 dd tab I (sekali sehari 1 tablet, jam sama setiap hari)
@@ -314,7 +342,8 @@ Pro : Tn/Ny ..... (umur ..... tahun, BB 60 kg)
 ```
 Alasan: TLD sebulan 30 tablet; kotrimoksazol 960 mg per hari (2 tablet 480 mg) sehingga 60 tablet; INH + B6 bila TB aktif sudah disingkirkan (jangan beri bersamaan kalau gejala TB masih belum dievaluasi).
 
-**Contoh 2 (pasien TB aktif yang mulai ART bersama OAT dengan rifampisin).**
+#### Resep 2: Pasien TB aktif yang mulai ART bersama OAT dengan rifampisin
+
 ```
 R/ TLD tab                      No. XXX
    S 1 dd tab I pagi
@@ -326,7 +355,7 @@ Alasan: rifampisin menurunkan kadar dolutegravir, sehingga total 50 mg dua kali 
 
 **Catatan.** ARV di Indonesia umumnya **diberikan lewat layanan ARV program nasional (gratis)** sehingga resep ditulis oleh dokter pemegang layanan atau berupa permintaan ke apotek rumah sakit.
 
-### 14.3 Monografi obat gaya MIMS (rujukan cepat)
+### 14.5 Monografi obat gaya MIMS (rujukan cepat)
 Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
 
 #### Tenofovir + lamivudin + dolutegravir (TLD, *tenofovir disoproxil fumarate / lamivudine / dolutegravir*)
@@ -409,13 +438,14 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 | **15. Penyimpanan** | Suhu ruang di bawah 30 °C, terlindung cahaya. |
 | **Peran pada penyakit ini** | Terapi pencegahan TB setelah TB aktif disingkirkan; selalu bersama piridoksin. |
 
-
-
 ## 15. Edukasi dan terapi non-farmakologis
+
+### 15.1 Yang dikatakan kepada pasien
 - **Jelaskan diagnosis dengan jujur dan hangat**, dan **menjaga kerahasiaan**; beritahu siapa yang boleh tahu. Alasannya, pasien takut dikucilkan; kepercayaan membuat pasien datang berobat.
 - **Minum obat seumur hidup, jam yang sama, jangan berhenti sendiri.** Alasannya, menghentikan memicu rebound virus dan resistensi.
 - **U=U**; **kondom** tetap dipakai untuk mencegah IMS dan penularan bila VL belum tertekan; **jangan berbagi jarum, silet, sikat gigi**.
 - **Beri tahu pasangan** (dengan bantuan konselor, *partner notification*), dan **tes anak** bila ibu positif. Alasannya, memutus rantai dan menemukan kasus lain.
+### 15.2 Terapi non-farmakologis dan gaya hidup
 - **Gizi dan gaya hidup:** makanan bergizi, tidak merokok, kurangi alkohol, olahraga teratur, tidur cukup. Alasannya, mengurangi inflamasi kronik dan risiko jantung.
 - **Kapan harus datang segera:** demam tinggi, batuk >2 minggu, diare berat, sakit kepala berat atau kejang, penglihatan kabur, sesak, ruam berat setelah obat baru. Alasannya, bisa infeksi oportunistik atau reaksi obat serius.
 - **Dukungan psikososial:** kelompok dukungan sebaya (KDS), lembaga swadaya masyarakat, skrining depresi. Alasannya, dukungan sosial adalah faktor terkuat untuk kepatuhan.
@@ -440,9 +470,12 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 - **Bayi dari ibu ART teratur:** >98% bebas HIV.
 
 ## 18. Kapan merujuk dan contoh SBAR
+
+### 18.1 Kriteria rujukan
 **Rujuk segera (ke RS) bila ada:** tanda infeksi oportunistik berat atau stadium 4 dengan gejala mengancam jiwa (sesak, sakit kepala berat, kejang, kesadaran menurun, defisit fokal, gangguan penglihatan akut, diare berat, dehidrasi), kecurigaan TB meningitis atau kriptokokus, CD4 <100 dengan gejala baru, efek samping obat berat (ruam berat, ikterik, gagal ginjal), kegagalan terapi, kehamilan dengan masalah, dan anak. Alasannya, penanganannya membutuhkan rawat inap, pemeriksaan lanjut, dan keputusan waktu ART oleh konsulen.
 **Rujuk terencana ke layanan PDP/ARV:** pasien baru terdiagnosis tanpa komplikasi (bila Puskesmas bukan pusat layanan ARV) untuk mulai ART dan pemantauan.
 
+### 18.2 Contoh SBAR
 **Contoh SBAR (dokter Puskesmas ke dokter layanan PDP rumah sakit):**
 > **S (Situasi):** Selamat siang dokter, saya dr. ... dari Puskesmas ... Saya merujuk Ny. L, 28 tahun, **HIV reaktif pada tiga tes cepat**, untuk **inisiasi ART**.
 > **B (Background):** Karyawan swasta, menikah, suami baru terdiagnosis HIV bulan lalu. Keluhan 3 bulan: demam hilang timbul, berat badan turun 5 kg, sariawan putih di mulut. Tidak batuk, tidak diare, tidak ada sakit kepala. Tidak hamil (tes kehamilan negatif). Tidak ada alergi obat, belum pernah minum ARV, belum pernah TB.
@@ -450,13 +483,17 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 > **R (Recommendation):** Mohon dapat dimulai **ART (TLD)** dalam minggu ini, pemeriksaan CD4 dan VL, evaluasi kriptokokus bila CD4 <200, serta **kotrimoksazol** profilaksis. Kami sudah memberi konseling, edukasi U=U, dan akan melakukan konseling pasangan. Apakah perlu pemeriksaan tambahan sebelum pasien datang? Kami akan mengantar jadwal kontrol rujuk balik.
 
 ## 19. Kasus latihan
-**Kasus 1.** Tn. B, 32 tahun, sopir, mengeluh batuk 1 bulan, berat badan turun 8 kg, demam malam, sariawan putih. Pernah berhubungan seks dengan pekerja seks tanpa kondom setahun lalu. Tes cepat HIV tiga reagen reaktif. TCM dahak positif TB sensitif rifampisin.
+### 19.1 Kasus 1
+**Kasus.** Tn. B, 32 tahun, sopir, mengeluh batuk 1 bulan, berat badan turun 8 kg, demam malam, sariawan putih. Pernah berhubungan seks dengan pekerja seks tanpa kondom setahun lalu. Tes cepat HIV tiga reagen reaktif. TCM dahak positif TB sensitif rifampisin.
 Pertanyaan: (a) Diagnosis dan stadium WHO? (b) Pemeriksaan tambahan? (c) Bagaimana mengatur OAT dan ART? (d) Profilaksis apa? (e) Edukasi apa?
 **Jawaban singkat:** (a) HIV dengan TB paru, stadium 3 (kandidiasis menetap dan TB), (b) CD4, VL, HBsAg, kreatinin, SGPT, CrAg bila CD4 rendah; (c) mulai OAT dulu, mulai ART dalam 2 minggu bila CD4 <50 dan dalam 8 minggu bila lebih tinggi; dolutegravir 50 mg 2×/hari selama rifampisin; (d) kotrimoksazol, TPT tidak diberikan karena TB aktif; (e) kepatuhan OAT dan ART, kondom, notifikasi pasangan, U=U.
 
-**Kasus 2.** Seorang tenaga kesehatan tertusuk jarum bekas pasien HIV positif dengan VL tinggi 30 menit lalu. Apa yang kamu lakukan? **Jawaban singkat:** cuci luka dengan air mengalir dan sabun (jangan dipijat), lapor, tes HIV baseline, mulai **PEP (TLD 28 hari) sesegera mungkin dan paling lambat 72 jam**, tes ulang pada 6 minggu dan 3 bulan, dan konseling.
+### 19.2 Kasus 2
+**Kasus.** Seorang tenaga kesehatan tertusuk jarum bekas pasien HIV positif dengan VL tinggi 30 menit lalu. Apa yang kamu lakukan? **Jawaban singkat:** cuci luka dengan air mengalir dan sabun (jangan dipijat), lapor, tes HIV baseline, mulai **PEP (TLD 28 hari) sesegera mungkin dan paling lambat 72 jam**, tes ulang pada 6 minggu dan 3 bulan, dan konseling.
 
-**Prompt roleplay GPT (salin ke ChatGPT):**
+### 19.3 Latihan roleplay dengan GPT
+Salin prompt berikut ke ChatGPT lalu jawab seperti di ruang praktik. Alasannya, mengulang anamnesis, pemeriksaan, dan keputusan dengan lisan melatih urutan berpikir yang akan dipakai di stase.
+
 > Kamu adalah pasien dengan HIV (pilih skenario: baru didiagnosis, takut stigma, atau gagal terapi). Aku dokter. Jawab hanya apa yang kutanyakan dan tunjukkan emosi pasien yang realistis. Setelah aku selesai, nilai: apakah aku menjaga kerahasiaan dan tidak menghakimi, menggali faktor risiko dan gejala TB, memilih tes dan baseline yang tepat, memilih ART dan profilaksis dengan alasan, serta memberi edukasi U=U dan kepatuhan. Beri nilai per bagian dan 3 saran perbaikan. Jangan menjelaskan sebelum aku selesai.
 
 ## 20. Rujukan gambar dan bacaan di buku

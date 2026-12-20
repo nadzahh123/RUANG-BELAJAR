@@ -268,7 +268,7 @@ Alternatif sederhana: **STANDING** (SponTAneous nystagmus, Nystagmus Direction, 
 - **Elektrolit, fungsi tiroid, vitamin B12** bila dicurigai penyebab metabolik atau neuropati.
 
 ## 11. Diagnosis dan diagnosis banding
-### 11.1 Langkah diagnosis
+### 11.1 Kriteria diagnosis (langkah menentukan penyebab)
 1. Pastikan **vertigo sejati** (berputar), bukan presinkop atau disekuilibrium.
 2. Tentukan **sindrom menurut TiTrATE** (akut kontinu, episodik dipicu, episodik spontan, kronik).
 3. Cari **tanda bahaya** dan lakukan **HINTS** bila AVS.
@@ -277,7 +277,7 @@ Alternatif sederhana: **STANDING** (SponTAneous nystagmus, Nystagmus Direction, 
 ![Alur penatalaksanaan pusing](koas-img/pmc-dizziness-flowchart.jpg)
 *Gambar: Alur pendekatan pusing pada usia lanjut: vertigo akut dilakukan HINTS; bila negatif lanjut Dix-Hallpike, reposisi kanalit bila positif; bila negatif evaluasi neuro-otologi. Sumber: Fernández L dkk. Front Neurol 2015;6:144. doi: 10.3389/fneur.2015.00144 (CC BY; PMC4481149).*
 
-### 11.2 Kriteria dan ciri khas tiap diagnosis
+### 11.2 Diagnosis banding: ciri khas tiap diagnosis
 | Diagnosis | Ciri khas | Penunjang kunci |
 |---|---|---|
 | **BPPV** | Vertigo singkat (<1 menit) dipicu perubahan posisi kepala; Dix-Hallpike positif dengan nistagmus torsional-vertikal berlatensi, melelahkan | Dix-Hallpike atau supine roll test |
@@ -328,6 +328,7 @@ Tujuan tatalaksana adalah **(1) menyelamatkan nyawa dengan menyingkirkan stroke*
 - **Pencegahan jatuh pada lansia**: perbaiki penglihatan, alas kaki, pencahayaan, kurangi obat sedatif.
 
 ## 14. Farmakologi dan penulisan resep
+
 ### 14.1 Obat dan cara kerjanya di tingkat molekul
 Obat vertigo bekerja di tiga tempat: **sel rambut dan saraf vestibularis**, **inti vestibularis dan jalur batang otak**, serta **pusat muntah**. Alasannya, ini adalah tiga titik di jalur sinyal vestibular, sehingga mengenali titik kerja obat membantu memilih obat sesuai gejala dominan.
 | Obat | Target molekuler | Efek | Hati-hati |
@@ -341,14 +342,14 @@ Obat vertigo bekerja di tiga tempat: **sel rambut dan saraf vestibularis**, **in
 | **Diazepam** | Modulator alosterik positif **GABA-A** (menaikkan **frekuensi** pembukaan kanal Cl⁻) | Menekan inti vestibularis; ansiolitik | Sedasi, ketergantungan, menghambat kompensasi |
 | **Metilprednisolon** | Agonis reseptor glukokortikoid (menekan transkripsi sitokin, menurunkan edema) | Memperbaiki pemulihan neuritis | Gula darah, tekanan darah, tukak, infeksi |
 
-### 14.2 Mengapa betahistin dan antihistamin bekerja (molekuler)
+#### Mengapa betahistin dan antihistamin bekerja (molekuler)
 1. **Histamin** dibuat oleh neuron di **inti tuberomamilaris hipotalamus** dan dilepas di inti vestibularis. Alasannya, histamin menaikkan kewaspadaan dan eksitabilitas inti vestibularis lewat reseptor **H1** (Gq, menaikkan kalsium intraseluler) dan **H2** (Gs).
 2. Reseptor **H3** adalah **autoreseptor presinaptik** (Gi/o) yang menghambat pelepasan histamin. Alasannya, pemblokan H3 melepas "rem" ini sehingga **lebih banyak histamin dilepas**. Betahistin memblok H3 dan sedikit mengaktifkan H1, sehingga menaikkan histamin dan aliran darah koklea dan vestibulum (efek vasodilatasi lewat H1 pada pembuluh stria vaskularis, dugaan).
 3. Pada hewan, antagonis H3 **mempercepat kompensasi vestibular** (reseptor H3 meningkat setelah lesi). Alasannya, ini mendasari penggunaan betahistin jangka panjang pada Ménière, tetapi uji klinis acak besar (BEMED) tidak menunjukkan keunggulan atas plasebo pada Ménière, sehingga bukti klinisnya **tidak kuat** dan manfaat perlu dinilai individual.
 4. **Antihistamin H1** (dimenhidrinat) bekerja sebaliknya: **memblok** sinyal histamin dan muskarinik sehingga **menekan aktivitas** inti vestibularis dan mual. Alasannya, ini efektif pada serangan akut tetapi mengurangi tonus yang dibutuhkan kompensasi, sehingga dipakai singkat.
 5. **Sinarizin/flunarizin** memblok kanal Ca²⁺ yang membuat sel rambut tipe I melepaskan glutamat. Alasannya, ini menurunkan "gain" sinyal dari telinga yang berlebihan.
 
-### 14.3 Tabel pilihan obat menurut keadaan klinis
+### 14.2 Prinsip pemilihan obat
 | Keadaan | Pilihan | Alasannya |
 |---|---|---|
 | **BPPV** | **Manuver reposisi** (Epley), bukan obat | Masalah mekanik partikel |
@@ -359,10 +360,22 @@ Obat vertigo bekerja di tiga tempat: **sel rambut dan saraf vestibularis**, **in
 | **Migren vestibular** | Terapi migren akut dan profilaksis | Penyebab primer adalah migren |
 | **Vertigo kronik, hipofungsi** | Rehabilitasi, hindari penekan | Memicu kompensasi |
 
-### 14.4 Singkatan resep (Latin)
-**R/** (*recipe*, ambillah), **S** (*signa*, tanda: aturan pakai), **p.r.n.** (*pro re nata*, bila perlu), **t.d.d.** atau **3 dd** (*ter in die*, tiga kali sehari), **p.c.** (*post cibum*, sesudah makan), **No.** (*numero*, jumlah), **Pro** (untuk siapa), **tab.** (tablet), **m.f.** (*misce fac*, campur), **i.m.**/**i.v.** (injeksi otot/vena).
+### 14.3 Singkatan resep dalam bahasa Latin
+Resep ditulis dengan singkatan Latin supaya ringkas dan seragam di seluruh dunia. Alasannya, apoteker dan perawat dari mana pun membaca singkatan yang sama sehingga risiko salah baca berkurang. Berikut singkatan yang dipakai di kartu ini:
+- **R/** (*recipe*): "ambillah"; tanda awal setiap obat.
+- **S** (*signa*): tulis petunjuk pemakaian untuk pasien.
+- **Pro**: untuk siapa obat itu (nama, umur, berat badan).
+- **No.** (*numero*): jumlah obat, ditulis angka Romawi (contoh VI = 6, X = 10, XXX = 30).
+- **p.r.n.** (*pro re nata*): bila perlu.
+- **p.c.** (*post cibum*): sesudah makan; **a.c.** (*ante cibum*): sebelum makan.
+- **d.d.** atau **dd** (*da/detur dividendo*): per hari; **s.d.d.** atau **1 dd** = sekali sehari, **b.d.d.** atau **2 dd** = dua kali, **t.d.d.** atau **3 dd** = tiga kali, **q.d.s.** atau **4 dd** = empat kali sehari.
+- **h.s.** (*hora somni*) atau **n.** (*nocte*): sebelum tidur atau malam hari.
+- **u.c.** (*usus cognitus*): cara pakai sudah dijelaskan; **supp**: supositoria (obat dubur); **tab**: tablet; **syr**: sirup; **fl.**: botol; **cth**: sendok teh (5 mL); **gtt.**: tetes; **i.m.** = suntik otot; **i.v.** = suntik pembuluh darah.
+- **o.d.** (*oculus dexter*): mata kanan; **o.s.** (*oculus sinister*): mata kiri; **o.u.**: kedua mata.
+- **m.f.** (*misce fac*): campur; **det.** (*detur*): berikan; **iter**: ulangi.
 
-### 14.5 Contoh resep 1: neuritis vestibularis (setelah HINTS perifer)
+### 14.4 Contoh resep
+#### Resep 1: Neuritis vestibularis (setelah HINTS perifer)
 Laki-laki 40 tahun, 60 kg, vertigo hebat sejak kemarin, mual, nistagmus horizontal ke kiri, HIT kanan abnormal, tanpa tanda bahaya.
 ```
 R/ Dimenhydrinate tab 50 mg   No. VI
@@ -373,7 +386,7 @@ R/ Ondansetron tab 4 mg       No. III
 ```
 Alasannya: dimenhidrinat dibatasi **dua hari** karena menekan kompensasi; ondansetron dipakai sebagai cadangan mual karena tidak menekan sistem vestibular; jumlah dibatasi agar pasien tidak memakai obat berhari-hari. Pasien diminta mulai bergerak dan latihan di hari ketiga, serta kontrol dalam 3–5 hari.
 
-### 14.6 Contoh resep 2: pencegahan serangan Ménière
+#### Resep 2: Pencegahan serangan Ménière
 Perempuan 48 tahun, 3 serangan vertigo per bulan (1–2 jam), tuli kiri fluktuatif, tinitus kiri, sudah dikonfirmasi THT.
 ```
 R/ Betahistine tab 16 mg     No. XC
@@ -382,7 +395,7 @@ R/ Betahistine tab 16 mg     No. XC
 ```
 Alasannya: dosis 16 mg tiga kali (48 mg/hari) adalah dosis tinggi yang dipakai pada Ménière; "p.c." mengurangi iritasi lambung; durasi 2–3 bulan karena efeknya bertahap. Edukasi diet rendah garam dan batasi kafein.
 
-### 14.7 Monografi obat gaya MIMS (rujukan cepat)
+### 14.5 Monografi obat gaya MIMS (rujukan cepat)
 Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
 
 #### Dimenhidrinat (*dimenhydrinate*)
@@ -565,7 +578,6 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 | **15. Penyimpanan** | Suhu ruang di bawah 30 °C, kering. |
 | **Peran pada penyakit ini** | Neuritis vestibularis, atas arahan spesialis. |
 
-
 ## 15. Edukasi dan terapi non-farmakologis
 ### 15.1 Yang dikatakan kepada pasien
 - **"Vertigo perifer biasanya jinak dan membaik sendiri karena otak menyetel ulang dirinya."** Alasannya, kecemasan akan penyakit berat memperburuk gejala dan membuat pasien tidak berani bergerak, padahal gerak dibutuhkan untuk pemulihan.
@@ -576,7 +588,7 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 - **Hindari pencetus:** kurang tidur, stres, kafein, alkohol, garam berlebihan (Ménière dan migren).
 - **Kapan segera ke IGD:** sakit kepala hebat mendadak, bicara pelo, wajah mencong, kelemahan, penglihatan ganda, tidak bisa berjalan atau duduk, pingsan, tuli mendadak, demam disertai kaku kuduk, atau nyeri dada.
 
-### 15.2 Latihan dasar yang dapat diajarkan (rehabilitasi vestibular)
+### 15.2 Terapi non-farmakologis: latihan dasar yang dapat diajarkan (rehabilitasi vestibular)
 1. **Latihan stabilisasi pandangan (VOR x1)**: pegang kertas bertulisan di depan wajah; putar kepala ke kiri dan kanan 1–2 putaran per detik sambil tetap membaca huruf dengan jelas selama 1 menit; ulang dengan menggeleng ke atas dan bawah. Alasannya, ini melatih VOR memerlukan akurasi gerak mata tinggi dan memaksa sinaps vestibular menyetel diri.
 2. **Latihan habituasi**: lakukan perlahan gerakan yang memicu pusing ringan (misalnya berbalik cepat, membungkuk) 5–10 kali, dua kali sehari. Alasannya, paparan berulang melemahkan respons berlebihan lewat habituasi.
 3. **Latihan keseimbangan**: berdiri dengan kaki rapat, lalu tandem, lalu satu kaki (dengan pegangan dekat), mata terbuka, lalu tertutup. Alasannya, melatih propriosepsi dan penglihatan menggantikan fungsi vestibular yang kurang (substitusi).
@@ -625,7 +637,9 @@ Ny. E, 70 tahun, hipertensi dan diabetes, vertigo mendadak sejak 2 jam, sakit ke
 **Jawaban:** **Stroke serebelum** sampai terbukti bukan (nistagmus berubah arah, HIT normal, ataksia). Stabilkan, cek gula darah dan EKG, jangan beri penekan vestibular berlebih, **rujuk segera** ke IGD dengan MRI dan unit stroke, kabari dokter jaga dengan SBAR.
 
 ### 19.3 Latihan roleplay dengan GPT
-Salin ke GPT: *"Kamu pasien Tn. D dengan vertigo akut (neuritis vestibularis). Jawab pertanyaan anamnesisku sebagai pasien tanpa menyebut diagnosis. Setelah aku selesai, nilai apakah aku menanyakan TiTrATE (waktu dan pencetus), gejala telinga, gejala neurologis, faktor risiko vaskular, dan obat, lalu minta aku menjelaskan HINTS langkah demi langkah dan beri skor serta koreksi."* Alasannya, latihan lisan membangun kebiasaan bertanya berurutan dan memutuskan sentral atau perifer di bawah tekanan.
+Salin prompt berikut ke ChatGPT lalu jawab seperti di ruang praktik. Alasannya, mengulang anamnesis, pemeriksaan, dan keputusan dengan lisan melatih urutan berpikir yang akan dipakai di stase.
+
+> Kamu pasien Tn. D dengan vertigo akut (neuritis vestibularis). Jawab pertanyaan anamnesisku sebagai pasien tanpa menyebut diagnosis. Setelah aku selesai, nilai apakah aku menanyakan TiTrATE (waktu dan pencetus), gejala telinga, gejala neurologis, faktor risiko vaskular, dan obat, lalu minta aku menjelaskan HINTS langkah demi langkah dan beri skor serta koreksi.
 
 ## 20. Rujukan gambar dan bacaan di buku
 - **Rohkamm R. Color Atlas of Neurology**, Thieme 2004: Sistem vestibular (hlm. 56, halaman PDF 65), Vertigo (hlm. 58, halaman PDF 67), Nistagmus (hlm. 88–89, halaman PDF 97–98).

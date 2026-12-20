@@ -151,6 +151,8 @@ Gejala berkembang bertahap dari kepala ke bawah, karena toksin mengenai neuron b
 **Tetanus lokal dan sefalik:** lokal berupa kaku otot di sekitar luka; sefalik berupa lumpuh saraf kranial dan trismus.
 
 ## 8. Anamnesis
+
+### 8.1 Pertanyaan yang harus ditanyakan
 Pertanyaan yang kamu ajukan beserta alasannya:
 1. **"Sejak kapan mulut sulit dibuka? Apa yang pertama kali terasa?"** Alasannya, trismus awal menandakan tetanus; **lama dari gejala pertama sampai spasme (periode onset)** memberi gambaran beratnya.
 2. **"Ada luka dalam sebulan terakhir? Luka tusuk, kena tanah, gigitan, luka bakar, operasi, tato, suntikan?"** Alasannya, pintu masuk menentukan masa inkubasi dan perlu dibersihkan. Tanyakan juga pasien yang lupa lukanya.
@@ -162,6 +164,7 @@ Pertanyaan yang kamu ajukan beserta alasannya:
 8. **Pada bayi:** "Siapa yang menolong persalinan? Alat potong tali pusat? Apa yang dioleskan pada tali pusat? Ibu imunisasi TT berapa kali?" Alasannya, semuanya menentukan risiko tetanus neonatorum.
 9. **Riwayat alergi** (penisilin, serum kuda). Alasannya, menentukan pilihan antibiotik dan antitoksin.
 
+### 8.2 Tanda bahaya (*red flags*)
 **Tanda bahaya (*red flag*) yang memerlukan perawatan segera:** sulit menelan atau air liur menetes, sesak napas atau henti napas singkat, spasme tiap rangsangan kecil, demam tinggi dengan jantung berdebar dan tekanan darah naik turun, neonatus yang tiba-tiba tidak mau menyusu. Alasannya, semuanya menandakan jalan napas dan sirkulasi terancam.
 
 ## 9. Pemeriksaan fisik
@@ -189,8 +192,11 @@ Pemeriksaan penunjang dikerjakan untuk **menyingkirkan penyakit lain dan memanta
 - **Pantau berkelanjutan** (urin, darah, tekanan darah invasif di ICU bila tersedia).
 
 ## 11. Diagnosis dan diagnosis banding
+
+### 11.1 Kriteria diagnosis
 **Kriteria praktis:** trismus dan/atau kaku otot dan/atau spasme refleks yang nyeri **pada pasien sadar**, riwayat luka atau pintu masuk, dan status imunisasi tidak lengkap. Alasannya, tidak ada pemeriksaan pasti, jadi diagnosis bergantung pada pola klinis.
 
+### 11.2 Diagnosis banding
 | Diagnosis banding | Pembeda dari tetanus |
 |---|---|
 | **Reaksi distonia akut obat** (metoklopramid, haloperidol) | Riwayat obat, tidak ada risus, membaik dengan antikolinergik (difenhidramin atau biperiden) |
@@ -279,7 +285,8 @@ Alasannya, orang dengan ≥3 dosis sudah punya sel memori dan antibodi sehingga 
 **Persalinan bersih** (tangan bersih, alat steril, tali pusat dipotong dengan alat steril, perawatan tali pusat kering dan tanpa ramuan), **imunisasi ibu**. Alasannya, memutus dua jalur: spora dari tali pusat dan tidak adanya antibodi ibu.
 
 ## 14. Farmakologi dan penulisan resep
-### 14.1 Obat yang dipakai dan cara kerja molekulnya
+
+### 14.1 Obat dan cara kerjanya di tingkat molekul
 **Antitoksin (imunisasi pasif).** **TIG manusia** adalah IgG yang mengikat dan menetralkan toksin bebas di darah dan cairan jaringan. Alasannya, toksin yang sudah terikat reseptor tidak dapat dijangkau antibodi. **ATS kuda** bekerja sama tetapi bersifat asing sehingga memicu reaksi alergi dan waktu paruhnya lebih pendek.
 
 **Metronidazol.** Obat masuk sel bakteri anaerob lewat difusi pasif. Di dalam, protein **ferredoksin** (khusus anaerob) mereduksi gugus nitro menjadi **radikal bebas** yang memutus untai DNA, sehingga bakteri mati. Alasannya, sel aerob tidak memiliki sistem reduksi ini sehingga selektif untuk anaerob; **tidak mempengaruhi reseptor GABA** sehingga tidak memperburuk spasme.
@@ -294,10 +301,31 @@ Alasannya, orang dengan ≥3 dosis sudah punya sel memori dan antibodi sehingga 
 
 **Obat lain.** **Baklofen** (agonis GABA-B), **dantrolen** (menghambat reseptor ryanodin sehingga kalsium tidak keluar dari retikulum sarkoplasma), **klonidin/dexmedetomidin** (agonis α2 yang menurunkan pelepasan noradrenalin), **labetalol/esmolol** (penyekat adrenergik), **opioid** (analgesia dan menurunkan pelepasan katekolamin).
 
-### 14.2 Cara menulis resep
-**Singkatan Latin:** **R/** = *recipe* (ambillah); **tab** = tablet; **No.** = jumlah; **S** = *signa* (tandai/aturan pakai); **t.d.d.** = tiga kali sehari; **q.d.s.** = empat kali sehari; **p.c.** = sesudah makan; **i.m.** = intramuskular; **i.v.** = intravena; **pro** = untuk; **da in...** = berikan dalam... Tetanus dirawat inap, jadi resep berupa **instruksi/order rawat inap**; contoh di bawah menunjukkan keduanya.
+### 14.2 Prinsip pemilihan obat
+Pilihan obat pada tetanus mengikuti urutan prioritas keselamatan.
+1. **Netralkan toksin lebih dulu dengan TIG** sebelum membersihkan luka. Alasannya, antibodi hanya menetralkan toksin yang belum masuk saraf, dan manipulasi luka dapat melepas toksin tambahan.
+2. **Pilih metronidazol sebagai antibiotik utama.** Alasannya, ia membunuh anaerob tanpa mengganggu reseptor GABA, sedangkan penisilin G dosis besar adalah antagonis GABA-A dan dikhawatirkan memperberat spasme.
+3. **Benzodiazepin (diazepam) sebagai tulang punggung kendali spasme**, dititrasi ke efek. Alasannya, obat ini memperkuat sisa GABA yang masih dilepas.
+4. **Magnesium sulfat** sebagai tambahan untuk spasme dan gejolak otonom. Alasannya, magnesium menghambat pelepasan katekolamin dan asetilkolin.
+5. **Vaksin toksoid sesudah sembuh** karena penyakit tidak memberi kekebalan.
 
-**Contoh 1 (rujuk lanjutan di RS: metronidazol oral untuk pasien yang sudah dapat menelan, dewasa 60 kg).**
+### 14.3 Singkatan resep dalam bahasa Latin
+Resep ditulis dengan singkatan Latin supaya ringkas dan seragam di seluruh dunia. Alasannya, apoteker dan perawat dari mana pun membaca singkatan yang sama sehingga risiko salah baca berkurang. Berikut singkatan yang dipakai di kartu ini:
+- **R/** (*recipe*): "ambillah"; tanda awal setiap obat.
+- **S** (*signa*): tulis petunjuk pemakaian untuk pasien.
+- **Pro**: untuk siapa obat itu (nama, umur, berat badan).
+- **No.** (*numero*): jumlah obat, ditulis angka Romawi (contoh VI = 6, X = 10, XXX = 30).
+- **p.r.n.** (*pro re nata*): bila perlu.
+- **p.c.** (*post cibum*): sesudah makan; **a.c.** (*ante cibum*): sebelum makan.
+- **d.d.** atau **dd** (*da/detur dividendo*): per hari; **s.d.d.** atau **1 dd** = sekali sehari, **b.d.d.** atau **2 dd** = dua kali, **t.d.d.** atau **3 dd** = tiga kali, **q.d.s.** atau **4 dd** = empat kali sehari.
+- **h.s.** (*hora somni*) atau **n.** (*nocte*): sebelum tidur atau malam hari.
+- **u.c.** (*usus cognitus*): cara pakai sudah dijelaskan; **supp**: supositoria (obat dubur); **tab**: tablet; **syr**: sirup; **fl.**: botol; **cth**: sendok teh (5 mL); **gtt.**: tetes; **i.m.** = suntik otot; **i.v.** = suntik pembuluh darah.
+- **o.d.** (*oculus dexter*): mata kanan; **o.s.** (*oculus sinister*): mata kiri; **o.u.**: kedua mata.
+- **m.f.** (*misce fac*): campur; **det.** (*detur*): berikan; **iter**: ulangi.
+
+### 14.4 Contoh resep
+#### Resep 1: Rujuk lanjutan di RS: metronidazol oral untuk pasien yang sudah dapat menelan, dewasa 60 kg
+
 ```
 RS/Puskesmas ......................................   Tanggal: ..........
 R/ Metronidazol 500 mg tab    No. XL
@@ -308,7 +336,8 @@ ttd dokter
 ```
 Alasan: 4 kali sehari = tiap 6 jam; 10 hari × 4 tablet = 40 tablet (**No. XL**); sesudah makan mengurangi mual.
 
-**Contoh 2 (order rawat inap, dewasa 60 kg; dosis dicek konsulen).**
+#### Resep 2: Order rawat inap, dewasa 60 kg; dosis dicek konsulen
+
 ```
 1. Inj. Human Tetanus Immunoglobulin 3.000–6.000 IU i.m. (dosis tunggal, bagi di beberapa tempat)
 2. Inj. Metronidazol infus 500 mg/100 mL i.v. tiap 6–8 jam (7–10 hari)
@@ -318,7 +347,8 @@ Alasan: 4 kali sehari = tiap 6 jam; 10 hari × 4 tablet = 40 tablet (**No. XL**)
 ```
 Alasan: antitoksin pertama, antibiotik kedua, kendali spasme ketiga, tambahan otonom keempat, perawatan suportif terakhir.
 
-**Contoh 3 (vaksinasi pasca-luka, dewasa).**
+#### Resep 3: Vaksinasi pasca-luka, dewasa
+
 ```
 R/ Vaksin Td 0,5 mL   No. I
    S i.m. (deltoid) dosis tunggal, lanjut dosis 2 bulan ke-1 dan dosis 3 bulan ke-6 sampai ke-12
@@ -328,7 +358,7 @@ Alasan: Td 0,5 mL IM; dosis ulang menjamin respons memori; TIG diberikan di sisi
 
 **Resep ke apotek tidak mencantumkan obat suntik rumah sakit tertentu bila tidak diperlukan**; pasien tetanus sebenarnya dirawat, jadi resep rawat jalan hanya relevan untuk vaksin dan tindak lanjut.
 
-### 14.3 Monografi obat gaya MIMS (rujukan cepat)
+### 14.5 Monografi obat gaya MIMS (rujukan cepat)
 Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
 
 #### Imunoglobulin tetanus manusia (*human tetanus immunoglobulin*, HTIG/TIG)
@@ -471,16 +501,14 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 | **15. Penyimpanan** | Lemari es 2–8 °C; **jangan dibekukan** (beku merusak adjuvan aluminium dan vaksin dibuang). |
 | **Peran pada penyakit ini** | Pencegahan primer dan profilaksis pascaluka; pasien sembuh tetap harus divaksin. |
 
-
-
 ## 15. Edukasi dan terapi non-farmakologis
-**Untuk pasien dan keluarga selama rawat inap:**
+### 15.1 Yang dikatakan kepada pasien dan keluarga (selama rawat inap)
 - **Jelaskan bahwa penyakit ini serius tetapi bisa pulih**, dan pemulihan makan waktu berminggu-minggu. Alasannya, keluarga sering putus asa melihat spasme dan perlu bertahan.
 - **Jaga ruangan tenang, redup, hindari sentuhan dan bunyi mendadak.** Alasannya, rangsang memicu spasme.
 - **Jangan memaksa memasukkan makanan lewat mulut.** Alasannya, aspirasi dan spasme.
 - **Beritahu bahwa pasien sadar**; bicara dengan tenang. Alasannya, pasien takut dan nyeri.
 
-**Setelah sembuh:**
+### 15.2 Terapi non-farmakologis dan tindak lanjut setelah sembuh
 - **Lengkapi imunisasi tetanus** (Td tiga dosis) dan jadwal booster. Alasannya, penyakit tidak memberi kekebalan.
 - **Edukasi perawatan luka:** cuci dengan air mengalir dan sabun, tutup bersih, jangan taruh tanah, kopi, ramuan, atau abu pada luka. Alasannya, bahan itu membawa spora.
 - **Ke dokter bila luka dalam atau kotor.** Alasannya, perlu profilaksis.
@@ -505,8 +533,11 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 - **Tidak ada kekebalan setelah sakit** sehingga vaksinasi wajib.
 
 ## 18. Kapan merujuk dan contoh SBAR
+
+### 18.1 Kriteria rujukan
 **Rujuk SEGERA (emergensi) ke RS dengan ICU** bila ada **salah satu**: trismus atau kaku dengan riwayat luka; spasme; sulit menelan; sesak; gejolak otonom; neonatus tidak mau menyusu dengan kaku. Alasannya, hanya RS dengan ICU yang dapat memberi ventilasi, TIG, dan titrasi obat. **Sebelum dan selama transportasi:** berikan **diazepam IV** untuk mencegah spasme, **oksigen**, **posisi aman**, **jalur infus**, **didampingi tenaga terlatih**, **kurangi rangsang**, dan **jangan menunda untuk menunggu TIG** bila tidak ada di tempat. Alasannya, spasme saat perjalanan dapat berakibat henti napas.
 
+### 18.2 Contoh SBAR
 **Contoh SBAR (dokter jaga Puskesmas ke IGD RS rujukan):**
 > **S (Situasi):** Selamat pagi dokter, saya dr. ... dari Puskesmas ... Saya merujuk Tn. A, 45 tahun, dengan **dugaan tetanus generalisata derajat Ablett II-III**: rahang kaku 2 hari, kaku leher, kejang tubuh dipicu suara sejak 6 jam.
 > **B (Background):** Petani, 10 hari lalu tertusuk paku di telapak kaki kanan, tidak dirawat. Imunisasi tetanus terakhir lebih dari 15 tahun lalu. Tidak ada alergi. Tidak ada riwayat obat psikiatri.
@@ -514,14 +545,18 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 > **R (Recommendation):** Mohon terima di **ICU/IGD** untuk **TIG, metronidazol, kendali spasme, pembersihan luka, dan kesiapan ventilasi**. Kami sudah memberi **diazepam 5 mg IV pelan**, oksigen, infus NaCl, dan memosisikan miring. Estimasi tiba 40 menit, ditemani perawat dan dokter. Apa ada yang perlu kami siapkan lagi?
 
 ## 19. Kasus latihan
-**Kasus 1 (dewasa).** Pak S, 52 tahun, petani, datang dengan keluhan mulut sulit dibuka 2 hari dan kaku leher. Seminggu sebelumnya kakinya tertusuk bambu di sawah. Tidak pernah suntik tetanus setelah SD. TD 160/90, nadi 104, suhu 37,8 °C, sadar penuh. Trismus 2 jari, risus sardonicus, perut keras, spasme saat ditepuk bahunya.
+### 19.1 Kasus 1 (dewasa)
+**Kasus.** Pak S, 52 tahun, petani, datang dengan keluhan mulut sulit dibuka 2 hari dan kaku leher. Seminggu sebelumnya kakinya tertusuk bambu di sawah. Tidak pernah suntik tetanus setelah SD. TD 160/90, nadi 104, suhu 37,8 °C, sadar penuh. Trismus 2 jari, risus sardonicus, perut keras, spasme saat ditepuk bahunya.
 Pertanyaan: (a) Diagnosis dan derajat? (b) Apa yang kamu lakukan dalam 30 menit? (c) Obat apa dan alasannya? (d) Kapan merujuk dan bagaimana SBAR-nya? (e) Apa yang dilakukan setelah sembuh?
 **Jawaban singkat:** (a) tetanus generalisata Ablett II; (b) ruang tenang, oksigen, infus, diazepam titrasi, TIG sebelum manipulasi luka, rujuk ICU; (c) TIG 3.000–6.000 IU IM, metronidazol, diazepam, Mg bila otonom; (d) segera, dengan SBAR; (e) lengkapi vaksin Td dan edukasi luka.
 
-**Kasus 2 (neonatus).** Bayi 8 hari, dilahirkan di rumah, tali pusat dipotong dengan gunting rumah dan diberi ramuan. Dua hari tidak mau menyusu, menangis lemah, kejang saat disentuh, rahang kaku.
+### 19.2 Kasus 2 (neonatus)
+**Kasus.** Bayi 8 hari, dilahirkan di rumah, tali pusat dipotong dengan gunting rumah dan diberi ramuan. Dua hari tidak mau menyusu, menangis lemah, kejang saat disentuh, rahang kaku.
 Pertanyaan: diagnosis, tindakan awal, pencegahan. **Jawaban singkat:** tetanus neonatorum; rujuk NICU; HTIG, metronidazol, diazepam, nutrisi pipa; pencegahan imunisasi ibu dan persalinan bersih.
 
-**Prompt roleplay GPT (salin ke ChatGPT):**
+### 19.3 Latihan roleplay dengan GPT
+Salin prompt berikut ke ChatGPT lalu jawab seperti di ruang praktik. Alasannya, mengulang anamnesis, pemeriksaan, dan keputusan dengan lisan melatih urutan berpikir yang akan dipakai di stase.
+
 > Kamu adalah pasien/keluarga pasien dengan kasus tetanus. Aku dokter jaga. Jawab hanya apa yang kutanyakan. Setelah aku mendiagnosis, nilai: apakah aku menanyakan luka, imunisasi, dan red flag; apakah aku memeriksa trismus, uji spatula, tanda otonom; apakah tatalaksanaku (TIG, metronidazol, diazepam, rujuk ICU) tepat dengan alasan. Beri nilai per bagian dan 3 saran perbaikan. Jangan menjelaskan sebelum aku selesai.
 
 ## 20. Rujukan gambar dan bacaan di buku
