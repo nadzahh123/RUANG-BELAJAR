@@ -258,7 +258,7 @@ Pada TTH tanpa tanda bahaya, **tidak ada pemeriksaan penunjang yang diperlukan**
 - **CT** dipilih untuk darurat (perdarahan, trauma). **MRI** lebih sensitif untuk tumor, fossa posterior, dan trombosis vena. **Pungsi lumbal** bila dicurigai meningitis atau perdarahan subaraknoid dengan CT normal. Alasannya, setiap pemeriksaan melihat hal yang berbeda.
 
 ## 11. Diagnosis dan diagnosis banding
-### 11.1 Kriteria diagnosis ICHD-3 untuk TTH episodik sering
+### 11.1 Kriteria diagnosis (ICHD-3) untuk TTH episodik sering
 Diagnosis ditegakkan bila:
 - **A.** Minimal 10 episode nyeri kepala dengan rata-rata 1–14 hari per bulan selama >3 bulan (≥12 dan <180 hari per tahun). Alasannya, jumlah minimal ini menjamin pola berulang yang stabil, bukan kejadian tunggal.
 - **B.** Berlangsung 30 menit sampai 7 hari.
@@ -268,11 +268,11 @@ Diagnosis ditegakkan bila:
 
 Untuk **TTH kronik**, frekuensi ≥15 hari per bulan (≥180 hari per tahun) selama >3 bulan, dengan mual ringan boleh ada tetapi bukan muntah, serta tidak boleh lebih dari satu dari fotofobia, fonofobia, atau mual ringan.
 
-### 11.2 Algoritma singkat
+#### Algoritma singkat
 1. Ada tanda bahaya? **Ya** → penyebab sekunder harus dicari; rujuk. **Tidak** → lanjut. Alasannya, keselamatan didahulukan karena penyakit sekunder bisa fatal.
 2. Memenuhi kriteria TTH? **Ya** → hitung hari per bulan dan hari minum obat → tentukan episodik atau kronik dan cek MOH. **Tidak** → pikirkan migren, cluster, atau lainnya.
 
-### 11.3 Diagnosis banding
+### 11.2 Diagnosis banding
 | Penyakit | Beda dengan TTH |
 |---|---|
 | **Migren** | Berdenyut, sesisi, sedang–berat, diperburuk aktivitas, mual/muntah, foto/fonofobia, kadang aura. Bisa dua-duanya ada pada pasien yang sama. |
@@ -342,7 +342,8 @@ Pertimbangkan bila **TTH episodik sering** yang mengganggu, **TTH kronik**, atau
 - **Higiene tidur** (jam tidur teratur 7–8 jam, hindari layar sebelum tidur) dan **makan teratur**, **batasi kafein** ≤200 mg per hari (sekitar 2 cangkir kopi). Alasannya, memperbaiki ambang nyeri dan mencegah nyeri kepala putus kafein.
 
 ## 14. Farmakologi dan penulisan resep
-### 14.1 Tabel obat dengan mekanisme molekuler
+
+### 14.1 Obat dan cara kerjanya di tingkat molekul
 | Obat | Target molekuler | Efek | Efek samping penting |
 |---|---|---|---|
 | **Parasetamol** | Menghambat COX di otak (varian COX-3/peroksidase, mekanisme tepatnya belum jelas); aktivasi jalur serotonergik turun; metabolit AM404 pada TRPV1/CB1 (dugaan) | Analgesik, antipiretik, antiinflamasi lemah | Hepatotoksik pada dosis berlebih (metabolit NAPQI) |
@@ -352,7 +353,7 @@ Pertimbangkan bila **TTH episodik sering** yang mengganggu, **TTH kronik**, atau
 | **Mirtazapin** | Antagonis α2, 5-HT2, 5-HT3, H1 | Menaikkan NA dan 5-HT | Mengantuk, nafsu makan dan berat badan naik |
 | **Venlafaksin** | Menghambat SERT dan NET | Penguatan penghambatan nyeri | Mual, tekanan darah naik, gejala putus obat |
 
-### 14.1b Mekanisme molekuler amitriptilin secara rinci
+#### Mekanisme molekuler amitriptilin secara rinci
 1. Amitriptilin adalah amina tersier yang mengikat **transporter serotonin (SERT)** dan **transporter noradrenalin (NET)** pada bagian pengikat substratnya, sehingga neurotransmiter tidak dapat diserap kembali ke ujung saraf. Alasannya, transporter ini adalah pompa yang bergantung Na⁺ dan Cl⁻ yang biasanya menghentikan sinyal dengan menyedot neurotransmiter dari celah sinaps, sehingga bila pompa diblok kadar neurotransmiter di celah naik dan bertahan.
 2. Noradrenalin yang lebih banyak mengikat **reseptor α2** di tanduk dorsal (bagian 5.3b), yang bekerja lewat Gi/o: cAMP turun, kanal kalium GIRK terbuka, dan kanal kalsium tertutup. Alasannya, ini adalah rem alami yang diperkuat, dan efeknya bukan antidepresan tetapi analgesik langsung sehingga timbul pada dosis rendah dan dalam 1–2 minggu, lebih cepat daripada efek antidepresan yang butuh 4–6 minggu.
 3. Amitriptilin juga **memblok kanal Na⁺ yang bergantung tegangan** (mirip lidokain; blok bergantung pemakaian sehingga lebih kuat pada neuron yang menembak cepat), dan **menghambat reseptor NMDA** secara lemah (dugaan). Alasannya, ini menurunkan penembakan neuron nyeri yang sudah peka tanpa mengganggu neuron yang menembak normal.
@@ -367,15 +368,21 @@ Pertimbangkan bila **TTH episodik sering** yang mengganggu, **TTH kronik**, atau
 4. Sesuaikan dengan **penyakit penyerta**: lambung → parasetamol; hipertensi → hati-hati OAINS; gangguan tidur dan nyeri leher → amitriptilin; hamil → parasetamol saja.
 
 ### 14.3 Singkatan resep dalam bahasa Latin
-- **R/** (*recipe*): "ambillah". Alasannya, tanda awal setiap obat.
-- **S** (*signa*): tulisan petunjuk pemakaian pasien.
+Resep ditulis dengan singkatan Latin supaya ringkas dan seragam di seluruh dunia. Alasannya, apoteker dan perawat dari mana pun membaca singkatan yang sama sehingga risiko salah baca berkurang. Berikut singkatan yang dipakai di kartu ini:
+- **R/** (*recipe*): "ambillah"; tanda awal setiap obat.
+- **S** (*signa*): tulis petunjuk pemakaian untuk pasien.
+- **Pro**: untuk siapa obat itu (nama, umur, berat badan).
+- **No.** (*numero*): jumlah obat, ditulis angka Romawi (contoh VI = 6, X = 10, XXX = 30).
 - **p.r.n.** (*pro re nata*): bila perlu.
 - **p.c.** (*post cibum*): sesudah makan; **a.c.** (*ante cibum*): sebelum makan.
-- **d.d.** (*da/detur dividendo*): per hari; **t.d.d.** (*ter in die*, 3 kali sehari), **b.d.d.** (2 kali).
-- **h.s.** (*hora somni*): sebelum tidur. 
-- **No.** (*numero*): jumlah. **m.f.** (*misce fac*): campur. **det.**: berikan. **ʃ**: tanda tangan/paraf.
+- **d.d.** atau **dd** (*da/detur dividendo*): per hari; **s.d.d.** atau **1 dd** = sekali sehari, **b.d.d.** atau **2 dd** = dua kali, **t.d.d.** atau **3 dd** = tiga kali, **q.d.s.** atau **4 dd** = empat kali sehari.
+- **h.s.** (*hora somni*) atau **n.** (*nocte*): sebelum tidur atau malam hari.
+- **u.c.** (*usus cognitus*): cara pakai sudah dijelaskan; **supp**: supositoria (obat dubur); **tab**: tablet; **syr**: sirup; **fl.**: botol; **cth**: sendok teh (5 mL); **gtt.**: tetes; **i.m.** = suntik otot; **i.v.** = suntik pembuluh darah.
+- **o.d.** (*oculus dexter*): mata kanan; **o.s.** (*oculus sinister*): mata kiri; **o.u.**: kedua mata.
+- **m.f.** (*misce fac*): campur; **det.** (*detur*): berikan; **iter**: ulangi.
 
-### 14.4 Contoh resep 1: serangan akut
+### 14.4 Contoh resep
+#### Resep 1: Serangan akut
 Pasien perempuan 32 tahun, karyawan kantor, BB 55 kg, TTH episodik sering, tanpa tanda bahaya, tanpa riwayat tukak lambung.
 ```
 R/ Ibuprofen tab 400 mg   No. VI
@@ -386,7 +393,8 @@ Alasannya: ibuprofen 400 mg efektif pada TTH; "p.c." mengurangi iritasi lambung;
 R/ Paracetamol tab 500 mg  No. X
    S p.r.n. 1–2 tab (maks 4 x sehari)
 ```
-### 14.5 Contoh resep 2: profilaksis TTH kronik
+
+#### Resep 2: Profilaksis TTH kronik
 Pasien laki-laki 45 tahun, TTH kronik 20 hari per bulan, sulit tidur, tidak ada penyakit jantung (EKG normal), tanpa glaukoma atau prostat besar.
 ```
 R/ Amitriptyline tab 10 mg   No. XXX
@@ -395,7 +403,7 @@ R/ Amitriptyline tab 10 mg   No. XXX
 ```
 Alasannya: dimulai dosis kecil agar efek samping dan kantuk muncul pelan dan pasien terbiasa; malam hari memanfaatkan efek sedatif; naik bertahap untuk mencapai dosis efektif 25–50 mg; kontrol 4 minggu untuk menilai buku harian. Edukasi: efek penuh baru terasa 4–8 minggu, jangan berhenti mendadak, hati-hati menyetir bila mengantuk.
 
-### 14.6 Monografi obat gaya MIMS (rujukan cepat)
+### 14.5 Monografi obat gaya MIMS (rujukan cepat)
 Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
 
 #### Parasetamol (*paracetamol*, asetaminofen)
@@ -508,7 +516,7 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 - **Posisi kerja**: layar sejajar mata, kursi tersangga, istirahat berkala, peregangan leher. Alasannya, mengurangi beban statis otot.
 - **Kapan kembali segera**: nyeri mendadak sangat hebat, demam dan kaku kuduk, kelemahan, bicara pelo, penglihatan ganda, kejang, atau penurunan kesadaran; nyeri berubah pola. Alasannya, ini tanda penyakit sekunder.
 
-### 15.2 Latihan sederhana yang bisa diajarkan
+### 15.2 Terapi non-farmakologis: latihan sederhana yang bisa diajarkan
 1. **Peregangan leher**: miringkan kepala ke samping hingga telinga mendekati bahu, tahan 15–20 detik, 3 kali tiap sisi. Alasannya, memanjangkan otot trapezius atas dan skalenus yang memendek.
 2. **Retraksi dagu**: tarik dagu ke belakang seperti membuat "dagu ganda", tahan 5 detik, 10 kali. Alasannya, menguatkan otot fleksor leher dalam dan memperbaiki postur kepala maju.
 3. **Relaksasi napas diafragma**: tarik napas 4 hitungan lewat hidung, buang 6 hitungan lewat mulut, 5 menit. Alasannya, napas lambat menaikkan tonus vagus dan menurunkan tonus simpatis.
@@ -550,7 +558,7 @@ Alasannya angka ini lebih rendah untuk obat kuat: obat tersebut lebih mudah meng
 Alasannya SBAR dipakai: urutannya yang pendek dan terstruktur memastikan penerima langsung mengerti urgensi dan data kunci tanpa harus menggali.
 
 ## 19. Kasus latihan
-### 19.1 Kasus
+### 19.1 Kasus 1
 Ny. R, 35 tahun, guru, datang dengan nyeri kepala hampir tiap hari sejak 5 bulan. Nyeri seperti ditekan di seluruh kepala dan tengkuk, skala 4/10, tidak berdenyut, tidak mual, tidak silau; masih bisa mengajar tetapi sulit konsentrasi. Memburuk saat sore setelah mengoreksi tugas dan saat kurang tidur. Ia minum parasetamol hampir tiap hari sejak 3 bulan. Tidur 5 jam, merasa cemas, sulit rileks. PF: TD 118/76, nadi 80, afebris, otot trapezius dan temporalis nyeri tekan, gerak leher terbatas ringan akibat tegang, fundus normal, neurologis normal.
 **Pertanyaan**
 1. Apa diagnosis kerja dan alasannya?
@@ -567,8 +575,15 @@ Ny. R, 35 tahun, guru, datang dengan nyeri kepala hampir tiap hari sejak 5 bulan
 5. Hentikan parasetamol harian (jelaskan nyeri bisa memburuk 2–10 hari), mulai **amitriptilin 10 mg malam** dinaikkan bertahap, buku harian, fisioterapi/peregangan, relaksasi dan higiene tidur, skrining GAD-7 dan PHQ-9, edukasi.
 6. Rujuk bila tidak membaik 2–3 bulan, muncul tanda bahaya, atau depresi/cemas berat.
 
-### 19.2 Latihan roleplay dengan GPT
-Salin perintah ini ke GPT: *"Kamu pasien Ny. R dengan nyeri kepala tipe tegang kronik dan kemungkinan MOH. Jawab pertanyaan anamnesisku sebagai pasien (jangan sebut diagnosis). Setelah aku selesai, nilai urutan pertanyaanku, apakah aku menanyakan SNNOOP10, pola obat (hari per bulan), tidur, dan mood, lalu beri skor dan koreksi."* Alasannya, mengulang anamnesis dengan lisan melatih urutan bertanya yang akan dipakai di stase.
+### 19.2 Kasus 2
+**Kasus.** Perempuan 40 tahun, nyeri kepala menekan di kedua sisi hampir **setiap hari selama 3 bulan**. Ia minum **parasetamol plus kafein sekitar 25 hari per bulan** karena nyeri membaik sebentar lalu kembali. Tidak ada tanda bahaya dan pemeriksaan neurologis normal. Ia mengaku stres kerja dan tidur 5 jam.
+**Pertanyaan latihan:** (1) Apa diagnosisnya? (2) Apa yang memperburuk keadaannya dan mengapa? (3) Apa rencana terapimu?
+**Jawaban garis besar:** (1) **nyeri kepala tipe tegang kronik** dengan **nyeri kepala akibat penggunaan obat berlebihan (MOH)** karena analgesik dipakai >15 hari per bulan; (2) pemakaian analgesik harian menyebabkan sensitisasi sentral dan menurunkan ambang nyeri, sehingga nyeri kepala menjadi harian; (3) edukasi, **hentikan atau kurangi analgesik secara terencana**, mulai **profilaksis (amitriptilin dosis rendah malam hari)**, perbaiki tidur dan stres, olahraga, dan buku harian nyeri; kontrol 2–4 minggu.
+
+### 19.3 Latihan roleplay dengan GPT
+Salin prompt berikut ke ChatGPT lalu jawab seperti di ruang praktik. Alasannya, mengulang anamnesis, pemeriksaan, dan keputusan dengan lisan melatih urutan berpikir yang akan dipakai di stase.
+
+> Kamu pasien Ny. R dengan nyeri kepala tipe tegang kronik dan kemungkinan MOH. Jawab pertanyaan anamnesisku sebagai pasien (jangan sebut diagnosis). Setelah aku selesai, nilai urutan pertanyaanku, apakah aku menanyakan SNNOOP10, pola obat (hari per bulan), tidur, dan mood, lalu beri skor dan koreksi.
 
 ## 20. Rujukan gambar dan bacaan di buku
 - **Rohkamm R. Color Atlas of Neurology**, Thieme 2004, hlm. 182–183 (halaman PDF 191–192): nyeri kepala tipe tegang, pencetus dan penjalaran nyeri.

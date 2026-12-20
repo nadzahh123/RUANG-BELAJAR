@@ -198,6 +198,8 @@ Bentuk gerakan khas pada berbagai jenis kejang tampak pada gambar berikut. Untuk
 Tambahan pada kejang kompleks: setelah kejang fokal bisa terjadi **paresis Todd** (kelemahan sementara pada sisi tubuh yang tadi kejang, hilang dalam jam sampai hari), karena neuron di daerah yang tadi menyala kehabisan tenaga dan sementara tidak bisa bekerja, sehingga sisi tubuh yang dikendalikannya lemas sampai selnya pulih.
 
 ## 8. Anamnesis
+
+### 8.1 Pertanyaan yang harus ditanyakan
 Kamu menanyakan kepada orang tua yang **melihat kejadian**, bukan hanya pada anak. Urutkan seperti berikut, dan perhatikan alasan tiap pertanyaan.
 
 1. **Kejangnya sendiri.** Tanyakan kapan mulai dan **berapa lama** (minta orang tua melihat jam), karena lama menentukan sederhana atau kompleks (batas 15 menit) dan perlu tidaknya obat (batas 5 menit); panik membuat 2 menit terasa 20 menit. Tanyakan **seluruh tubuh atau sebagian** (apakah satu tangan atau satu sisi wajah lebih dulu), karena fokal berarti kompleks. Tanyakan apakah **lidah tergigit atau mengompol**, karena itu tanda kesadaran benar-benar hilang dan membedakan kejang dari menggigil hebat (anak sadar penuh). Tanyakan **kesadaran sesudahnya dan berapa lama pulih**, karena pulih cepat menenangkan sedangkan pulih lambat membuat kita curiga infeksi otak atau penyebab lain.
@@ -206,15 +208,16 @@ Kamu menanyakan kepada orang tua yang **melihat kejadian**, bukan hanya pada ana
 4. **Kejang sebelumnya**, dengan atau tanpa demam, berapa kali, jenis dan lamanya. Kejang tanpa demam menunjuk ke epilepsi, dan kejang demam yang berulang memengaruhi keputusan profilaksis.
 5. **Riwayat keluarga:** kejang demam atau epilepsi pada orang tua dan saudara, karena ambang kejang diwariskan.
 6. **Perkembangan:** kehamilan, persalinan (prematur, asfiksia), kejang saat baru lahir, perkembangan motorik dan bicara. Ini penting karena semuanya tanda kelainan otak sebelumnya dan faktor risiko epilepsi. Tanyakan juga **imunisasi terbaru**, karena demam pascaimunisasi adalah pencetus yang umum.
-7. **Tanda bahaya (*red flag*)** yang menyarankan bukan kejang demam sederhana, beserta alasannya:
-  - *Muntah menyembur* dan *sakit kepala hebat*, karena tekanan di dalam tengkorak naik (**tekanan intrakranial**), biasanya akibat radang atau perdarahan di otak.
-  - *Leher kaku*, karena selaput otak yang meradang tertarik saat leher ditekuk dan otot leher mengencang sebagai refleks perlindungan.
-  - *Anak sangat lemas atau mengantuk berat*, karena kesadaran yang tetap turun berarti otak masih terganggu setelah kejang berhenti.
-  - *Ubun-ubun menonjol*, karena tekanan di dalam kepala naik, dan pada bayi tulang tengkorak belum menutup sehingga tekanan terlihat dari luar.
-  - *Bintik merah yang tidak hilang bila ditekan* (**petekie**), karena pembuluh darah kecil bocor akibat toksin kuman atau gangguan pembekuan, khas pada infeksi berat seperti meningokokus.
-  - *Kejang lama atau tidak kembali sadar*, karena otak tidak mampu menghentikan kejang sendiri atau ada kerusakan.
-  - *Riwayat jatuh dan cedera kepala*, karena perdarahan atau memar otak juga memicu kejang.
-  - *Kemungkinan menelan racun atau obat*, karena beberapa zat menurunkan ambang kejang.
+### 8.2 Tanda bahaya (*red flags*)
+Tanda berikut menyarankan bukan kejang demam sederhana, beserta alasannya:
+- *Muntah menyembur* dan *sakit kepala hebat*, karena tekanan di dalam tengkorak naik (**tekanan intrakranial**), biasanya akibat radang atau perdarahan di otak.
+- *Leher kaku*, karena selaput otak yang meradang tertarik saat leher ditekuk dan otot leher mengencang sebagai refleks perlindungan.
+- *Anak sangat lemas atau mengantuk berat*, karena kesadaran yang tetap turun berarti otak masih terganggu setelah kejang berhenti.
+- *Ubun-ubun menonjol*, karena tekanan di dalam kepala naik, dan pada bayi tulang tengkorak belum menutup sehingga tekanan terlihat dari luar.
+- *Bintik merah yang tidak hilang bila ditekan* (**petekie**), karena pembuluh darah kecil bocor akibat toksin kuman atau gangguan pembekuan, khas pada infeksi berat seperti meningokokus.
+- *Kejang lama atau tidak kembali sadar*, karena otak tidak mampu menghentikan kejang sendiri atau ada kerusakan.
+- *Riwayat jatuh dan cedera kepala*, karena perdarahan atau memar otak juga memicu kejang.
+- *Kemungkinan menelan racun atau obat*, karena beberapa zat menurunkan ambang kejang.
 
 > Latihan: sebutkan tiga pertanyaan anamnesis yang membedakan kejang demam dari meningitis dan alasannya. Jawab: kesadaran setelah kejang (otak meradang tetap terganggu), kaku kuduk atau muntah menyembur (selaput otak meradang dan tekanan kepala naik), dan ubun-ubun menonjol (tekanan kepala naik).
 
@@ -247,8 +250,11 @@ Prinsip: kejang demam sederhana pada anak yang sudah **kembali normal** **tidak 
 - **CT atau MRI kepala**, tidak rutin; dilakukan bila ada defisit saraf yang menetap, lingkar kepala membesar, riwayat trauma, atau kejang fokal berkepanjangan. Alasannya, CT memberi radiasi pada otak anak dan sering memerlukan sedasi, padahal hasilnya hampir selalu normal pada kejang demam sederhana.
 
 ## 11. Diagnosis dan diagnosis banding
+
+### 11.1 Kriteria diagnosis
 **Diagnosis** ditegakkan dari: umur 6 bulan–5 tahun, ada demam, kejang, dan **sudah menyingkirkan** infeksi SSP, gangguan metabolik, dan epilepsi. Urutan "menyingkirkan dulu" dipakai karena kejang demam adalah diagnosis eksklusi: penyakit berbahaya yang terlewat jauh lebih merugikan daripada beberapa pemeriksaan tambahan. Setiap diagnosis banding punya pembeda yang punya alasan sendiri.
 
+### 11.2 Diagnosis banding
 | Diagnosis banding | Pembeda dan alasannya |
 | --- | --- |
 | **Meningitis atau ensefalitis** (radang selaput atau jaringan otak) | Kesadaran tetap turun setelah kejang karena otak meradang, kaku kuduk karena selaput yang meradang tertarik, ubun-ubun menonjol karena tekanan kepala naik, cairan serebrospinal abnormal karena berisi sel radang |
@@ -286,7 +292,8 @@ Pertanyaan yang sering muncul: perlukah obat harian supaya tidak kejang lagi? Ja
 - **Antipiretik** (penurun demam) rutin saat demam **tidak terbukti** mencegah kejang. Alasannya, kejang dipicu oleh **kecepatan naik suhu** dan sitokin di otak, bukan suhu akhir; parasetamol bekerja lambat dan sering kejang terjadi di awal demam, sebelum orang tua tahu anak demam. Antipiretik tetap diberikan untuk **kenyamanan** anak, bukan untuk mencegah kejang.
 
 ## 14. Farmakologi dan penulisan resep
-### 14.1 Obat yang dipakai
+
+### 14.1 Obat dan cara kerjanya di tingkat molekul
 | Obat | Cara kerja | Indikasi di sini | Dosis | Hati-hati |
 | --- | --- | --- | --- | --- |
 | **Diazepam** (golongan benzodiazepin) | Menempel di celah α/γ2 reseptor GABA-A dan **menambah seberapa sering** kanal klorida membuka bila ada GABA, sehingga rem GABA lebih kuat dan neuron sulit menyala | Kejang >5 menit; profilaksis intermiten | Rektal 5 mg (<12 kg) atau 10 mg (≥12 kg); IV 0,3–0,5 mg/kgBB | Menekan napas, mengantuk; jangan lebih dari 2 dosis tanpa pengawasan |
@@ -295,7 +302,7 @@ Pertanyaan yang sering muncul: perlukah obat harian supaya tidak kejang lagi? Ja
 
 Pilihan ini masuk akal bila dihubungkan dengan patofisiologi: **diazepam menguatkan rem GABA** (yang melemah di otak demam), sedangkan **parasetamol menurunkan demam** lewat PGE2 (langkah 2 patofisiologi). Dua obat ini bekerja pada dua titik berbeda dari rantai yang sama. Dosis dihitung per berat badan karena obat tersebar dalam tubuh sebanding massa, dan dibuang oleh hati dan ginjal yang ukurannya juga sebanding. Pada parasetamol, di bawah 10 mg/kg efeknya kurang; di atas 15 mg/kg per kali dan lebih dari sekitar 75 mg/kg per hari hati bisa rusak karena produk sampingannya (**NAPQI**) melebihi kemampuan hati menetralkannya dengan zat pelindung glutation. Jarak 4–6 jam dan maksimal 5 kali sehari dipakai karena obat perlu waktu dibuang; memberi lebih sering membuat kadar menumpuk dan menaikkan risiko keracunan hati. Ibuprofen perlu dihindari saat dehidrasi atau muntah berat karena prostaglandin juga menjaga aliran darah ke **ginjal** dan melindungi **lambung**; saat anak kekurangan cairan ginjal sangat bergantung pada prostaglandin itu, sehingga ibuprofen dapat merusak ginjal.
 
-### 14.1b Cara kerja obat di tingkat molekul
+#### Cara kerja obat di tingkat molekul
 - **Diazepam (benzodiazepin)** adalah **modulator alosterik positif** reseptor GABA-A. "Alosterik" artinya ia menempel di tempat **selain** tempat GABA (celah α⁺/γ2⁻), dan "positif" artinya ia memperkuat kerja GABA. Ia **tidak membuka kanal sendiri**; ia hanya bekerja bila GABA sudah menempel, dan efeknya adalah **menambah frekuensi pembukaan kanal** (kanal lebih sering terbuka per satuan waktu, bukan lebih lama terbuka). Akibatnya lebih banyak klorida masuk, neuron lebih negatif, dan lebih sulit mencapai ambang. Karena butuh subunit γ2 dan GABA, kerjanya paling kuat di sinaps yang aktif, tempat yang justru sedang berlebihan menyala saat kejang. Diazepam sangat larut lemak sehingga cepat masuk otak, dan dimetabolisme hati menjadi senyawa aktif (nordiazepam) yang bertahan lama; itu sebabnya mengantuknya bisa berlangsung lama dan dosis ulang perlu hati-hati. Pada kejang yang sangat lama reseptor GABA-A di sinaps berkurang (ditarik masuk ke dalam sel), jadi benzodiazepin makin kurang efektif, dan itu alasan molekuler mengapa obat harus diberikan segera.
 - **Fenobarbital (barbiturat)** menempel di tempat lain pada reseptor GABA-A dan **memperpanjang lama** kanal terbuka (bukan menambah frekuensi). Pada konsentrasi tinggi ia dapat membuka kanal tanpa GABA, dan juga menghambat reseptor AMPA, sehingga menekan napas lebih kuat pada dosis tinggi.
 - **Fenitoin** menempel pada kanal natrium dan **menstabilkan keadaan inaktif**. Ia lebih kuat menghambat neuron yang menyala cepat (*use-dependent block*) karena kanal pada neuron yang sedang menyala berulang lebih sering berada di keadaan inaktif; neuron normal yang menyala jarang hampir tidak terganggu. Itu sebabnya ia berguna menghentikan kejang yang berkepanjangan.
@@ -303,10 +310,31 @@ Pilihan ini masuk akal bila dihubungkan dengan patofisiologi: **diazepam menguat
 - **Parasetamol** menghambat enzim **COX** di sistem saraf pusat sehingga pembuatan PGE2 turun dan titik setel hipotalamus kembali turun. Di hati, sekitar 90% diubah menjadi bentuk larut air oleh glukuronidasi dan sulfasi, sedangkan sebagian kecil diubah oleh **CYP2E1** menjadi **NAPQI** yang beracun; NAPQI normalnya langsung dinetralkan oleh **glutation**. Pada dosis berlebih glutation habis dan NAPQI merusak sel hati.
 - **Ibuprofen** menghambat **COX-1 dan COX-2** secara bersaing dan bisa dilepas kembali (reversibel). Karena COX-1 juga membuat prostaglandin yang melindungi lambung dan menjaga aliran darah ginjal, penghambatannya menjelaskan efek sampingnya.
 
-### 14.2 Cara menulis resep
+### 14.2 Prinsip pemilihan obat
+Pilihan obat pada kejang demam mengikuti tiga pertanyaan berurutan.
+1. **Apakah kejang sedang berlangsung lebih dari 5 menit?** Bila ya, beri **benzodiazepin** (diazepam rektal di rumah, diazepam atau midazolam di fasilitas). Alasannya, benzodiazepin menaikkan frekuensi pembukaan kanal klorida GABA-A sehingga rem neuron cepat menguat dan letupan listrik berhenti. Diazepam rektal dipilih di rumah karena tidak butuh jalur infus dan diserap cepat lewat mukosa dubur.
+2. **Apakah anak perlu pencegahan kambuh?** Pencegahan rutin dengan antikonvulsan harian (misalnya asam valproat atau fenobarbital) **tidak dianjurkan** pada kebanyakan anak. Alasannya, kejang demam umumnya jinak, tidak menimbulkan kerusakan otak atau epilepsi pada sebagian besar anak, sedangkan obat harian memiliki efek samping pada kognisi atau hati. Profilaksis intermiten saat demam hanya dipertimbangkan pada kriteria tertentu (kejang kompleks berulang, kejang lama, orang tua sangat cemas), dengan keputusan konsulen.
+3. **Apakah antipiretik perlu?** Parasetamol atau ibuprofen diberikan untuk **kenyamanan anak**, bukan untuk mencegah kejang. Alasannya, studi tidak menunjukkan antipiretik menurunkan angka kekambuhan, karena kejang dicetuskan oleh kenaikan suhu yang cepat dan sitokin demam, bukan tinggi suhu semata (masih dugaan mekanisme).
+
+### 14.3 Singkatan resep dalam bahasa Latin
+Resep ditulis dengan singkatan Latin supaya ringkas dan seragam di seluruh dunia. Alasannya, apoteker dan perawat dari mana pun membaca singkatan yang sama sehingga risiko salah baca berkurang. Berikut singkatan yang dipakai di kartu ini:
+- **R/** (*recipe*): "ambillah"; tanda awal setiap obat.
+- **S** (*signa*): tulis petunjuk pemakaian untuk pasien.
+- **Pro**: untuk siapa obat itu (nama, umur, berat badan).
+- **No.** (*numero*): jumlah obat, ditulis angka Romawi (contoh VI = 6, X = 10, XXX = 30).
+- **p.r.n.** (*pro re nata*): bila perlu.
+- **p.c.** (*post cibum*): sesudah makan; **a.c.** (*ante cibum*): sebelum makan.
+- **d.d.** atau **dd** (*da/detur dividendo*): per hari; **s.d.d.** atau **1 dd** = sekali sehari, **b.d.d.** atau **2 dd** = dua kali, **t.d.d.** atau **3 dd** = tiga kali, **q.d.s.** atau **4 dd** = empat kali sehari.
+- **h.s.** (*hora somni*) atau **n.** (*nocte*): sebelum tidur atau malam hari.
+- **u.c.** (*usus cognitus*): cara pakai sudah dijelaskan; **supp**: supositoria (obat dubur); **tab**: tablet; **syr**: sirup; **fl.**: botol; **cth**: sendok teh (5 mL); **gtt.**: tetes; **i.m.** = suntik otot; **i.v.** = suntik pembuluh darah.
+- **o.d.** (*oculus dexter*): mata kanan; **o.s.** (*oculus sinister*): mata kiri; **o.u.**: kedua mata.
+- **m.f.** (*misce fac*): campur; **det.** (*detur*): berikan; **iter**: ulangi.
+
+### 14.4 Contoh resep
 Resep memuat bagian-bagian yang masing-masing punya fungsi keselamatan: **Pro** menunjukkan untuk siapa obat itu (dosis bergantung umur dan berat), **S** (*signa*) memberi aturan pakai agar apoteker dan orang tua tidak salah, dan **No.** membatasi jumlah agar tidak berlebihan. Isinya: nama dan alamat dokter, tanggal, **R/** (*recipe*, "ambillah"), nama obat dan kekuatan, jumlah (angka romawi), **S** (*signa*, aturan pakai), nama dan umur pasien (**Pro:**).
 
-**Contoh: anak 2 tahun, 12 kg, kejang demam sederhana. Orang tua dibekali obat penurun demam dan obat bila kejang lagi, karena kejang berikutnya bisa terjadi di rumah, jauh dari fasilitas kesehatan, dan lima menit pertama sangat menentukan; orang tua yang sudah dilatih bisa memberi obat tanpa menunggu ambulans.**
+#### Resep 1: Anak 2 tahun, 12 kg, kejang demam sederhana
+Orang tua dibekali obat penurun demam dan obat bila kejang lagi, karena kejang berikutnya bisa terjadi di rumah, jauh dari fasilitas kesehatan, dan lima menit pertama sangat menentukan; orang tua yang sudah dilatih bisa memberi obat tanpa menunggu ambulans.
 ```
 R/ Paracetamol syr 120 mg/5 ml  fl. No. I
    S 3 dd cth I p.r.n. (bila demam)
@@ -314,11 +342,10 @@ R/ Diazepam supp 5 mg  tube No. II
    S u.c. (rektal, bila kejang >5 menit, ulang 1x bila masih kejang)
    Pro: An. A (2 th, 12 kg)
 ```
-Arti singkatan: **dd** = sehari, **cth** = sendok teh (5 ml), **p.r.n.** = bila perlu, **No.** = jumlah, **u.c.** = untuk keperluan, **supp** = supositoria (obat dubur).
 
 Hitung dosis parasetamol sebelum menulis, karena kesalahan dosis pada anak mudah terjadi (rentangnya sempit): 12 kg × 10–15 mg = 120–180 mg per kali. Sirup 120 mg/5 ml, satu sendok teh = 120 mg → masuk rentang aman.
 
-### 14.3 Monografi obat gaya MIMS (rujukan cepat)
+### 14.5 Monografi obat gaya MIMS (rujukan cepat)
 Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai dokter di klinik dan apotek) supaya kamu terbiasa membaca satu obat dari atas ke bawah: nama dan kandungan, merek, klasifikasi dan golongan, indikasi, dosis, waktu minum, kontraindikasi, kewaspadaan, efek samping, interaksi, kehamilan, sediaan, dan penyimpanan. Alasannya, saat menulis resep kamu perlu memastikan 15 hal ini, dan membacanya berurutan menghindari ada yang terlewat. **Catatan:** merek dan kemasan sering berubah dan setiap pabrik punya sediaan berbeda, jadi selalu cek etiket atau MIMS/BPOM yang terbaru; dosis tetap diverifikasi ke PPK dan konsulen. Singkatan: **OAINS** = obat antiinflamasi nonsteroid; **COX** = siklooksigenase; **SSP** = sistem saraf pusat.
 
 #### Diazepam
@@ -382,10 +409,13 @@ Bagian ini meniru susunan *MIMS Drug Reference* (buku rujukan obat yang dipakai 
 | **Peran pada penyakit ini** | Antipiretik alternatif; tidak mencegah kejang. |
 
 ## 15. Edukasi dan terapi non-farmakologis
+
+### 15.1 Yang dikatakan kepada pasien dan keluarga
 Edukasi adalah **terapi utama** pada kejang demam sederhana. Alasannya, obat rutin tidak diperlukan, jadi yang paling bermanfaat adalah orang tua yang **tahu apa yang harus dilakukan**; kepanikan membuat orang tua melakukan hal berbahaya atau terlambat membawa anak. Banyak orang tua mengira anaknya akan meninggal atau menjadi bodoh, dan kecemasan itulah yang paling merugikan.
 
 - Jelaskan bahwa kejang demam umumnya **jinak dan tidak merusak otak** bila singkat, dengan prognosis baik. Alasannya, penelitian jangka panjang tidak menunjukkan penurunan kecerdasan pada kejang demam sederhana dan kematian hampir tidak ada.
 - **Ajarkan** apa yang dilakukan saat kejang: baringkan miring (agar lendir dan muntahan mengalir keluar, bukan ke paru), **jangan** masukkan benda ke mulut (lidah tidak bisa tertelan, dan benda justru mematahkan gigi atau menyumbat napas), jangan menahan gerakan (kejang tidak bisa dihentikan dengan kekuatan, dan menahan berisiko mematahkan tulang), hitung waktu (5 menit adalah batas obat, 15 menit batas kompleks), bawa ke fasilitas kesehatan bila >5 menit, kejang berulang, atau anak tidak kembali sadar.
+### 15.2 Terapi non-farmakologis dan tindakan di rumah
 - Saat demam: beri parasetamol (untuk kenyamanan), pakaian tipis (agar panas mudah lepas), minum cukup (mengganti cairan yang hilang), kompres hangat bukan air dingin atau alkohol. Air dingin membuat pembuluh kulit menyempit dan anak menggigil sehingga tubuh justru memproduksi lebih banyak panas, dan alkohol diserap lewat kulit sehingga bisa meracuni anak.
 - Sampaikan peluang **kambuh** (sekitar 1 dari 3) dan peluang menjadi epilepsi yang **kecil** (sekitar 2–7%), supaya orang tua tahu apa yang realistis dan tidak terlalu cemas atau terlalu santai.
 - **Imunisasi tetap dilanjutkan.** Demam setelah imunisasi memang bisa memicu kejang, tetapi kejang demam sederhana tidak merusak otak, sedangkan penyakit yang dicegah (campak, pertusis, meningitis oleh Hib atau pneumokokus) sendiri dapat menyebabkan kejang yang jauh lebih berbahaya. Manfaat imunisasi lebih besar daripada risikonya.
@@ -405,6 +435,7 @@ Edukasi adalah **terapi utama** pada kejang demam sederhana. Alasannya, obat rut
 - **Prognosis:** sangat baik. Perkembangan saraf dan kecerdasan sama dengan anak lain pada kejang demam sederhana, karena kejangnya singkat dan tidak merusak otak. Angka kematian praktis nol. Alasan lain: otak makin matang (rem GABA menguat, kanal ion stabil) sehingga jendela rawan menutup di sekitar umur 5 tahun.
 
 ## 18. Kapan merujuk dan contoh SBAR
+### 18.1 Kriteria rujukan
 **Rujuk** (atau konsultasi spesialis anak atau saraf) bila:
 - Kejang >15 menit atau masih kejang setelah diazepam 2 kali. Alasannya, benzodiazepin sudah gagal, status epileptikus mengancam, dan puskesmas tidak punya obat lini kedua serta pemantauan napas yang cukup.
 - Kejang fokal atau kompleks, karena mungkin ada kelainan di otak yang perlu dicari (CT, MRI, EEG).
@@ -412,6 +443,7 @@ Edukasi adalah **terapi utama** pada kejang demam sederhana. Alasannya, obat rut
 - Kesadaran tidak pulih atau ada tanda rangsang meningeal, karena itu tanda infeksi atau proses lain di otak.
 - Dugaan kelainan struktural atau metabolik, atau fasilitas tidak memadai untuk pungsi lumbal atau CT. Di sini alasannya bukan penyakitnya, melainkan kemampuan fasilitas menanganinya.
 
+### 18.2 Contoh SBAR
 **SBAR** (*Situation, Background, Assessment, Recommendation*) adalah cara melapor singkat dan terstruktur ke konsulen. Konsulen harus mendengar hal terpenting dulu dan dalam urutan yang sama setiap kali, supaya informasi penting tidak tertinggal saat panik. **S** menjelaskan masalah, **B** memberi konteks, **A** menyampaikan penilaianmu, **R** menyebut yang kamu minta.
 - **S:** "Selamat malam dok, saya dr. A dari puskesmas X. Anak laki-laki 18 bulan dengan kejang demam kompleks, kejang 20 menit, sekarang sudah berhenti tetapi anak masih mengantuk."
 - **B:** "Demam 1 hari, kejang umum 2 kali dalam 12 jam. Tidak ada riwayat kejang sebelumnya. Sudah diberi diazepam rektal 10 mg dua kali. Imunisasi lengkap."
@@ -419,6 +451,7 @@ Edukasi adalah **terapi utama** pada kejang demam sederhana. Alasannya, obat rut
 - **R:** "Mohon dirujuk untuk observasi dan pungsi lumbal. Kami kirim dengan oksigen dan akses vena."
 
 ## 19. Kasus latihan
+### 19.1 Kasus 1
 **Kasus.** Seorang anak perempuan 14 bulan dibawa orang tuanya ke puskesmas karena kejang. Demam sejak kemarin, hari ini kejang seluruh tubuh sekitar 3 menit, setelah itu menangis dan kembali sadar. Pemeriksaan: suhu 39 °C, faring hiperemis, tidak ada kaku kuduk, anak aktif.
 
 **Pertanyaan latihan:**
@@ -430,7 +463,18 @@ Edukasi adalah **terapi utama** pada kejang demam sederhana. Alasannya, obat rut
 
 **Jawaban garis besar:** (1) kejang demam sederhana pada ISPA: umur 14 bulan, kejang umum <15 menit, sekali dalam 24 jam, sadar kembali; (2) dipertimbangkan pada 12–18 bulan, tetapi tidak wajib bila tidak ada tanda meningitis, anak sadar penuh, dan sumber demam jelas; (3) parasetamol, dan bekal diazepam rektal bila diputuskan; (4) edukasi bagian 15; (5) rantai patofisiologi bagian 5.
 
-**Roleplay dengan GPT:** minta GPT berperan sebagai ibu pasien yang panik, lalu sebagai konsulen anak yang menyela dengan pertanyaan. Kamu menjawab, GPT yang menilai.
+### 19.2 Kasus 2
+**Kasus.** Anak laki-laki 3 tahun, demam 2 hari. Hari ini kejang pada tangan dan kaki **kanan saja** selama sekitar **20 menit**, lalu **kejang lagi 6 jam kemudian**. Setelah kejang pertama, lengan kanannya lemah selama 1 jam. Suhu 39,4 °C, anak mengantuk tetapi bisa dibangunkan.
+**Pertanyaan latihan:** (1) Jenis kejang demamnya dan tiga alasannya? (2) Apa yang kamu lakukan bila ia kejang lagi di depanmu? (3) Pemeriksaan apa yang perlu dan mengapa? (4) Apakah perlu rujuk?
+**Jawaban garis besar:** (1) **kejang demam kompleks**: fokal (satu sisi), lama >15 menit, dan berulang dalam 24 jam; (2) amankan jalan napas, oksigen, **diazepam rektal** sesuai berat badan (cek dosis ke PPK dan konsulen) dan cari akses vena; (3) gula darah, elektrolit, darah lengkap, dan **pertimbangkan pungsi lumbal, CT/MRI, dan EEG** karena kejang kompleks bisa disebabkan infeksi atau kelainan otak; (4) **ya, rujuk** untuk observasi dan penyebab. Alasannya, ciri fokal dan lama menyarankan proses di otak yang harus disingkirkan.
+
+### 19.3 Latihan roleplay dengan GPT
+Salin prompt berikut ke ChatGPT lalu jawab seperti di ruang praktik. Alasannya, mengulang anamnesis, pemeriksaan, dan keputusan dengan lisan melatih urutan berpikir yang akan dipakai di stase.
+
+> Kamu adalah ibu dari seorang anak 14 bulan yang baru kejang demam dan sangat panik. Jawab pertanyaan anamnesisku sebagai orang tua tanpa menyebut diagnosis. Setelah aku selesai, nilai apakah aku menanyakan lama kejang, tanda bahaya meningitis, riwayat keluarga, dan imunisasi; apakah aku bisa membedakan sederhana dan kompleks; apakah resep dan edukasi yang kuberikan tepat. Beri skor per bagian dan 3 saran perbaikan.
 
 ## 20. Rujukan gambar dan bacaan di buku
-Untuk gambar dan penjelasan tambahan yang tidak dimuat di sini, lihat: Color Atlas of Neurology (Rohkamm) hlm. 193–196 (jenis kejang, EEG, klasifikasi epilepsi); Crash Course Neurology hlm. 28 (ritme EEG) dan bab epilepsi; Adams and Victor 8th ed. bab 16 (kejang demam dalam bagian kejang pada anak); Harrison's Neurology in Clinical Medicine bab kejang dan epilepsi.
+- **Rohkamm R. Color Atlas of Neurology**, hlm. 193–196: jenis kejang, EEG, klasifikasi epilepsi.
+- **Crash Course Neurology**, hlm. 28 (ritme EEG) dan bab epilepsi.
+- **Adams and Victor's Principles of Neurology**, 8th ed., bab 16: kejang demam dalam bagian kejang pada anak.
+- **Harrison's Principles of Internal Medicine**, bab kejang dan epilepsi (Neurology in Clinical Medicine).
