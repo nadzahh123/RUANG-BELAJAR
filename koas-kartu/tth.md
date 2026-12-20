@@ -52,7 +52,7 @@ Sinyal dari otot kepala dan leher masuk ke **kompleks trigeminoservikal** (nukle
 ![Jalur nyeri migren dan TTH](koas-img/pmc-tth-vs-migraine-pathways.jpg)
 *Gambar: Jalur nosiseptif pada migren (kiri) dan nyeri kepala tipe tegang (kanan). Pada kedua penyakit sinyal dari perifer naik lewat ganglion trigeminal dan nukleus spinalis trigeminal atau ganglion akar dorsal C1–C2 ke talamus (nukleus ventral posteromedial) dan korteks somatosensorik. Pada migren sumber utamanya nosiseptor di duramater dan pembuluh (hijau di selaput otak); pada TTH sumbernya nosiseptor otot dan jaringan perikranial. Sumber: Onan D dkk. J Headache Pain 2023;24:92. doi: 10.1186/s10194-023-01614-0 (CC BY; PMC10360340).*
 
-## 3. Etiologi dan pencetus
+## 3. Etiologi dan faktor pencetus
 Penyebab dasar TTH **belum diketahui pasti**, tetapi pencetusnya sangat dikenal. Setiap pencetus ditulis bersama alasannya.
 - **Stres psikologis dan kecemasan.** Alasannya, stres menaikkan ketegangan otot (otot rahang, bahu, dan leher mengencang tanpa disadari) dan juga menurunkan efektivitas sistem penghambat nyeri turun.
 - **Postur buruk dan kerja lama di depan layar atau ponsel** (leher menunduk). Alasannya, otot leher dan bahu berkontraksi terus-menerus melawan gravitasi (lihat 2.1), yang menimbulkan penumpukan asam laktat dan kelelahan otot.
@@ -289,7 +289,7 @@ Untuk **TTH kronik**, frekuensi ≥15 hari per bulan (≥180 hari per tahun) sel
 | **Depresi** | Nyeri kepala hanyalah salah satu gejala somatik; mood rendah dan anhedonia menonjol. |
 | **Meningitis atau perdarahan subaraknoid** | Mendadak/berat, demam, kaku kuduk, penurunan kesadaran. |
 
-## 12. Tatalaksana akut
+## 12. Tatalaksana
 ### 12.1 Tujuan dan prinsip
 Tujuan pengobatan serangan adalah **meredakan nyeri dalam 1–2 jam** tanpa memicu nyeri kepala akibat obat. Alasannya, obat yang dipakai terlalu sering justru membuat nyeri kepala lebih sering (bagian 16), sehingga pengobatan harus **cepat, sederhana, dan dibatasi**. Prinsipnya **pakai obat sederhana dahulu, dosis cukup, minum saat nyeri mulai**, karena obat bekerja lebih baik sebelum sensitisasi sentral berkembang.
 
@@ -313,7 +313,7 @@ Tujuan pengobatan serangan adalah **meredakan nyeri dalam 1–2 jam** tanpa memi
 - **Minum air, makan teratur.** Alasannya, dehidrasi dan lapar adalah pencetus.
 - **Hindari layar lama.** Alasannya, kelelahan mata dan postur menunduk memperberat.
 
-## 13. Pencegahan dan profilaksis
+## 13. Pencegahan dan tatalaksana jangka panjang
 ### 13.1 Siapa yang perlu profilaksis
 Pertimbangkan bila **TTH episodik sering** yang mengganggu, **TTH kronik**, atau obat akut yang tidak membantu atau menimbulkan MOH. Alasannya, profilaksis menurunkan frekuensi sehingga paparan obat akut berkurang dan risiko MOH menurun. Tujuan realistis adalah mengurangi frekuensi atau intensitas **sekitar 50%**, bukan menghilangkan sama sekali. Obat dimulai dari dosis rendah, dinaikkan perlahan, dicoba **2–3 bulan** pada dosis efektif sebelum dinilai gagal. Alasannya, efeknya butuh waktu, sehingga menilai terlalu cepat membuat obat yang sebenarnya cocok ditinggalkan.
 

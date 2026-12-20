@@ -49,7 +49,7 @@ Ini adalah **pembeda paling penting** antara stroke dan Bell di samping tempat t
 ### 2.4 Fisiologi saraf tepi: bagaimana saraf hantar sinyal dan pulih
 Akson saraf fasialis dibungkus **mielin** yang dibuat **sel Schwann**, dan mielin memungkinkan potensial aksi melompat antar **nodus Ranvier** (hantaran saltatorik) sehingga sinyal cepat. Alasannya, bila mielin rusak atau akson tertekan, hantaran melambat atau berhenti dan otot lumpuh walaupun ototnya sehat. Bila akson putus, bagian di bawah titik putus akan mengalami **degenerasi Wallerian** (bagian 5.4) dan baru dapat pulih setelah akson tumbuh kembali dengan kecepatan sekitar **1 mm per hari**. Alasannya, ini menjelaskan mengapa lesi ringan (hantaran terblok) pulih dalam minggu, sedangkan lesi berat butuh berbulan-bulan.
 
-## 3. Etiologi
+## 3. Etiologi dan faktor pencetus
 ### 3.1 Penyebab Bell: dugaan infeksi virus
 Penyebab pasti Bell **tidak diketahui**, tetapi bukti terkuat menunjuk pada **reaktivasi virus herpes laten**:
 - **Virus herpes simpleks tipe 1 (HSV-1)** ditemukan dalam DNA cairan saraf fasialis pada sebagian pasien yang menjalani operasi dekompresi (Murakami 1996), dan pada tikus, inokulasi HSV-1 ke telinga atau wajah menimbulkan kelumpuhan wajah. Alasannya, HSV-1 bersembunyi laten di ganglion sensorik (termasuk **ganglion genikulatum**) setelah infeksi pertama, lalu dapat aktif kembali oleh stres, infeksi, demam, atau penurunan imunitas.
@@ -285,7 +285,7 @@ Tujuan pengobatan Bell adalah **(1) mempercepat dan menyempurnakan pemulihan sar
 ### 12.6 Tindak lanjut
 **Kontrol dalam 1–2 minggu** lalu **sebulan sekali**. Nilai derajat House-Brackmann. **Rujuk bila tidak ada tanda pemulihan setelah 3 minggu atau tidak pulih lengkap setelah 3–4 bulan.** Alasannya, kasus yang tidak pulih perlu pencarian penyebab lain (tumor) atau rehabilitasi dan tindakan lanjutan.
 
-## 13. Pencegahan dan pengelolaan sekuel
+## 13. Pencegahan dan tatalaksana jangka panjang
 - **Pencegahan primer**: tidak ada cara pasti mencegah Bell. Kendalikan **diabetes dan hipertensi** serta **vaksinasi** (influenza, herpes zoster pada usia ≥50 bila tersedia) untuk risiko herpes. Alasannya, vaksin zoster menurunkan reaktivasi VZV.
 - **Pencegahan komplikasi mata** (bagian 12.4). Alasannya, ini mencegah kebutaan.
 - **Pencegahan sinkinesis:** latihan wajah dengan **umpan balik EMG** (*biofeedback*) dan **gerakan kecil terkontrol** (tidak memaksa gerakan besar). Alasannya, pelatihan ulang saraf memutus pola gerak yang salah. Hindari stimulasi listrik kuat.

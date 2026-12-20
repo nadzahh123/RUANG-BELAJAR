@@ -26,7 +26,7 @@ Di dasar tiap kanal ada **ampula** yang berisi **krista** dengan sel rambut dan 
 *Gambar: Arah kinosilia dan respons terbesar tiap krista. Pada kanal horizontal, aliran endolimfe menuju utrikulus (*utrikulopetal*) merangsang; pada kanal posterior dan anterior, aliran menjauhi utrikulus (*utrikulofugal*) merangsang. Sumber: Hornibrook J. Int J Otolaryngol 2011:835671. doi: 10.1155/2011/835671 (CC BY; PMC3144715).*
 Perbedaan arah ini penting karena menentukan **arah nistagmus**: rangsangan kanal posterior menghasilkan gerak mata ke atas dan berputar (*upbeat-torsional*), rangsangan kanal horizontal menghasilkan gerak mata horizontal, dan rangsangan kanal anterior menghasilkan gerak mata ke bawah dan berputar (*downbeat-torsional*). Alasannya, setiap kanal terhubung lewat inti vestibularis ke otot mata tertentu sehingga mata bergerak pada bidang kanal itu (VOR). Karena itu **arah nistagmus mengungkap kanal yang terkena**.
 
-## 3. Etiologi
+## 3. Etiologi dan faktor pencetus
 - **Idiopatik (sekitar 50–70%)**: tidak ditemukan penyebab. Alasannya, penuaan dan perubahan metabolisme kalsium melemahkan perlekatan otokonia secara bertahap tanpa kejadian khusus.
 - **Trauma kepala** (bahkan ringan). Alasannya, benturan melepaskan otokonia secara mekanik dari makula; BPPV pasca-trauma sering bilateral dan lebih sulit.
 - **Neuritis vestibularis dan penyakit Ménière.** Alasannya, kerusakan dan perubahan cairan melemahkan makula utrikulus.
@@ -252,7 +252,7 @@ Karena variasinya banyak, pada FKTP cukup mengenali kanal horizontal dan **meruj
 ### 12.7 Tindak lanjut
 **Nilai ulang dalam 1 bulan**. Alasannya, BPPV sembuh sendiri pada banyak pasien, tetapi gejala yang menetap perlu dievaluasi untuk **kegagalan manuver, kesalahan diagnosis, atau penyebab lain**. Edukasi tentang **kemungkinan kambuh** dan cara mengenali serta menangani dini.
 
-## 13. Pencegahan kekambuhan dan komplikasi pencegahan
+## 13. Pencegahan dan tatalaksana jangka panjang
 - **Koreksi vitamin D dan kalsium** bila rendah; **osteoporosis diobati**. Alasannya, memperkuat dasar penyebab (bagian 5.2).
 - **Hindari posisi kepala ekstrem berkepanjangan** dan **tirah baring** bila tidak perlu; mobilisasi dini pada pasien pascaoperasi. Alasannya, kepala yang lama dalam posisi sama membuat partikel menetap.
 - **Edukasi tidur dengan kepala sedikit tinggi** (dua bantal) pada awal setelah manuver bila nyaman (tidak wajib). Alasannya, mengurangi paparan posisi pemicu sementara.
