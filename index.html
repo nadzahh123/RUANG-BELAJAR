@@ -4942,7 +4942,7 @@ function vLite(){
   const {lid, lite:k} = ui.ws, l = lecById(lid), L = LITE[k-1], dn = liteDone(lid, k);
   const sums = allSummaries().filter(s => s.lecture === lid), qz = allQuizzes().filter(q => q.lecture === lid);
   let sumBtn = sums.length ? '<a class="btn solid" href="#rangkuman" data-act="opensum" data-id="'+sums[0].id+'">📖 Buka rangkuman</a>' : '<a class="btn solid" href="#rangkuman" data-act="wsclose">📖 Buka tab Rangkuman</a>';
-  const pdfN = 'Rangkuman-Repro-KUL-'+l.no+'.pdf', pdf = l.block === "repro" && downloadsCard().includes('files/'+pdfN) ? '<a class="btn tiny view" data-name="'+pdfN+'" data-title="Rangkuman KUL '+l.no+'" href="files/'+pdfN+'">📄 Baca PDF rangkuman</a>' : '';
+  const pdfN = 'Rangkuman-'+(l.block === "neuro" ? 'Neuro' : 'Repro')+'-KUL-'+l.no+'.pdf', pdf = (l.block === "repro" || l.block === "neuro") && downloadsCard().includes('files/'+pdfN) ? '<a class="btn tiny view" data-name="'+pdfN+'" data-title="Rangkuman KUL '+l.no+'" href="files/'+pdfN+'">📄 Baca PDF rangkuman</a>' : '';
   if (!sums.length && pdf) sumBtn = pdf.replace('btn tiny view', 'btn solid view');
   let body = '';
   if (k === 1) { const vv = vidsOf(lid); body = '<div class="row">'+sumBtn+(vv.length?'<a class="btn tiny" href="'+esc(vv[0].u)+'" target="_blank" rel="noopener">▶ Video pengantar</a>':'')+(l.ppt?'<a class="btn tiny" href="'+esc(l.ppt)+'" target="_blank" rel="noopener">PPT ↗</a>':'')+'</div>'+pendalamanCard(lid)+
@@ -5673,7 +5673,11 @@ function speakBtn(text){ return '<button class="speak" data-act="speak" data-tex
 
 /* ---------- RANGKUMAN ---------- */
 function subify(h){ return String(h||"").replace(/<p><b>(\d+(?:\.\d+)+\.?\s[^<]*)<\/b><\/p>/g, '<p class="sub">$1</p>'); }
+const NEURO_RK = {
+  2: ["Pemeriksaan Diagnostik Syaraf: X-ray, CT, MRI, SPECT/PET, Doppler, Angiografi", "2,0 MB"]
+};
 function downloadsCard(){
+  if (S.activeBlock === "neuro") return dlCard("Rangkuman per KUL (PDF)", "Satu PDF per KUL, dibuat berurutan sesuai jadwal belajarmu.", Object.keys(NEURO_RK).map(n => ["Rangkuman KUL "+n, NEURO_RK[n][0], "Rangkuman-Neuro-KUL-"+n, NEURO_RK[n][1], ""]));
   if (S.activeBlock === "repro") return dlCard("Drill soal Repro (PDF)", "Soal kating + soal latihan diacak total. Kunci dan pembahasan di bagian belakang.", [
     ["Drill Campur Acak", "589 soal (kating UAB 2019–2023 + HOTS), 53 bergambar, tanpa duplikat", "Drill-Repro-Campur-Acak", "8,1 MB", ""],
     ["Soal HOTS Baru", "210 soal vignette HOTS (KUL 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20, 21, 22), 25 bergambar, diacak total", "Soal-HOTS-Repro-Campur-Acak", "3,4 MB", ""]
