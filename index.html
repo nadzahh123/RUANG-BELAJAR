@@ -743,7 +743,7 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
    ENGLISH · PROGRAM IELTS 60 HARI (v2, Nov 2026)
    Metode: input masif → spaced repetition → output bertahap → IELTS prep
    ============================================================ */
-const E2_START_DEFAULT = "2026-12-17";
+const E2_START_DEFAULT = "2026-12-25";
 const E2_LEN = 56;
 
 /* Riset yang dipakai (ditampilkan di "Cara kerja program") */
@@ -1853,6 +1853,13 @@ function E2(){ if (!S.e2) S.e2 = {};
     if (e.dd && typeof e.dd === "object") e.dd.from = "2026-12-17";
     e.ep = {from:"2026-12-20", s:{}};
     e.start = "2026-12-17"; e.misc.s1217 = 1; }
+  if (!e.misc.s1225) { /* mulai ulang: hari ini (2026-12-26) = Day 2, jadi Day 1 = 2026-12-25 (permintaan Nadia); progres harian dicadangkan di S.e2old1225; flashcard & progres dikte tetap; grammar dan evaluasi per hari direset */
+    S.e2old1225 = JSON.parse(JSON.stringify(e));
+    ["done","steps","notes","rd","lmin","busy","sc","wr","sp","refl","seen","gr","ev"].forEach(k => e[k] = {});
+    if (e.song && typeof e.song === "object") Object.values(e.song).forEach(x => { if (x) delete x.ok; });
+    if (e.dd && typeof e.dd === "object") e.dd.from = "2026-12-25";
+    e.ep = {from:"2026-12-28", s:{}};
+    e.start = "2026-12-25"; e.misc.s1225 = 1; }
   if (e.newPerDay == null) e.newPerDay = 10; if (e.awl == null) e.awl = true; if (e.awlIdx == null) e.awlIdx = 0; if (!e.time) e.time = (S.eng && S.eng.time) || "19:30";
   return e; }
 function e2DayNo(t){ return diffDays(E2().start, t || todayISO()) + 1; }
