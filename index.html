@@ -5675,7 +5675,8 @@ function speakBtn(text){ return '<button class="speak" data-act="speak" data-tex
 function subify(h){ return String(h||"").replace(/<p><b>(\d+(?:\.\d+)+\.?\s[^<]*)<\/b><\/p>/g, '<p class="sub">$1</p>'); }
 const NEURO_RK = {
   2: ["Pemeriksaan Diagnostik Syaraf: X-ray, CT, MRI, SPECT/PET, Doppler, Angiografi", "2,7 MB"],
-  9: ["Penunjang Diagnosis: Lumbal Pungsi, EEG, EMG, Elektronistagmografi", "1,2 MB"]
+  3: ["Penurunan Kesadaran: Koma, Herniasi, Diagnosis Banding, Mati Batang Otak", "1,6 MB"],
+  9: ["Penunjang Diagnosis: Lumbal Pungsi, EEG, EMG, Elektronistagmografi", "1,6 MB"]
 };
 function downloadsCard(){
   if (S.activeBlock === "neuro") return dlCard("Rangkuman per KUL (PDF)", "Satu PDF per KUL, dibuat berurutan sesuai jadwal belajarmu.", Object.keys(NEURO_RK).map(n => ["Rangkuman KUL "+n, NEURO_RK[n][0], "Rangkuman-Neuro-KUL-"+n, NEURO_RK[n][1], ""]));
