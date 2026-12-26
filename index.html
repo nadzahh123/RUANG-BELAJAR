@@ -743,7 +743,7 @@ nav.tabs a.tab-eng[aria-current="page"]{color:#fff;background:var(--pop)}
    ENGLISH · PROGRAM IELTS 60 HARI (v2, Nov 2026)
    Metode: input masif → spaced repetition → output bertahap → IELTS prep
    ============================================================ */
-const E2_START_DEFAULT = "2026-12-17";
+const E2_START_DEFAULT = "2026-12-25";
 const E2_LEN = 56;
 
 /* Riset yang dipakai (ditampilkan di "Cara kerja program") */
@@ -1853,6 +1853,13 @@ function E2(){ if (!S.e2) S.e2 = {};
     if (e.dd && typeof e.dd === "object") e.dd.from = "2026-12-17";
     e.ep = {from:"2026-12-20", s:{}};
     e.start = "2026-12-17"; e.misc.s1217 = 1; }
+  if (!e.misc.s1225) { /* mulai ulang: hari ini (2026-12-26) = Day 2, jadi Day 1 = 2026-12-25 (permintaan Nadia); progres harian dicadangkan di S.e2old1225; flashcard & progres dikte tetap; grammar dan evaluasi per hari direset */
+    S.e2old1225 = JSON.parse(JSON.stringify(e));
+    ["done","steps","notes","rd","lmin","busy","sc","wr","sp","refl","seen","gr","ev"].forEach(k => e[k] = {});
+    if (e.song && typeof e.song === "object") Object.values(e.song).forEach(x => { if (x) delete x.ok; });
+    if (e.dd && typeof e.dd === "object") e.dd.from = "2026-12-25";
+    e.ep = {from:"2026-12-28", s:{}};
+    e.start = "2026-12-25"; e.misc.s1225 = 1; }
   if (e.newPerDay == null) e.newPerDay = 10; if (e.awl == null) e.awl = true; if (e.awlIdx == null) e.awlIdx = 0; if (!e.time) e.time = (S.eng && S.eng.time) || "19:30";
   return e; }
 function e2DayNo(t){ return diffDays(E2().start, t || todayISO()) + 1; }
@@ -3855,7 +3862,8 @@ const STEPS = [
 
 const BLOCKS_DEFAULT = [
   {id:"uro", name:"Urogenital", start:"2026-09-28", uab:"2026-10-26", tentative:true},
-  {id:"repro", name:"Reproduksi", start:"2026-11-02", uab:"2026-11-30", tentative:false}
+  {id:"repro", name:"Reproduksi", start:"2026-11-02", uab:"2026-11-30", tentative:false},
+  {id:"neuro", name:"Neuropsikiatri", start:"2026-12-28", uab:"2027-01-25", tentative:true}
 ];
 
 const LECTURES_DEFAULT = [
@@ -3910,7 +3918,35 @@ const LECTURES_DEFAULT = [
   {id:"r23", block:"repro", no:23, title:"Tumor Genitalia Eksterna", en:"vulvar vaginal cervical tumor", tent:true},
   {id:"r24", block:"repro", no:24, title:"Tumor Genitalia Interna", en:"endometrial ovarian tumor gestational trophoblastic disease", tent:true},
   {id:"r25", block:"repro", no:25, disc:"pa", title:"Patologi Anatomi Sistem Reproduksi", en:"pathology female reproductive system", tent:true},
-  {id:"r26", block:"repro", no:26, disc:"mikro", title:"Mikrobiologi dan Parasitologi Sistem Reproduksi", en:"microbiology sexually transmitted infections Gardnerella Toxoplasma", tent:true}
+  {id:"r26", block:"repro", no:26, disc:"mikro", title:"Mikrobiologi dan Parasitologi Sistem Reproduksi", en:"microbiology sexually transmitted infections Gardnerella Toxoplasma", tent:true},
+  {id:"n2", block:"neuro", no:2, title:"Pemeriksaan Diagnostik Syaraf", en:"neurological examination cranial nerves reflexes motor sensory", tent:true},
+  {id:"n3", block:"neuro", no:3, title:"Penurunan Kesadaran", en:"decreased consciousness coma Glasgow coma scale herniation", tent:true},
+  {id:"n4", block:"neuro", no:4, title:"Nyeri Kepala", en:"headache migraine tension cluster", tent:true},
+  {id:"n5", block:"neuro", no:5, title:"Kejang dan Epilepsi", en:"seizure epilepsy status epilepticus antiepileptic", tent:true},
+  {id:"n6", block:"neuro", no:6, title:"Stroke", en:"ischemic hemorrhagic stroke", tent:true},
+  {id:"n7", block:"neuro", no:7, title:"Penyakit Medulla Spinalis", en:"spinal cord disease myelopathy", tent:true},
+  {id:"n8", block:"neuro", no:8, title:"Penyakit di Sistem Saraf Tepi (SST)", en:"peripheral nervous system disease neuropathy Guillain-Barre", tent:true},
+  {id:"n9", block:"neuro", no:9, title:"Penunjang Diagnosis Sistem Saraf", en:"CT MRI EEG EMG lumbar puncture", tent:true},
+  {id:"n10", block:"neuro", no:10, title:"Gangguan Pergerakan", en:"movement disorders Parkinson tremor dystonia", tent:true},
+  {id:"n11", block:"neuro", no:11, title:"Penyakit Neuromuskular dan Lesi Nervi Kranialis", en:"myasthenia gravis neuromuscular cranial nerve palsy", tent:true},
+  {id:"n12", block:"neuro", no:12, title:"Infeksi Sistem Syaraf (1)", en:"meningitis encephalitis", tent:true},
+  {id:"n13", block:"neuro", no:13, disc:"pa", title:"Patologi Anatomi Sistem Syaraf", en:"neuropathology brain tumor", tent:true},
+  {id:"n14", block:"neuro", no:14, title:"Infeksi Sistem Syaraf (2)", en:"brain abscess tuberculous meningitis neurocysticercosis", tent:true},
+  {id:"n15", block:"neuro", no:15, title:"Rehabilitasi di Bidang Neurologi", en:"neurological rehabilitation", tent:true},
+  {id:"n16", block:"neuro", no:16, disc:"farmako", title:"Farmakologi Obat Sistem Saraf Pusat", en:"CNS pharmacology antiepileptic anesthetics", tent:true},
+  {id:"n17", block:"neuro", no:17, title:"Pengantar Ilmu Psikiatri", en:"introduction psychiatry mental status examination", tent:true},
+  {id:"n18", block:"neuro", no:18, title:"Gangguan Mental Organik", en:"organic mental disorder delirium dementia", tent:true},
+  {id:"n19", block:"neuro", no:19, title:"Ketergantungan dan Intoksikasi Zat Psikoaktif dan Narkoba", en:"substance dependence intoxication opioid alcohol", tent:true},
+  {id:"n20", block:"neuro", no:20, title:"Gangguan Kepribadian", en:"personality disorders", tent:true},
+  {id:"n21", block:"neuro", no:21, title:"Gangguan Tidur", en:"sleep disorders insomnia", tent:true},
+  {id:"n22", block:"neuro", no:22, title:"Gangguan Neurotik (Cemas)", en:"anxiety disorders panic OCD", tent:true},
+  {id:"n23", block:"neuro", no:23, title:"Gangguan Penyesuaian", en:"adjustment disorder stress", tent:true},
+  {id:"n24", block:"neuro", no:24, title:"Gangguan Afektif", en:"mood disorders depression bipolar", tent:true},
+  {id:"n25", block:"neuro", no:25, title:"Gangguan Psikotik", en:"psychotic disorders schizophrenia", tent:true},
+  {id:"n26", block:"neuro", no:26, disc:"etik", title:"Etik", en:"psychiatric ethics", tent:true},
+  {id:"n27", block:"neuro", no:27, title:"Gawat Darurat Psikiatri", en:"psychiatric emergency agitation suicide", tent:true},
+  {id:"n28", block:"neuro", no:28, title:"Psikoterapi", en:"psychotherapy", tent:true},
+  {id:"n29", block:"neuro", no:29, disc:"farmako", title:"Psikofarmaka", en:"psychopharmacology antipsychotic antidepressant", tent:true}
 ];
 
 /* ---------- PENDALAMAN per KUL (SKDI dari Modul Blok Reproduksi 2026 = SKDI 2012; topik dari soal kating UAB 2019–2023) ---------- */
@@ -4760,6 +4796,7 @@ function addNewLectures(st){
     Object.keys(st.slides||{}).forEach(k => { const o = st.slides[k] || {}, a = o[1] && o[1].at ? o[1] : (o[2] || o[5]); st.slides[k] = a ? {2: a} : {}; });
     st.stepRev = 2;
   }
+  st.blocks = st.blocks || []; BLOCKS_DEFAULT.forEach(b => { if (!st.blocks.some(x => x.id === b.id)) st.blocks.push(JSON.parse(JSON.stringify(b))); });
   if (!st.seenLec) st.seenLec = (st.lectures||[]).map(l => l.id);
   /* rev 2: KUL 9-24 disamakan dengan nomor PDF 2026 */
   if ((st.lecRev||0) < LEC_REV){
@@ -7844,7 +7881,7 @@ document.addEventListener("input", e => {
    KOAS (berdiri sendiri: daftar stase -> penyakit & skill)
    ============================================================ */
 let KOAS = null, koasLoading = false;
-ui.koas = {st:null, q:"", open:{}, only:"all"};
+ui.koas = {st:null, q:"", open:{}, only:"all", tab:"stase"};
 const KOAS_LV = [["","belum","#c9ccd6"],["m","merah","#e5484d"],["k","kuning","#f5b301"],["h","hijau","#2bb673"]];
 function KX(){ if (!S.koas || typeof S.koas !== "object") S.koas = {}; return S.koas; }
 function koasKey(st, name){ return st+"|"+name; }
@@ -7909,9 +7946,12 @@ function vKoas(){
   if (!KOAS) return '<div class="card"><h2>Koas ⚕</h2><p class="muted">'+(koasLoading==="err" ? "Daftar belum bisa dimuat. Coba muat ulang halaman." : "Memuat daftar stase…")+'</p></div>';
   const K = ui.koas, st = K.st && KOAS.find(x => x.id === K.st);
   if (K.card) return vKartu();
+  const tabs = '<div class="wv-chips" style="margin-bottom:12px">'+[["stase","Stase"],["fis","Fisiologi"],["anat","Anatomi"]].map(t => '<button class="wv-chip'+(K.tab===t[0]?" on":"")+'" data-act="koastab" data-v="'+t[0]+'">'+t[1]+'</button>').join("")+'</div>';
+  if (K.tab === "fis" && !st) return tabs+'<div class="wv-hero"><div class="stack" style="gap:8px"><span class="eyebrow" style="color:#2F80ED">Koas · dasar</span><h1 class="wv-h1">Fisiologi</h1><p class="wv-sub">Tab ini sudah siap. Isinya belum ada, jadi nanti diisi sesuai yang kamu mau.</p></div></div><div class="card"><p class="muted">Belum ada materi.</p></div>';
+  if (K.tab === "anat" && !st) return tabs+'<div class="wv-hero"><div class="stack" style="gap:8px"><span class="eyebrow" style="color:#2F80ED">Koas · dasar</span><h1 class="wv-h1">Anatomi</h1><p class="wv-sub">Tab ini sudah siap. Isinya belum ada, jadi nanti diisi sesuai yang kamu mau.</p></div></div><div class="card"><p class="muted">Belum ada materi.</p></div>';
   if (!st) {
     const tot = KOAS.reduce((a,x) => { const c = koasCount(x); a.n += c.n; a.h += c.h; return a; }, {n:0,h:0});
-    return '<div class="wv-hero"><div class="stack" style="gap:8px"><span class="eyebrow" style="color:#2F80ED">Persiapan koas · per stase</span>'+
+    return tabs+'<div class="wv-hero"><div class="stack" style="gap:8px"><span class="eyebrow" style="color:#2F80ED">Persiapan koas · per stase</span>'+
       '<h1 class="wv-h1">Koas <span>⚕</span></h1>'+
       '<p class="wv-sub">Pilih stase. Di dalamnya ada semua penyakit dan skill dari daftar induk: Tuntas dulu, lalu Awal dan rujuk, lalu Tambahan, lalu skill. Satu penyakit bisa muncul di beberapa stase, dan penandamu ikut di semuanya per stase.</p>'+
       '<div class="small muted">'+tot.n+' butir (dengan tumpang tindih) · '+tot.h+' sudah hijau</div></div></div>'+
@@ -7947,6 +7987,7 @@ document.addEventListener("click", e => {
   const el = e.target.closest("[data-act]"); if (!el || !/^koas/.test(el.dataset.act)) return;
   const K = ui.koas, a = el.dataset.act;
   if (a === "koasopen") { K.st = el.dataset.id; K.q = ""; K.only = "all"; render(); window.scrollTo({top:0}); }
+  if (a === "koastab") { K.tab = el.dataset.v; K.st = null; render(); window.scrollTo({top:0}); }
   if (a === "koasback") { K.st = null; render(); window.scrollTo({top:0}); }
   if (a === "koasonly") { K.only = el.dataset.v; render(); }
   if (a === "koaskartu") { K.card = el.dataset.id; render(); window.scrollTo({top:0}); }
