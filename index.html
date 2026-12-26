@@ -7916,8 +7916,9 @@ function vKoas(){
   if (!KOAS) return '<div class="card"><h2>Koas ⚕</h2><p class="muted">'+(koasLoading==="err" ? "Daftar belum bisa dimuat. Coba muat ulang halaman." : "Memuat daftar stase…")+'</p></div>';
   const K = ui.koas, st = K.st && KOAS.find(x => x.id === K.st);
   if (K.card) return vKartu();
-  const tabs = '<div class="wv-chips" style="margin-bottom:12px">'+[["stase","Stase"],["fis","Fisiologi"]].map(t => '<button class="wv-chip'+(K.tab===t[0]?" on":"")+'" data-act="koastab" data-v="'+t[0]+'">'+t[1]+'</button>').join("")+'</div>';
+  const tabs = '<div class="wv-chips" style="margin-bottom:12px">'+[["stase","Stase"],["fis","Fisiologi"],["anat","Anatomi"]].map(t => '<button class="wv-chip'+(K.tab===t[0]?" on":"")+'" data-act="koastab" data-v="'+t[0]+'">'+t[1]+'</button>').join("")+'</div>';
   if (K.tab === "fis" && !st) return tabs+'<div class="wv-hero"><div class="stack" style="gap:8px"><span class="eyebrow" style="color:#2F80ED">Koas · dasar</span><h1 class="wv-h1">Fisiologi</h1><p class="wv-sub">Tab ini sudah siap. Isinya belum ada, jadi nanti diisi sesuai yang kamu mau.</p></div></div><div class="card"><p class="muted">Belum ada materi.</p></div>';
+  if (K.tab === "anat" && !st) return tabs+'<div class="wv-hero"><div class="stack" style="gap:8px"><span class="eyebrow" style="color:#2F80ED">Koas · dasar</span><h1 class="wv-h1">Anatomi</h1><p class="wv-sub">Tab ini sudah siap. Isinya belum ada, jadi nanti diisi sesuai yang kamu mau.</p></div></div><div class="card"><p class="muted">Belum ada materi.</p></div>';
   if (!st) {
     const tot = KOAS.reduce((a,x) => { const c = koasCount(x); a.n += c.n; a.h += c.h; return a; }, {n:0,h:0});
     return tabs+'<div class="wv-hero"><div class="stack" style="gap:8px"><span class="eyebrow" style="color:#2F80ED">Persiapan koas · per stase</span>'+
