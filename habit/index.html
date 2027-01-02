@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Habit Nadia">
-<meta name="theme-color" content="#e4e0ff">
+<meta name="theme-color" content="#140f33">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -259,6 +259,74 @@ body.wait #app button,body.wait #app input,body.wait #app textarea,body.wait #ap
 .dls{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.dl{position:relative;display:grid;gap:2px;padding:14px;border-radius:18px;background:rgba(255,255,255,.4);border:1px solid var(--edge)}.dl b{font-size:24px}.dl small{opacity:.7;font-size:12px}.dl.near b{color:#ef6f6f}.dl.past{opacity:.5}.dl .x{position:absolute;right:6px;top:6px}
 .life{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.lifec{display:grid;gap:2px;text-decoration:none;color:inherit;text-align:left;font:inherit;cursor:pointer}.lifec small{font-size:12px;font-weight:700;opacity:.7}.lifec b{font-size:24px;font-weight:800}.lifec span{font-size:12px;opacity:.7}.busyc.on{outline:2px solid #ffcf6e}
 .busyb.on{background:linear-gradient(90deg,rgba(255,207,110,.35),rgba(240,111,163,.2))}
+/* ===== Senja Paris theme ===== */
+:root{color-scheme:dark;--ink:#f6f0ff;--mute:#b9aee0;--pink:#ff8fc8;--pink2:#ff8fc8;--lav:#c9a6ff;--blue:#8fb4ff;--gold:#ffcf6e;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.12);--soft:rgba(255,255,255,.08)}
+body{background:#140f33;color:var(--ink);color-scheme:dark}
+.sky{background:radial-gradient(60% 40% at 15% 0%,rgba(110,60,170,.55),transparent 70%),radial-gradient(50% 35% at 100% 35%,rgba(224,106,159,.28),transparent 70%),radial-gradient(70% 45% at 50% 105%,rgba(255,143,200,.22),transparent 70%),linear-gradient(180deg,#140f33,#1f1548 55%,#2a1a55)}
+.sky::before{background:radial-gradient(circle,rgba(255,143,200,.35),transparent 65%);opacity:.5}
+.sky::after{background:radial-gradient(circle,rgba(126,240,224,.18),transparent 65%);opacity:.5}
+em.s,.serif{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-style:normal;font-weight:800;color:var(--gold)}
+.brand{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-style:normal;font-weight:800;font-size:24px;letter-spacing:-.02em;background:linear-gradient(90deg,#ffd6ec,#ffcf6e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em{font-size:1em;background:linear-gradient(90deg,#ffd6ec,#ffcf6e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute)}
+.bub{background:radial-gradient(circle at 32% 28%,#fff 0 12%,#ffcf6e 45%,#ff8fc8 100%);opacity:.5}
+.g{background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.035));border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 40px -26px rgba(0,0,0,.7)}
+@media(hover:hover){.g:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 46px -22px rgba(224,106,159,.35)}}
+.gh small,.hint,.mute{color:var(--mute)}
+a{color:var(--gold)}
+.chip,.quick,.banner{background:rgba(255,255,255,.07);border-color:var(--edge);color:var(--ink)}
+.quick input{color:var(--ink)}
+.side a{color:#d9d0f5}.side a.on,.mnav a.on{background:linear-gradient(90deg,#ffcf6e,#ff9fc0);color:#2a1a55;box-shadow:0 0 18px -4px rgba(255,207,110,.6)}
+.mnav{background:rgba(26,18,64,.82)!important;border-color:var(--edge)!important;box-shadow:0 12px 30px -10px rgba(0,0,0,.7)!important}
+.mnav a{color:#cfc4f2!important}.mnav a.on{color:#2a1a55!important}
+.btn{background:rgba(255,255,255,.08);border-color:var(--edge);color:var(--ink)}
+.btn.pri{background:linear-gradient(90deg,#ffcf6e,#ff9fc0);color:#2a1a55;box-shadow:0 8px 20px -10px rgba(255,160,160,.8)}
+.btn.warn{color:#ff8f9f}
+.x{color:var(--mute)}
+input,select,textarea,.addrow input,.addrow select,.f input,.f select,.step input,.goal .ctl input,.bchip,#s-amt,#syukur,#doa-t{background:rgba(255,255,255,.07)!important;border-color:var(--edge)!important;color:var(--ink)!important}
+input::placeholder,textarea::placeholder{color:#9d92c6}
+select option{background:#24184f;color:#fff}
+.tick,.dot{background:rgba(255,255,255,.05);border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+.tick.on{background:radial-gradient(circle at 32% 28%,#fff 0 10%,rgba(255,255,255,.3) 28%,transparent 55%),var(--c);box-shadow:0 0 18px -2px var(--c)}
+.dot.on{box-shadow:0 0 14px -3px var(--c)}
+.cb{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.3)}.cb.on{background:var(--gold);border-color:var(--gold)}.cb.on svg{stroke:#2a1a55}
+.track{background:rgba(255,255,255,.08);box-shadow:none}
+.asp>header{color:#1c1245}.asp>header span{background:rgba(28,18,69,.18)}.asp>header .fill{background:rgba(255,255,255,.3)}
+.asp .body{background:rgba(255,255,255,.05);border-color:var(--edge)}
+.row .nm small{color:var(--mute)}
+.wchips a{background:rgba(255,255,255,.07);border-color:var(--edge);color:var(--ink)}
+.world .cap b{background:rgba(255,255,255,.92);color:#2a1a55;border-radius:16px 16px 16px 5px;padding:7px 12px;max-width:70%;line-height:1.35}
+.world .cap .pc{background:rgba(20,15,51,.6);color:var(--gold)}
+.world{box-shadow:0 0 0 1px rgba(255,255,255,.08),0 18px 44px -18px rgba(224,106,159,.45)}
+.gal div{color:var(--mute)}.gal svg{box-shadow:0 8px 20px -10px rgba(0,0,0,.7)}
+.cell{background:rgba(255,255,255,.08);box-shadow:none}
+.mon .cal i{background:rgba(255,255,255,.1)}.mon .cal i.fut{background:rgba(255,255,255,.04)}.mon .cal i.td{box-shadow:0 0 0 2px var(--gold)}
+.wkdots i,.balls i{background:rgba(255,255,255,.1);box-shadow:none}
+.glass{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06)}.glass.on::after{background:linear-gradient(#8ff3e6,#3fb3c6)}
+.idea{background:rgba(255,255,255,.07);border-color:var(--edge);color:var(--ink)}.idea b{color:var(--gold)}
+.days label{background:rgba(255,255,255,.07);border-color:var(--edge)}.days label.on{background:var(--gold);color:#2a1a55;border-color:var(--gold)}
+.sw button{border-color:#1c1245}.sw button.on{box-shadow:0 0 0 2px #fff}
+.quote{border-left-color:var(--gold)}
+.golink{background:linear-gradient(90deg,#ffcf6e,#ff9fc0);color:#2a1a55}
+#toast{background:#fff;color:#2a1a55}
+.menu a{background:rgba(255,255,255,.07)}.menu a svg{color:var(--gold)}
+.deco,.dl,.pig{background:rgba(255,255,255,.06)}.pig svg{color:#ff8fc8}
+.radar text{fill:#e9e2ff}
+.spine{box-shadow:none}
+.shelf{border-bottom-color:rgba(255,207,110,.35)}
+#intro{background:linear-gradient(160deg,#140f33 0%,#3b2470 55%,#a8457f 100%);color:#fff}
+#intro .cnt small{color:#ffd6ec}
+.w .tw{animation:tw 3s ease-in-out infinite alternate}
+.w .hop{animation:hop 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.w .ba{animation:fly 6s ease-in-out infinite alternate}
+.w .boat{animation:boat 14s ease-in-out infinite alternate}
+.w .fw{animation:fw 2.7s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+@keyframes boat{from{transform:translateX(-120px)}to{transform:translateX(60px)}}
+@keyframes fw{0%{transform:scale(.2);opacity:0}25%{opacity:1}100%{transform:scale(1.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.w *{animation:none!important}}
+
 </style>
 </head>
 <body class="wait">
@@ -305,29 +373,29 @@ const short = k => { const d = parse(k); return d.getDate()+' '+BLN[d.getMonth()
 
 const H = (id,name,aspect,branch,type,target,unit,days) => ({id,name,aspect,branch,type,target,unit,days:days||ALL});
 const DEFAULT = {
-  name: 'Nadia', goals: [], inbox: [], seen: ['h_airputih','h_baca','h_sedekahsubuh','h_doa','h_mulai10','h_makan','h_tiktok','h_catatuang','h_keluarga','h_kamar','h_laundry'],
+  name: 'Nadia', goals: [], inbox: [], seen: ['h_airputih','h_baca','h_sedekahsubuh','h_doa','h_mulai10','h_makan','h_tiktok','h_catatuang','h_keluarga','h_kamar','h_laundry','links1','life1','struct2'],
   aspects: [
-    {id:'ibadah',name:'Ibadah',color:'#3fb3a6',branches:[{id:'sholat',name:'Sholat wajib'},{id:'sunnah',name:'Ibadah sunnah'},{id:'quran',name:"Al-Qur'an"},{id:'dzikir',name:'Dzikir & doa'}]},
-    {id:'akademik',name:'Akademik',color:'#6e8ff0',branches:[{id:'kuliah',name:'Kuliah & blok'},{id:'research',name:'Research'},{id:'english',name:'Bahasa Inggris'}]},
-    {id:'diri',name:'Diri & kesehatan',color:'#f0679c',branches:[{id:'tubuh',name:'Tubuh'},{id:'pikiran',name:'Pikiran & hati'}]},
-    {id:'skincare',name:'Skincare',color:'#d77fe0',branches:[{id:'sk_pagi',name:'Rutinitas pagi'},{id:'sk_malam',name:'Rutinitas malam'},{id:'sk_mingguan',name:'Perawatan mingguan'}]},
-    {id:'olahraga',name:'Olahraga',color:'#f4a25c',branches:[{id:'or_kardio',name:'Kardio'},{id:'or_kekuatan',name:'Kekuatan'},{id:'or_lentur',name:'Peregangan'}]},
-    {id:'hidup',name:'Orang, uang & rumah',color:'#5bb6e8',branches:[{id:'orang',name:'Orang tersayang'},{id:'uang',name:'Uang'},{id:'rumah',name:'Kamar & rumah'}]}
+    {id:'ibadah',name:'Ibadah',color:'#5fe0c8',branches:[{id:'wajib',name:'Wajib'},{id:'sunnah',name:'Sunnah'},{id:'dzikir',name:"Dzikir, doa & Qur'an"},{id:'sedekah',name:'Sedekah'}]},
+    {id:'akademik',name:'Ilmu & karier',color:'#8fb4ff',branches:[{id:'kuliah',name:'Kuliah & blok'},{id:'research',name:'Research'},{id:'english',name:'Bahasa Inggris'},{id:'koas',name:'Persiapan koas'},{id:'bacaan',name:'Bacaan'}]},
+    {id:'kesehatan',name:'Kesehatan',color:'#ff8fb8',branches:[{id:'fisik',name:'Fisik'},{id:'tidur',name:'Tidur'},{id:'rawat',name:'Perawatan diri'},{id:'mental',name:'Mental & digital'}]},
+    {id:'keuangan',name:'Keuangan',color:'#ffcf6e',branches:[{id:'pemasukan',name:'Pemasukan'},{id:'pengeluaran',name:'Pengeluaran'},{id:'tabungan',name:'Tabungan'}]},
+    {id:'relasi',name:'Relasi',color:'#c9a6ff',branches:[{id:'keluarga',name:'Keluarga'},{id:'teman',name:'Teman'}]},
+    {id:'rumah',name:'Rumah',color:'#7ee0d2',branches:[{id:'kamar',name:'Kamar'},{id:'cucian',name:'Cucian & beres-beres'}]}
   ],
   habits: [
-    H('h_sholat5','Sholat 5 waktu','ibadah','sholat','count',5,'waktu'),
-    H('h_awal','Sholat di awal waktu','ibadah','sholat','count',5,'waktu'),
+    H('h_sholat5','Sholat 5 waktu','ibadah','wajib','count',5,'waktu'),
+    H('h_awal','Sholat di awal waktu','ibadah','wajib','count',5,'waktu'),
     H('h_tahajud','Tahajud','ibadah','sunnah','check',1,''),
     H('h_dhuha','Dhuha','ibadah','sunnah','check',1,''),
     H('h_rawatib','Sholat rawatib','ibadah','sunnah','count',4,'kali'),
     H('h_puasa','Puasa Senin–Kamis','ibadah','sunnah','check',1,'',[1,4]),
-    H('h_tilawah','Tilawah','ibadah','quran','count',4,'halaman'),
-    H('h_murajaah','Murajaah hafalan','ibadah','quran','check',1,''),
-    { ...H('h_sedekahsubuh','Sedekah subuh (bonus, nggak ada hutang)','ibadah','dzikir','check',1,''), bonus: true },
     H('h_dzpagi',"Dzikir pagi (Al-Ma'tsurat)",'ibadah','dzikir','check',1,''),
     H('h_dzpetang',"Dzikir petang (Al-Ma'tsurat)",'ibadah','dzikir','check',1,''),
     H('h_doa','Baca doa-doaku','ibadah','dzikir','check',1,''),
-    H('h_sedekah','Sedekah Jumat','ibadah','dzikir','check',1,'',[5]),
+    H('h_tilawah','Tilawah','ibadah','dzikir','count',4,'halaman'),
+    H('h_murajaah','Murajaah hafalan','ibadah','dzikir','check',1,''),
+    { ...H('h_sedekahsubuh','Sedekah subuh (bonus, nggak ada hutang)','ibadah','sedekah','check',1,''), bonus: true },
+    H('h_sedekah','Sedekah Jumat','ibadah','sedekah','check',1,'',[5]),
     { ...H('h_step','Step belajar Neuro hari ini (4-Step)','akademik','kuliah','check',1,'',[1,2,3,4,5,6]), hard: true, link: 'https://nadzahh123.github.io/RUANG-BELAJAR/#neuro' },
     { ...H('h_mulai10','Mulai belajar 10 menit aja','akademik','kuliah','min',10,'menit'), hard: true },
     { ...H('h_soal','Latihan soal','akademik','kuliah','count',20,'soal',[1,2,3,4,5,6]), hard: true },
@@ -335,50 +403,65 @@ const DEFAULT = {
     H('h_paper','Baca paper / jurnal','akademik','research','count',1,'paper',[1,3,5]),
     H('h_tulis','Nulis / olah data research','akademik','research','min',30,'menit',[2,4,6]),
     { ...H('h_ielts','Program IELTS hari ini','akademik','english','check',1,''), hard: true, link: 'https://nadzahh123.github.io/RUANG-BELAJAR/#ielts' },
-    H('h_tidur','Tidur minimal 7 jam','diri','tubuh','check',1,''),
-    H('h_air','Minum air','diri','tubuh','count',8,'gelas'),
-    H('h_airputih','Full air putih (no minuman selain air putih)','diri','tubuh','check',1,''),
-    H('h_makan','Makan bergizi (sayur, buah, protein)','diri','tubuh','count',3,'porsi'),
-    H('h_refleksi','Refleksi singkat','diri','pikiran','check',1,''),
-    H('h_tiktok','TikTok maksimal 30 menit','diri','pikiran','check',1,''),
-    H('h_baca','Baca buku / artikel','diri','pikiran','min',10,'menit'),
-    H('h_skpagi','Skincare pagi (cuci muka, moisturizer)','skincare','sk_pagi','check',1,''),
-    H('h_sunscreen','Sunscreen','skincare','sk_pagi','count',2,'kali'),
-    H('h_skmalam','Skincare malam (bersihkan wajah, serum, moisturizer)','skincare','sk_malam','check',1,''),
-    H('h_eksfol','Eksfoliasi / masker','skincare','sk_mingguan','check',1,'',[3,6]),
-    H('h_gerak','Jalan kaki / kardio','olahraga','or_kardio','min',30,'menit',[1,3,5,0]),
-    H('h_kekuatan','Latihan kekuatan','olahraga','or_kekuatan','min',20,'menit',[2,4,6]),
-    H('h_stretch','Stretching','olahraga','or_lentur','min',10,'menit'),
-    H('h_keluarga','Kabarin keluarga','hidup','orang','check',1,'',[0,3]),
-    H('h_catatuang','Catat pengeluaran hari ini','hidup','uang','check',1,''),
-    H('h_kamar','Beres kamar 10 menit','hidup','rumah','check',1,'',[0,3,6]),
-    H('h_laundry','Laundry / cuci baju','hidup','rumah','check',1,'',[6])
+    H('h_baca','Baca buku / artikel','akademik','bacaan','min',10,'menit'),
+    H('h_air','Minum air','kesehatan','fisik','count',8,'gelas'),
+    H('h_airputih','Full air putih (no minuman selain air putih)','kesehatan','fisik','check',1,''),
+    H('h_makan','Makan bergizi (sayur, buah, protein)','kesehatan','fisik','count',3,'porsi'),
+    H('h_gerak','Jalan kaki / kardio','kesehatan','fisik','min',30,'menit',[1,3,5,0]),
+    H('h_kekuatan','Latihan kekuatan','kesehatan','fisik','min',20,'menit',[2,4,6]),
+    H('h_stretch','Stretching','kesehatan','fisik','min',10,'menit'),
+    H('h_tidur','Tidur minimal 7 jam','kesehatan','tidur','check',1,''),
+    H('h_skpagi','Skincare pagi (cuci muka, moisturizer)','kesehatan','rawat','check',1,''),
+    H('h_sunscreen','Sunscreen','kesehatan','rawat','count',2,'kali'),
+    H('h_skmalam','Skincare malam (bersihkan wajah, serum, moisturizer)','kesehatan','rawat','check',1,''),
+    H('h_eksfol','Eksfoliasi / masker','kesehatan','rawat','check',1,'',[3,6]),
+    H('h_refleksi','Refleksi singkat','kesehatan','mental','check',1,''),
+    H('h_tiktok','TikTok maksimal 30 menit','kesehatan','mental','check',1,''),
+    H('h_catatuang','Catat pengeluaran hari ini','keuangan','pengeluaran','check',1,''),
+    H('h_keluarga','Kabarin keluarga','relasi','keluarga','check',1,'',[0,3]),
+    H('h_kamar','Beres kamar 10 menit','rumah','kamar','check',1,'',[0,3,6]),
+    H('h_laundry','Laundry / cuci baju','rumah','cucian','check',1,'',[6])
   ],
   deadlines: [{ id:'d_uabneuro', t:'UAB Neuro', date:'2027-01-22' }]
 };
+const OLDA = { diri: ['kesehatan', { tubuh:'fisik', pikiran:'mental' }, 'fisik'], skincare: ['kesehatan', {}, 'rawat'], olahraga: ['kesehatan', {}, 'fisik'], hidup: ['relasi', {}, 'keluarga'], ibadah: ['ibadah', { sholat:'wajib', quran:'dzikir' }, null], akademik: ['akademik', {}, null] };
+const HIDUPB = { orang: ['relasi','keluarga'], uang: ['keuangan','pengeluaran'], rumah: ['rumah','kamar'] };
+function restructure(){
+  const oldIds = ['ibadah','akademik','diri','skincare','olahraga','hidup'];
+  const custom = cfg.aspects.filter(a => !oldIds.includes(a.id) && !DEFAULT.aspects.some(d => d.id === a.id));
+  const keepBr = id => (cfg.aspects.find(a => a.id === id)?.branches || []).filter(b => !b.id.match(/^(sholat|sunnah|quran|dzikir|kuliah|research|english)$/));
+  const na = clone(DEFAULT.aspects); for (const id of ['ibadah','akademik']) na.find(a => a.id === id).branches.push(...keepBr(id));
+  const mapA = (asp, br) => { if (asp === 'hidup') return HIDUPB[br] || ['relasi','keluarga']; const m = OLDA[asp]; if (!m) return [asp, br]; return [m[0], m[1][br] || m[2] || br]; };
+  for (const h of cfg.habits) { const d = DEFAULT.habits.find(x => x.id === h.id); if (d) { h.aspect = d.aspect; h.branch = d.branch; } else { const [a, b] = mapA(h.aspect, h.branch || ''); h.aspect = a; h.branch = b; } }
+  for (const g of cfg.goals || []) g.aspect = mapA(g.aspect, '')[0];
+  for (const k in days) for (const t of days[k].todo || []) if (t.asp) t.asp = mapA(t.asp, '')[0];
+  cfg.aspects = [...na, ...custom];
+  const order = DEFAULT.habits.map(h => h.id); cfg.habits.sort((a,b) => { const ia = order.indexOf(a.id), ib = order.indexOf(b.id); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); });
+}
 
 const NEWH = () => DEFAULT.habits.filter(h => DEFAULT.seen.includes(h.id));
 function migrate(){
   if (!cfg) return false; let ch = false; cfg.seen = cfg.seen || [];
-  if (!cfg.seen.includes('life1') && !cfg.aspects.some(a => a.id === 'hidup')) { cfg.aspects.push(clone(DEFAULT.aspects.find(a => a.id === 'hidup'))); ch = true; }
+  if (!cfg.seen.includes('struct2')) { restructure(); ch = true; }
   for (const h of NEWH()) { if (cfg.seen.includes(h.id)) continue; cfg.seen.push(h.id); ch = true;
     if (!cfg.habits.some(x => x.id === h.id)) { const at = cfg.habits.findIndex(x => x.aspect === h.aspect && x.branch === h.branch); const nh = { ...clone(h), start: today() }; if (cfg.aspects.some(a => a.id === h.aspect)) { if (at >= 0) cfg.habits.splice(at + 1, 0, nh); else cfg.habits.push(nh); } } }
   if (!cfg.seen.includes('links1')) { cfg.seen.push('links1'); ch = true; for (const id of ['h_ielts','h_step']) { const d = DEFAULT.habits.find(x => x.id === id), x = cfg.habits.find(y => y.id === id); if (d && x && !x.link) { x.link = d.link; if (id === 'h_step' && x.name === 'Step belajar hari ini (4-Step)') x.name = d.name; } } }
   if (!cfg.seen.includes('life1')) { cfg.seen.push('life1'); ch = true;
-    const hd = DEFAULT.aspects.find(a => a.id === 'hidup'); if (!cfg.aspects.some(a => a.id === 'hidup')) cfg.aspects.push(clone(hd));
     for (const h of cfg.habits) { const d = DEFAULT.habits.find(x => x.id === h.id); if (d?.hard) h.hard = true; }
     for (const [id, old] of [['h_dzpagi','Dzikir pagi'],['h_dzpetang','Dzikir petang'],['h_rangkuman','Baca ulang rangkuman']]) { const x = cfg.habits.find(y => y.id === id); if (x && x.name === old) x.name = DEFAULT.habits.find(y => y.id === id).name; }
     if (!cfg.deadlines) cfg.deadlines = clone(DEFAULT.deadlines);
   }
+  if (!cfg.seen.includes('struct2')) cfg.seen.push('struct2');
   return ch;
 }
 const I = (name,aspect,branch,type,target,unit,days) => ({name,aspect,branch,type,target,unit,days:days||ALL});
 const IDEAS = [
-  ['ibadah','Ibadah',[I('Sholat witir','ibadah','sunnah','check',1,''),I('Istighfar 100x','ibadah','dzikir','count',100,'kali'),I('Sholawat 100x','ibadah','dzikir','count',100,'kali'),I('Dzikir setelah sholat','ibadah','dzikir','count',5,'waktu'),I('Baca terjemah 1 halaman','ibadah','quran','check',1,''),I('Hafalan ayat baru','ibadah','quran','check',1,''),I('Al-Kahfi hari Jumat','ibadah','quran','check',1,'',[5]),I('Dengerin kajian','ibadah','','min',15,'menit'),I('Doa sebelum belajar','ibadah','dzikir','check',1,'')]],
-  ['akademik','Akademik',[I('Review flashcard / Anki','akademik','kuliah','min',20,'menit'),I('Jelasin 1 kasus klinis keras-keras','akademik','kuliah','check',1,''),I('Baca 1 bab buku teks','akademik','kuliah','check',1,''),I('Close-book recall 10 menit','akademik','kuliah','min',10,'menit'),I('Tulis 1 paragraf research','akademik','research','check',1,''),I('Cari jurnal baru','akademik','research','count',3,'jurnal',[1,4]),I('Shadowing English','akademik','english','min',10,'menit'),I('10 kosakata baru','akademik','english','count',10,'kata'),I('Podcast English','akademik','english','min',15,'menit')]],
-  ['diri','Diri & kesehatan',[I('Full air putih (no minuman selain air putih)','diri','tubuh','check',1,''),I('No gula tambahan','diri','tubuh','check',1,''),I('Makan buah / sayur','diri','tubuh','count',3,'porsi'),I('Sarapan','diri','tubuh','check',1,''),I('Tidur sebelum jam 23.00','diri','tubuh','check',1,''),I('No HP 30 menit sebelum tidur','diri','pikiran','check',1,''),I('Tulis 3 hal yang disyukuri','diri','pikiran','count',3,'hal'),I('Screen time di bawah 4 jam','diri','pikiran','check',1,''),I('Baca buku non-kuliah','diri','pikiran','min',15,'menit')]],
-  ['skincare','Skincare',[I('Double cleansing malam','skincare','sk_malam','check',1,''),I('Lip care','skincare','sk_pagi','check',1,''),I('Minum vitamin / suplemen','skincare','sk_pagi','check',1,''),I('Ganti sarung bantal','skincare','sk_mingguan','check',1,'',[0]),I('Sheet mask','skincare','sk_mingguan','check',1,'',[0])]],
-  ['olahraga','Olahraga',[I('Jalan kaki 8.000 langkah','olahraga','or_kardio','count',8,'ribu langkah'),I('Yoga','olahraga','or_lentur','min',15,'menit'),I('Plank','olahraga','or_kekuatan','min',2,'menit'),I('Naik tangga, bukan lift','olahraga','or_kardio','check',1,''),I('Skipping','olahraga','or_kardio','min',10,'menit',[1,3,5])]]
+  ['ibadah','Ibadah',[I('Sholat witir','ibadah','sunnah','check',1,''),I('Istighfar 100x','ibadah','dzikir','count',100,'kali'),I('Sholawat 100x','ibadah','dzikir','count',100,'kali'),I('Dzikir setelah sholat','ibadah','dzikir','count',5,'waktu'),I('Baca terjemah 1 halaman','ibadah','dzikir','check',1,''),I('Al-Kahfi hari Jumat','ibadah','dzikir','check',1,'',[5]),I('Dengerin kajian 15 menit','ibadah','dzikir','min',15,'menit'),I('Sedekah online kecil','ibadah','sedekah','check',1,'',[1,4])]],
+  ['akademik','Ilmu & karier',[I('Review flashcard / Anki','akademik','kuliah','min',20,'menit'),I('Jelasin 1 kasus klinis keras-keras','akademik','kuliah','check',1,''),I('Close-book recall 10 menit','akademik','kuliah','min',10,'menit'),I('Tulis 1 paragraf research','akademik','research','check',1,''),I('Shadowing English','akademik','english','min',10,'menit'),I('10 kosakata baru','akademik','english','count',10,'kata'),I('1 Kartu Klinis / penyakit','akademik','koas','check',1,'',[6,0]),I('Baca 1 artikel kesehatan populer','akademik','bacaan','check',1,'')]],
+  ['kesehatan','Kesehatan',[I('No gula tambahan','kesehatan','fisik','check',1,''),I('Sarapan','kesehatan','fisik','check',1,''),I('Jalan kaki 8.000 langkah','kesehatan','fisik','count',8,'ribu langkah'),I('Yoga','kesehatan','fisik','min',15,'menit'),I('Tidur sebelum jam 22.00','kesehatan','tidur','check',1,''),I('No HP 30 menit sebelum tidur','kesehatan','tidur','check',1,''),I('Lip care','kesehatan','rawat','check',1,''),I('Sheet mask','kesehatan','rawat','check',1,'',[0]),I('Tulis 3 hal yang disyukuri','kesehatan','mental','count',3,'hal'),I('Hari tanpa TikTok','kesehatan','mental','check',1,'',[0])]],
+  ['keuangan','Keuangan',[I('Nabung dulu sebelum jajan','keuangan','tabungan','check',1,''),I('Bawa bekal / masak sendiri','keuangan','pengeluaran','check',1,''),I('No checkout online hari ini','keuangan','pengeluaran','check',1,''),I('Cek sisa budget mingguan','keuangan','pengeluaran','check',1,'',[0]),I('Catat uang masuk','keuangan','pemasukan','check',1,'',[1])]],
+  ['relasi','Relasi',[I('Telepon ibu / ayah','relasi','keluarga','check',1,'',[0]),I('Chat kabar ke saudara','relasi','keluarga','check',1,'',[3]),I('Quality time sama teman','relasi','teman','check',1,'',[6]),I('Bilang makasih ke 1 orang','relasi','teman','check',1,'')]],
+  ['rumah','Rumah',[I('Rapihin meja belajar','rumah','kamar','check',1,''),I('Ganti sprei & sarung bantal','rumah','kamar','check',1,'',[0]),I('Buang sampah kamar','rumah','cucian','check',1,'',[3,6]),I('Setrika baju seminggu','rumah','cucian','check',1,'',[0])]]
 ];
 const ICONS = {
   beranda:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
@@ -533,81 +616,122 @@ const reads = () => Object.keys(days).sort().flatMap(k => (days[k].reads || []).
 const sedekahs = () => Object.keys(days).sort().flatMap(k => (days[k].sedekah || []).map(r => ({ ...r, k })));
 const hue = t => { let h = 0; for (const c of String(t)) h = (h*31 + c.charCodeAt(0)) % 360; return h; };
 const KINDS = { uang: ['Uang', '#f4a25c'], bantu: ['Bantu orang', '#3fb3a6'], doa: ['Doain orang', '#a58cf0'], ilmu: ['Bagi ilmu / senyum', '#f0679c'] };
+const brH = (a,b) => C().habits.filter(h => h.aspect === a && h.branch === b);
+const MOVE = ['h_gerak','h_kekuatan','h_stretch'];
+const TOWN = (() => { let r = 7; const rnd = () => (r = (r*9301 + 49297) % 233280) / 233280; const out = []; let x = 112;
+  while (x < 404) { const w = [30,36,42][Math.floor(rnd()*3)], h = [62,76,88,100][Math.floor(rnd()*4)], roof = ['gable','mansard','step'][Math.floor(rnd()*3)], c = ['#3a2770','#452d80','#34256a','#4e3288'][Math.floor(rnd()*4)];
+    const win = []; const cols = w < 36 ? 2 : 3; for (let row = 0; row < Math.floor((h-8)/20); row++) for (let col = 0; col < cols; col++) win.push([x + 6 + col*((w-12)/cols), 200 - h + 9 + row*20, rnd()]);
+    out.push({ x, w, h, roof, c, win }); x += w + 2; }
+  let x2 = -4; while (x2 < 44) { const w = 34, h = 70 + Math.floor(rnd()*20); const win = []; for (let row = 0; row < 3; row++) for (let col = 0; col < 2; col++) win.push([x2 + 6 + col*12, 200 - h + 9 + row*20, rnd()]); out.push({ x: x2, w, h, roof: 'mansard', c: '#2f2163', win }); x2 += w + 2; }
+  return out; })();
+function rabbitSvg(x, y, s, mood, own){
+  const eyes = mood === 'sleep' ? `<path d="M-9.5 -9 q2.5 2 5 0 M1.5 -9 q2.5 2 5 0" stroke="#2a1a55" stroke-width="1.3" fill="none" stroke-linecap="round"/>` : `<circle cx="-7" cy="-9" r="2" fill="#2a1a55"/><circle cx="4" cy="-9" r="2" fill="#2a1a55"/><circle cx="-6.3" cy="-9.7" r=".7" fill="#fff"/><circle cx="4.7" cy="-9.7" r=".7" fill="#fff"/>`;
+  const mouth = mood === 'happy' ? '<path d="M-5 -5 q3.5 4 7 0" fill="#ff7fae" stroke="#2a1a55" stroke-width="1"/>' : '<path d="M-3.5 -5 q1.5 1.6 3 0" stroke="#2a1a55" stroke-width="1" fill="none" stroke-linecap="round"/>';
+  let acc = '';
+  if (own.includes('syal')) acc += '<path d="M-14 0 q12 7 24 0 l0 5 q-12 7 -24 0z" fill="#7ee0d2"/><path d="M6 3 l4 12 l5 -2 l-4 -11z" fill="#5fcfc0"/>';
+  if (own.includes('pita')) acc += '<g transform="translate(6 -20)"><path d="M0 0 l-8 -5 v10z M0 0 l8 -5 v10z" fill="#ff6fa8"/><circle r="2.6" fill="#ff9cc8"/></g>';
+  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="22" rx="20" ry="4" fill="#000" opacity=".25"/>
+<g class="${mood === 'happy' ? 'hop' : ''}"><ellipse cx="-9" cy="-30" rx="5" ry="17" fill="#fff6fb" transform="rotate(${mood === 'sleep' ? -40 : -12} -9 -16)"/><ellipse cx="-9" cy="-30" rx="2.4" ry="12" fill="#ff9cc8" transform="rotate(${mood === 'sleep' ? -40 : -12} -9 -16)"/>
+<ellipse cx="7" cy="-31" rx="5" ry="17" fill="#fff6fb" transform="rotate(14 7 -16)"/><ellipse cx="7" cy="-31" rx="2.4" ry="12" fill="#ff9cc8" transform="rotate(14 7 -16)"/>
+<ellipse cx="2" cy="8" rx="17" ry="14" fill="#fff6fb"/><circle cx="17" cy="12" r="5" fill="#fff"/><circle cx="-2" cy="-8" r="13" fill="#fff6fb"/>${eyes}
+<circle cx="-10" cy="-4" r="2.6" fill="#ff9cc8" opacity=".7"/><circle cx="7" cy="-4" r="2.6" fill="#ff9cc8" opacity=".7"/>${mouth}${acc}
+<ellipse cx="-8" cy="20" rx="6" ry="3.5" fill="#fff6fb"/><ellipse cx="8" cy="20" rx="6" ry="3.5" fill="#fff6fb"/></g></g>`;
+}
 function scene(k, mini){
-  const all = C().habits, t = today();
+  const all = C().habits, t = today(), own = shop().owned || [];
   const Hh = id => all.find(h => h.id === id);
   const on = h => h && sched(h,k);
   const sA = id => score(k, habitsOf(id)) || 0;
   const doneIn = id => habitsOf(id).filter(h => sched(h,k) && !h.bonus && done(h,k)).length;
   const tot = score(k, all) || 0;
-  const now = new Date(); const hr = mini || k !== t ? 12.5 : now.getHours() + now.getMinutes()/60;
-  const per = hr >= 4 && hr < 6.5 ? 'fajar' : hr < 15 ? 'siang' : hr < 18.3 ? 'sore' : 'malam';
-  const SKY = { fajar: ['#ffc4d6','#ffe6c7'], siang: ['#b9d3ff','#ece6ff'], sore: ['#ffbfd6','#d7c8ff'], malam: ['#8d84d6','#c9bcf2'] }[per];
+  const now = new Date(); const hr = mini || k !== t ? 19.5 : now.getHours() + now.getMinutes()/60;
+  const per = hr >= 4 && hr < 7 ? 'fajar' : hr < 15.5 ? 'siang' : hr < 18.5 ? 'sore' : 'malam';
+  const SKY = { fajar: ['#2a1b5e','#8a4a9c','#ff9fb8'], siang: ['#3a4fc4','#7c8ff0','#ffc2d6'], sore: ['#2b1b63','#7a3c8f','#ff8f8f'], malam: ['#140f33','#3b2470','#a8457f'] }[per];
   const u = mini ? 'm'+k.replace(/-/g,'') : 'w';
   const an = c => mini ? '' : ` class="${c}"`;
   const dl = sec => mini ? '' : ` style="animation-delay:-${((Date.now()/1000) % sec).toFixed(1)}s"`;
-  let g = `<defs><linearGradient id="sk${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[0]}"/><stop offset="1" stop-color="${SKY[1]}"/></linearGradient><linearGradient id="wt${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc0ff"/><stop offset="1" stop-color="#6e95f3"/></linearGradient><radialGradient id="lg${u}"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><clipPath id="lk${u}"><ellipse cx="88" cy="228" rx="62" ry="19"/></clipPath></defs>`;
+  let g = `<defs><linearGradient id="sk${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[0]}"/><stop offset=".6" stop-color="${SKY[1]}"/><stop offset="1" stop-color="${SKY[2]}"/></linearGradient><linearGradient id="wt${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ff3e6"/><stop offset="1" stop-color="#3fb3c6"/></linearGradient><radialGradient id="lg${u}"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffcf6e" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf6e" stop-opacity="0"/></radialGradient><filter id="gw${u}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="lk${u}"><ellipse cx="66" cy="224" rx="40" ry="11"/></clipPath></defs>`;
   g += `<rect width="400" height="260" fill="url(#sk${u})"/>`;
-  // stars at night + ibadah sparkles
-  const starP = [[30,30],[70,60],[120,22],[165,50],[210,18],[260,44],[300,20],[350,52],[380,26],[95,90],[235,80],[330,88]];
-  if (per === 'malam') starP.forEach(([x,y],i) => g += `<circle cx="${x}" cy="${y}" r="${i%3 ? 1.2 : 1.8}" fill="#fff" opacity=".9"/>`);
+  const starP = [[30,30],[70,60],[120,22],[165,50],[210,18],[260,44],[300,20],[350,52],[380,26],[95,90],[235,80],[330,88],[150,78],[45,105],[280,70],[190,40]];
+  if (per !== 'siang') starP.forEach(([x,y],i) => g += `<circle cx="${x}" cy="${y}" r="${i%3 ? .9 : 1.5}" fill="#fff" opacity="${per === 'malam' ? .9 : .5}"${i%4 ? '' : an('tw')}/>`);
   const ib = doneIn('ibadah');
   starP.slice(0, Math.min(ib, 12)).forEach(([x,y]) => g += `<path d="M${x} ${y-6}L${x+1.6} ${y-1.6}L${x+6} ${y}L${x+1.6} ${y+1.6}L${x} ${y+6}L${x-1.6} ${y+1.6}L${x-6} ${y}L${x-1.6} ${y-1.6}Z" fill="#ffd27a"${an('gl')}${dl(2.4)}/>`);
-  // sun / moon
   const dayT = Math.min(1, Math.max(0, (hr - 5)/14)), nightT = ((hr + 24 - 19) % 24)/10;
-  if (per !== 'malam') { const x = 30 + dayT*340, y = 120 - Math.sin(Math.PI*dayT)*92; g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="30" fill="#fff3c4" opacity=".55"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="17" fill="#ffd98a"/>`; }
-  else { const x = 30 + Math.min(1,nightT)*340, y = 110 - Math.sin(Math.PI*Math.min(1,nightT))*80; g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="15" fill="#fffaf0"/><circle cx="${(x+6).toFixed(0)}" cy="${(y-4).toFixed(0)}" r="13" fill="${SKY[0]}"/>`; }
-  // rainbow for perfect day
-  if (tot >= 1) ['#ffb3c7','#ffd6a5','#fdf3a7','#b8f0c8','#a9c7ff','#d2b8ff'].forEach((c,i) => g += `<path d="M${60+i*8} 200 A${140-i*8} ${130-i*8} 0 0 1 ${340-i*8} 200" fill="none" stroke="${c}" stroke-width="8" opacity=".85"/>`);
-  // clouds
-  [[40,1],[70,.8],[28,.6]].forEach(([y,sc],i) => g += `<g${an('cl')}${mini ? '' : ` style="animation-delay:-${(((Date.now()/1000) + i*20) % 60).toFixed(1)}s;animation-duration:${60+i*15}s"`}><g transform="translate(${mini ? 60+i*120 : 0} ${y}) scale(${sc})"><ellipse cx="0" cy="0" rx="26" ry="11" fill="#fff" opacity=".9"/><ellipse cx="16" cy="-6" rx="16" ry="11" fill="#fff" opacity=".9"/><ellipse cx="-14" cy="-3" rx="12" ry="8" fill="#fff" opacity=".9"/></g></g>`);
-  // sedekah subuh star (special)
+  if (per !== 'malam') { const x = 40 + dayT*320, y = 118 - Math.sin(Math.PI*dayT)*90; g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="34" fill="#ffe1a8" opacity=".35"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="16" fill="#ffe3a0"/>`; }
+  else { const x = 60 + Math.min(1,nightT)*290, y = 100 - Math.sin(Math.PI*Math.min(1,nightT))*60; g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="32" fill="#ffd6f0" opacity=".18"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="15" fill="#fff1d6"/><circle cx="${(x+7).toFixed(0)}" cy="${(y-4).toFixed(0)}" r="13" fill="${SKY[0]}"/>`; }
+  if (own.includes('kembang') && per === 'malam') [[300,60,'#ff8fc8'],[350,90,'#ffd27a'],[250,95,'#7ee0d2']].forEach(([x,y,c],i) => { let f = ''; for (let a = 0; a < 12; a++) { const r = a*Math.PI/6; f += `<line x1="${x}" y1="${y}" x2="${(x+14*Math.cos(r)).toFixed(1)}" y2="${(y+14*Math.sin(r)).toFixed(1)}" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/>`; } g += `<g${an('fw')}${mini ? '' : ` style="animation-delay:-${i*0.9}s"`}>${f}</g>`; });
+  if (tot >= 1) ['#ff9fc0','#ffc98f','#fff09a','#9ff0c0','#8fc0ff','#c9a6ff'].forEach((c,i) => g += `<path d="M${40+i*7} 200 A${160-i*7} ${150-i*7} 0 0 1 ${360-i*7} 200" fill="none" stroke="${c}" stroke-width="6" opacity=".55"/>`);
+  [[46,1],[74,.75]].forEach(([y,sc],i) => g += `<g${an('cl')}${mini ? '' : ` style="animation-delay:-${(((Date.now()/1000) + i*25) % 70).toFixed(1)}s;animation-duration:${70+i*20}s"`}><g transform="translate(${mini ? 80+i*160 : 0} ${y}) scale(${sc})" opacity="${per === 'siang' ? .9 : .35}"><ellipse cx="0" cy="0" rx="26" ry="9" fill="#fff"/><ellipse cx="15" cy="-5" rx="15" ry="9" fill="#fff"/><ellipse cx="-13" cy="-3" rx="11" ry="7" fill="#fff"/></g></g>`);
+  if (own.includes('udara')) g += `<g${an('ba')}${dl(6)}><path d="M318 40 a18 20 0 1 1 0.1 0z" transform="translate(0 -4)" fill="#ff8fb8"/><path d="M318 16 q-10 20 0 40 q10 -20 0 -40" fill="#ffd27a"/><path d="M310 52 l3 10 h10 l3 -10" stroke="#fff" fill="none"/><rect x="312" y="61" width="12" height="8" rx="2" fill="#c98a5a"/></g>`;
   const ss = Hh('h_sedekahsubuh'); const ssOn = ss && done(ss,k);
-  g += ssOn ? `<circle cx="236" cy="52" r="24" fill="url(#lg${u})"${an('gl')}${dl(2.4)}/><path d="M236 38l4 10 11 1-8 7 2.5 11-9.5-6-9.5 6 2.5-11-8-7 11-1z" fill="#ffd27a" stroke="#fff" stroke-width="1.2"/>` : `<path d="M236 38l4 10 11 1-8 7 2.5 11-9.5-6-9.5 6 2.5-11-8-7 11-1z" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
-  // hills
-  g += `<path d="M0 172 Q90 128 190 160 T400 146 V260 H0Z" fill="#e3d8ff"/><path d="M0 200 Q120 178 220 195 T400 186 V260 H0Z" fill="#ffe1ee"/>`;
-  // lantern string (sholat)
-  const sh = Hh('h_sholat5'); const lit = sh ? Math.min(5, val(k, sh.id)) : 0;
-  g += `<path d="M236 112 Q312 136 392 110" fill="none" stroke="#fff" stroke-width="1.5"/>`;
-  for (let i = 0; i < 5; i++) { const x = 250 + i*30, y = 116 + Math.sin(Math.PI*(i+.5)/5)*12; const L = i < lit; g += `<line x1="${x}" y1="${y-6}" x2="${x}" y2="${y}" stroke="#fff"/>${L ? `<circle cx="${x}" cy="${y+9}" r="14" fill="url(#lg${u})"${an('gl')}${dl(2.4)}/>` : ''}<rect x="${x-6}" y="${y}" width="12" height="17" rx="5" fill="${L ? '#ffcf70' : 'rgba(255,255,255,.75)'}" stroke="${L ? '#f59cc0' : '#fff'}" stroke-width="1.5"/><rect x="${x-4}" y="${y-2}" width="8" height="3" rx="1" fill="${L ? '#f06fa3' : '#fff'}"/>`; }
-  // lake (water)
+  g += ssOn ? `<circle cx="236" cy="50" r="26" fill="url(#lg${u})"${an('gl')}${dl(2.4)}/><path d="M236 36l4 10 11 1-8 7 2.5 11-9.5-6-9.5 6 2.5-11-8-7 11-1z" fill="#ffd27a" stroke="#fff" stroke-width="1.2"/>` : `<path d="M236 36l4 10 11 1-8 7 2.5 11-9.5-6-9.5 6 2.5-11-8-7 11-1z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+  // tower
+  const tc = '#2a1b5c', tx = 78, tb = 202;
+  g += `<path d="M${tx-24} ${tb} Q${tx-7} ${tb-58} ${tx-3} ${tb-140} L${tx} ${tb-166} L${tx+3} ${tb-140} Q${tx+7} ${tb-58} ${tx+24} ${tb}Z M${tx-13} ${tb} Q${tx} ${tb-30} ${tx+13} ${tb}Z" fill="${tc}" fill-rule="evenodd"/><rect x="${tx-16}" y="${tb-60}" width="32" height="4" fill="${tc}"/><rect x="${tx-9}" y="${tb-104}" width="18" height="3" fill="${tc}"/>`;
+  if (own.includes('menara')) for (let i = 0; i < 16; i++) { const yy = tb - 10 - i*9.5, ww = 20*(1 - i/17); g += `<circle cx="${(tx + (i%2 ? ww : -ww)*.6).toFixed(1)}" cy="${yy.toFixed(1)}" r="1.4" fill="#fff3c4"${an('tw')}${mini ? '' : ` style="animation-delay:-${(i*.37).toFixed(2)}s"`}/>`; }
+  // houses; windows light up with today's total
+  const lit = per === 'siang' ? .25 + tot*.5 : .15 + tot*.85;
+  for (const b of TOWN) { const top = 200 - b.h;
+    if (b.roof === 'gable') g += `<path d="M${b.x-2} ${top} L${b.x+b.w/2} ${top-18} L${b.x+b.w+2} ${top}Z" fill="#241650"/>`;
+    else if (b.roof === 'mansard') g += `<path d="M${b.x} ${top} L${b.x+6} ${top-14} H${b.x+b.w-6} L${b.x+b.w} ${top}Z" fill="#241650"/><rect x="${b.x+b.w/2-3.5}" y="${top-11}" width="7" height="8" rx="3.5" fill="${lit > .5 ? '#ffcf6e' : 'rgba(0,0,0,.2)'}"/>`;
+    else for (let i = 0; i < 3; i++) g += `<rect x="${b.x + i*b.w/6}" y="${top - 5*(i+1)}" width="${b.w - i*b.w/3}" height="${5*(i+1)}" fill="${b.c}"/>`;
+    g += `<rect x="${b.x}" y="${top}" width="${b.w}" height="${b.h+2}" fill="${b.c}"/>`;
+    for (const [wx,wy,r] of b.win) { const L = r < lit; g += `<rect x="${wx.toFixed(1)}" y="${wy}" width="7" height="11" rx="3.5" fill="${L ? '#ffcf6e' : 'rgba(0,0,0,.22)'}"${L && !mini ? ` filter="url(#gw${u})"` : ''}/>`; }
+  }
+  // flower boxes = skincare
+  const rw = brH('kesehatan','rawat').filter(h => sched(h,k) && !h.bonus); const skN = rw.length, skD = rw.filter(h => done(h,k)).length;
+  const fb = Math.round(skD / Math.max(1, skN) * 5) + (own.includes('bunga') ? 3 : 0);
+  TOWN.filter(b => b.x > 100).slice(0, fb).forEach((b,i) => { const y = 200 - b.h + 22; g += `<rect x="${b.x+4}" y="${y}" width="${b.w-8}" height="4" rx="2" fill="#2a1b5c"/>` + [0,1,2,3].map(j => `<circle cx="${(b.x+7+j*(b.w-14)/3).toFixed(1)}" cy="${y-1}" r="2.6" fill="${['#ff8fc8','#ffd27a','#c9a6ff','#7ee0d2'][(i+j)%4]}"/>`).join(''); });
+  if (own.includes('kucing')) { const b = TOWN[3]; g += `<g transform="translate(${b.x + b.w/2} ${200 - b.h - 3})"><ellipse cx="0" cy="0" rx="7" ry="5" fill="#1a1240"/><circle cx="6" cy="-5" r="4.5" fill="#1a1240"/><path d="M3 -8 l1 -4 l2.5 3 M7 -9 l2 -3 l1 4" fill="#1a1240"/><circle cx="7.5" cy="-5.5" r="1" fill="#ffd27a"/><path d="M-7 0 q-6 -2 -5 -9" stroke="#1a1240" stroke-width="2" fill="none"${an('tail')}/></g>`; }
+  // ground
+  g += `<path d="M0 200 H400 V260 H0Z" fill="#1c1245"/><path d="M0 200 H400" stroke="rgba(255,207,110,.25)"/>`;
+  // river
+  g += `<rect x="0" y="240" width="400" height="20" fill="#0f2a55"/>`;
+  for (let i = 0; i < 7; i++) g += `<path d="M${10+i*58} ${246+(i%3)*4} h${18+(i%2)*10}" stroke="#7ef0e0" stroke-width="1.4" opacity=".55"${an('tw')}${mini ? '' : ` style="animation-delay:-${i*.6}s"`}/>`;
+  if (own.includes('perahu')) g += `<g${an('boat')}><path d="M250 246 q30 10 60 0 l-6 8 h-48z" fill="#ff8fb8"/><path d="M280 246 v-18 l12 16z" fill="#fff"/></g>`;
+  // street lamps = sholat
+  const sh = Hh('h_sholat5'); const litN = sh ? Math.min(5, val(k, sh.id)) : 0;
+  [130,182,288,340,392].forEach((x,i) => { const L = i < litN; g += `<path d="M${x} 236 V206" stroke="#0e0930" stroke-width="2.5"/><path d="M${x-5} 206 h10 l-2 -8 h-6z" fill="#0e0930"/>${L ? `<circle cx="${x}" cy="203" r="15" fill="url(#lg${u})"${an('gl')}${dl(2.4)}/><circle cx="${x}" cy="203" r="3.6" fill="#fff1c4"/>` : `<circle cx="${x}" cy="203" r="3" fill="rgba(255,255,255,.25)"/>`}`; });
+  // fountain = water
   const air = Hh('h_air'), ap = Hh('h_airputih');
   const lv = air && on(air) ? pct(air,k) : 0;
-  g += `<ellipse cx="88" cy="228" rx="64" ry="21" fill="#f4eeff" stroke="#fff" stroke-width="3"/><g clip-path="url(#lk${u})"><rect x="20" y="${(248 - lv*40).toFixed(1)}" width="140" height="50" fill="url(#wt${u})"/><path d="M10 ${(248 - lv*40).toFixed(1)} q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#fff" stroke-width="2" opacity=".8"${an('wv')}/></g>`;
-  if (ap && done(ap,k)) g += `<path d="M60 222l2 4 4 1-4 2-2 4-2-4-4-2 4-1z M112 230l1.5 3 3 1-3 1.5-1.5 3-1.5-3-3-1.5 3-1z" fill="#fff"${an('gl')}/>`;
-  // tree (akademik)
-  const ak = sA('akademik'), ts = .8 + .3*ak, tx = 205, tb = 202;
-  g += `<rect x="${tx-4}" y="${(tb - 44*ts).toFixed(1)}" width="8" height="${(44*ts).toFixed(1)}" rx="3" fill="#c9a3dc"/>`;
-  const cn = [[-18,-46],[18,-46],[0,-60],[-11,-76],[11,-76]].slice(0, 3 + Math.round(ak*2));
-  cn.forEach(([dx,dy]) => g += `<circle cx="${(tx + dx*ts).toFixed(1)}" cy="${(tb + dy*ts).toFixed(1)}" r="${(22*ts).toFixed(1)}" fill="#8fd9b6" stroke="#fff" stroke-width="1.5"/>`);
-  if (ak >= 1) [[-10,-64],[14,-50],[-22,-44],[6,-76],[22,-64]].forEach(([dx,dy]) => g += `<circle cx="${(tx+dx*ts).toFixed(1)}" cy="${(tb+dy*ts).toFixed(1)}" r="3.4" fill="#ffb3cf" stroke="#fff"/>`);
-  // books (reading today)
+  g += `<ellipse cx="66" cy="226" rx="44" ry="13" fill="#3a2770" stroke="#8f7ad0" stroke-width="2"/><g clip-path="url(#lk${u})"><rect x="20" y="${(236 - lv*22).toFixed(1)}" width="100" height="30" fill="url(#wt${u})"/></g>`;
+  if (lv >= 1) g += `<path d="M66 222 v-16 M66 206 q-8 2 -12 12 M66 206 q8 2 12 12" stroke="#bff8ef" stroke-width="2" fill="none" stroke-linecap="round"${an('gl')}/>`;
+  if (ap && done(ap,k)) g += `<path d="M48 222l1.6 3.2 3.2.8-3.2 1.6-1.6 3.2-1.6-3.2-3.2-1.6 3.2-.8z M84 226l1.2 2.4 2.4.6-2.4 1.2-1.2 2.4-1.2-2.4-2.4-1.2 2.4-.6z" fill="#fff"${an('gl')}/>`;
+  // tree = akademik
+  const ak = sA('akademik'), ts = .72 + .3*ak, trx = 232, trb = 214;
+  g += `<rect x="${trx-3.5}" y="${(trb - 40*ts).toFixed(1)}" width="7" height="${(40*ts).toFixed(1)}" rx="3" fill="#2a1b5c"/>`;
+  [[-16,-42],[16,-42],[0,-56],[-10,-70],[10,-70]].slice(0, 3 + Math.round(ak*2)).forEach(([dx,dy]) => g += `<circle cx="${(trx + dx*ts).toFixed(1)}" cy="${(trb + dy*ts).toFixed(1)}" r="${(20*ts).toFixed(1)}" fill="#5fd3a8" stroke="#2a1b5c" stroke-width="1.2"/>`);
+  if (ak >= 1) [[-10,-60],[13,-46],[-20,-40],[5,-72],[20,-60]].forEach(([dx,dy]) => g += `<circle cx="${(trx+dx*ts).toFixed(1)}" cy="${(trb+dy*ts).toFixed(1)}" r="3" fill="#ffb3cf"/>`);
   const rd = (days[k]?.reads || []).length;
-  for (let i = 0; i < Math.min(rd, 5); i++) g += `<rect x="${222 - (i%2)*2}" y="${196 - i*6}" width="26" height="6" rx="1.5" fill="hsl(${(i*67+300)%360} 70% 72%)" stroke="#fff"/>`;
-  // kite (olahraga)
-  const ol = sA('olahraga'); const kx = 150 - ol*35, ky = 190 - ol*115;
-  g += `<path d="M168 202 Q${(kx+20).toFixed(0)} ${((ky+202)/2).toFixed(0)} ${kx.toFixed(0)} ${(ky+14).toFixed(0)}" fill="none" stroke="#fff" stroke-width="1"/><g${an('kt')}${dl(3.5)}><path d="M${kx} ${ky-14} L${kx+11} ${ky} L${kx} ${ky+14} L${kx-11} ${ky}Z" fill="#ffa07a" stroke="#fff" stroke-width="1.5"/><path d="M${kx} ${ky-14}V${ky+14}M${kx-11} ${ky}H${kx+11}" stroke="#fff" stroke-width="1"/><path d="M${kx} ${ky+14} q-6 8 0 14 q6 8 0 14" fill="none" stroke="#f06fa3" stroke-width="1.5"/></g>`;
-  // flowers (skincare)
-  const skN = habitsOf('skincare').filter(h => sched(h,k) && !h.bonus).length, skD = doneIn('skincare');
-  for (let i = 0; i < 4; i++) { const x = 300 + i*24, y = 222 + (i%2)*6; const open = i < Math.round(skD / Math.max(1, skN) * 4); g += `<path d="M${x} ${y+16}V${y}" stroke="#8fd9b6" stroke-width="2.5"/>` + (open ? [0,72,144,216,288].map(a => `<ellipse cx="${(x + 7.5*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(y + 7.5*Math.sin(a*Math.PI/180)).toFixed(1)}" rx="6.5" ry="6.5" fill="${['#f7a8c8','#d7b8ff','#ffc1a8','#f9c3da'][i]}" stroke="#fff"/>`).join('') + `<circle cx="${x}" cy="${y}" r="3.4" fill="#ffd98a"/>` : `<ellipse cx="${x}" cy="${y-2}" rx="3.5" ry="6" fill="#c8ebd9" stroke="#fff"/>`); }
-  // butterflies (diri)
-  const di = Math.min(4, doneIn('diri'));
-  [[168,130],[250,160],[120,150],[285,175]].slice(0, di).forEach(([x,y],i) => g += `<g${an('fly')}${mini ? '' : ` style="animation-delay:-${i*1.7}s"`}><g transform="translate(${x} ${y})"><g${an('bf')}><path d="M0 0 C-9 -10 -12 2 -2 3 C-10 8 -4 12 0 4 C4 12 10 8 2 3 C12 2 9 -10 0 0Z" fill="${['#f7a8c8','#b9a6f5','#9fc0ff','#ffc1a8'][i]}" stroke="#fff" stroke-width=".8"/></g></g></g>`);
-  return `<svg class="w" viewBox="0 0 400 260" role="img" aria-label="Dunia kecil hari ${short(k)}, ${P(tot)} tercapai">${g}</svg>`;
+  for (let i = 0; i < Math.min(rd, 5); i++) g += `<rect x="${246 - (i%2)*2}" y="${228 - i*5}" width="22" height="5" rx="1.5" fill="hsl(${(i*67+300)%360} 75% 72%)"/>`;
+  if (own.includes('kafe')) g += `<g transform="translate(300 214)"><path d="M-16 0 q16 -12 32 0z" fill="#ff8fb8"/><path d="M-16 0 q4 3 8 0 q4 3 8 0 q4 3 8 0 q4 3 8 0" fill="#fff"/><path d="M0 0 v20" stroke="#fff" stroke-width="1.5"/><ellipse cx="0" cy="20" rx="9" ry="2.5" fill="#fff"/><rect x="-14" y="14" width="5" height="10" rx="2" fill="#ffd27a"/><rect x="9" y="14" width="5" height="10" rx="2" fill="#ffd27a"/></g>`;
+  // kite = olahraga
+  const ol = score(k, C().habits.filter(h => MOVE.includes(h.id) || (h.aspect === 'kesehatan' && h.branch === 'fisik' && h.type === 'min'))) || 0; const kx = 170 - ol*20, ky = 190 - ol*100;
+  g += `<path d="M190 226 Q${(kx+16).toFixed(0)} ${((ky+226)/2).toFixed(0)} ${kx.toFixed(0)} ${(ky+12).toFixed(0)}" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1"/><g${an('kt')}${dl(3.5)}><path d="M${kx} ${ky-12} L${kx+10} ${ky} L${kx} ${ky+12} L${kx-10} ${ky}Z" fill="#ff9f80" stroke="#fff" stroke-width="1.2"/><path d="M${kx} ${ky+12} q-5 7 0 12 q5 7 0 12" fill="none" stroke="#ff8fc8" stroke-width="1.4"/></g>`;
+  // fireflies / butterflies = diri
+  const di = Math.min(5, [...brH('kesehatan','mental'), ...habitsOf('relasi')].filter(h => sched(h,k) && !h.bonus && done(h,k)).length);
+  [[150,150],[270,165],[120,180],[330,150],[210,175]].slice(0, di).forEach(([x,y],i) => g += `<g${an('fly')}${mini ? '' : ` style="animation-delay:-${i*1.7}s"`}><circle cx="${x}" cy="${y}" r="5" fill="#fff3a0" opacity=".3"/><circle cx="${x}" cy="${y}" r="1.8" fill="#fff8c8"/></g>`);
+  // balloons deco
+  if (own.includes('balon')) [['#ff8fc8',-14,-58],['#ffd27a',-4,-66],['#7ee0d2',7,-60]].forEach(([c,dx,dy]) => g += `<path d="M${200+dx*.3} 214 Q${200+dx} ${214+dy/2} ${200+dx} ${214+dy+8}" stroke="rgba(255,255,255,.6)" fill="none"/><ellipse cx="${200+dx}" cy="${214+dy}" rx="6" ry="7.5" fill="${c}"/>`);
+  // rabbit
+  const mood = tot >= GOOD ? 'happy' : (per === 'malam' && tot === 0 && !mini) ? 'sleep' : 'calm';
+  g += rabbitSvg(196, 222, mini ? .8 : .85, mood, own);
+  return `<svg class="w" viewBox="0 0 400 260" role="img" aria-label="Kota kecil hari ${short(k)}, ${P(tot)} tercapai">${g}</svg>`;
 }
 function worldChips(k){
   const all = C().habits, Hh = id => all.find(h => h.id === id);
   const sA = id => score(k, habitsOf(id));
   const items = [];
-  const air = Hh('h_air'); if (air) items.push(['#6e95f3', `Danau air ${val(k,air.id)}/${tgt(air)}`]);
-  const sh = Hh('h_sholat5'); if (sh) items.push(['#ffcf70', `Lentera sholat ${Math.min(5,val(k,sh.id))}/5`]);
+  const air = Hh('h_air'); if (air) items.push(['#7ef0e0', `Air mancur ${val(k,air.id)}/${tgt(air)}`]);
+  const sh = Hh('h_sholat5'); if (sh) items.push(['#ffcf70', `Lampu sholat ${Math.min(5,val(k,sh.id))}/5`]);
   const ss = Hh('h_sedekahsubuh'); if (ss) items.push(['#ffd27a', `Bintang subuh ${done(ss,k) ? 'menyala' : 'belum'}`]);
   if (aspOf('ibadah')) items.push(['#3fb3a6', `Bintang ibadah ${P(sA('ibadah'))}`]);
-  if (aspOf('akademik')) items.push(['#8fd9b6', `Pohon ilmu ${P(sA('akademik'))}`]);
+  if (aspOf('akademik')) items.push(['#5fd3a8', `Pohon ilmu ${P(sA('akademik'))}`]);
   items.push(['#d7b8ff', `Buku ${(days[k]?.reads || []).length}`]);
-  if (aspOf('olahraga')) items.push(['#ffa07a', `Layangan ${P(sA('olahraga'))}`]);
-  if (aspOf('skincare')) items.push(['#f7a8c8', `Taman skincare ${P(sA('skincare'))}`]);
-  if (aspOf('diri')) items.push(['#b9a6f5', `Kupu-kupu ${P(sA('diri'))}`]);
+  
+  if (aspOf('kesehatan')) items.push(['#ff8fc8', `Kesehatan ${P(sA('kesehatan'))}`]);
+  if (aspOf('relasi')) items.push(['#c9a6ff', `Relasi ${P(sA('relasi'))}`]);
   return items.map(([c,l]) => `<a href="#hari-ini"><i style="background:${c}"></i>${l}</a>`).join('');
 }
 function shelfH(limit){
@@ -657,10 +781,12 @@ function vHome(){
   cur = t;
   const onT = all.filter(h => sched(h,t) && !h.bonus), doneT = onT.filter(h => done(h,t)).length, left = onT.filter(h => !done(h,t));
   const circ = 2*Math.PI*86, ts = todayS || 0;
-  const line = ts >= 1 ? 'Hari sempurna, ada pelangi!' : ts >= GOOD ? 'Hari baik! Duniamu lagi cerah' : ts > 0 ? 'Duniamu mulai hidup' : 'Duniamu nunggu centang pertama';
-  const todayCard = `<section class="g s12 world"><div class="scene">${scene(t)}<div class="cap"><b>${line}</b><span class="pc">${P(todayS)}</span></div></div>
+  const hardLeft = left.find(h => h.hard);
+  const hN = new Date().getHours();
+  const line = ts >= 1 ? 'Hari sempurna! Ada pelangi di atas kotamu' : isBusy(t) ? (ts >= 1 ? 'Hari sibuk tapi beres. Keren!' : 'Hari sibuk: cukup 3 yang wajib ya') : hN < 5 || hN >= 22 ? 'Udah jam tidur. Besok lanjut lagi ya' : hardLeft && ((hN >= 5 && hN < 11) || (hN >= 19 && hN < 22)) ? `Jam fokusmu nih. ${hardLeft.id === 'h_mulai10' ? 'Mulai belajar 10 menit aja yuk' : hardLeft.name.replace(/ hari ini.*$/,'') + ', mulai 10 menit aja yuk'}. Dapat 3 wortel!` : ts >= GOOD ? 'Lampu-lampu kotamu udah banyak yang nyala!' : ts > 0 ? 'Tiap centang nyalain jendela di kotamu' : 'Kotamu masih gelap, nunggu centang pertama';
+  const todayCard = `<section class="g s12 world"><div class="scene">${scene(t)}<div class="cap"><b>${esc(line)}</b><span class="pc">${P(todayS)}</span></div></div>
    <div class="wchips">${worldChips(t)}</div>
-   <div class="wlist"><p class="hint" style="margin:6px 0 2px">${doneT} dari ${onT.length} habit. Tiap centang mengubah duniamu.</p>${left.slice(0,4).map(h => `<div class="row" style="--c:${colOf(h.aspect)}"><div class="nm"><b>${esc(h.name)}</b><small>${esc(aspOf(h.aspect)?.name || '')}</small>${linkH(h)}</div>${control(h,t)}</div>`).join('')}${left.length > 4 ? `<a class="hint" href="#hari-ini">+${left.length-4} habit lagi</a>` : ''}</div></section>
+   <div class="wlist"><p class="hint" style="margin:6px 0 2px">${doneT} dari ${onT.length} habit · kamu punya ${carrots()} wortel</p>${(isBusy(t) ? left.filter(h => CORE.includes(h.id)) : left.slice().sort((a,b) => (b.hard?1:0) - (a.hard?1:0))).slice(0,4).map(h => `<div class="row" style="--c:${colOf(h.aspect)}"><div class="nm"><b>${esc(h.name)}</b><small>+${carrotOf(h)} wortel · ${esc(aspOf(h.aspect)?.name || '')}</small>${linkH(h)}</div>${control(h,t)}</div>`).join('')}${left.length > 4 ? `<a class="hint" href="#hari-ini">+${left.length-4} habit lagi</a>` : ''}</div></section>
    <section class="g s12"><div class="gh"><h3>Hari-hariku</h3><small>tiap hari jadi satu pemandangan</small></div><div class="gal">${Array.from({length:7}, (_,i) => add(t, i-6)).map(k => `<div>${scene(k, true)}${k === t ? 'Hari ini' : short(k)} · ${P(score(k, all))}</div>`).join('')}</div></section>`;
   const dl = deadlines().slice(0,3), wsk = weekStart(t), mw = money().week, wkS = sumRange(spendOf, wsk, t);
   const lifeRow = `<div class="s12 life">
