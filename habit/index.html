@@ -249,6 +249,16 @@ body.wait #app button,body.wait #app input,body.wait #app textarea,body.wait #ap
 @media(max-width:600px){.todayc{grid-template-columns:1fr}.todayc .tr{max-width:170px}.todayc h2{text-align:center}.todayc h2+p{text-align:center}}
 @media(max-width:480px){.bar{grid-template-columns:6em minmax(0,1fr) 3em}.big{font-size:46px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.menu a{display:grid;gap:4px;padding:16px;border-radius:20px;background:var(--glass,rgba(255,255,255,.7));border:1px solid var(--edge);text-decoration:none;color:inherit}.menu a svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--pink)}.menu small{opacity:.7;font-size:12px}
+.cats{display:flex;flex-wrap:wrap;gap:6px}.cat input{position:absolute;opacity:0}.cat span{display:inline-block;padding:7px 12px;border-radius:99px;border:1.5px solid var(--c);color:var(--c);font-weight:700;font-size:13px;cursor:pointer}.cat input:checked+span{background:var(--c);color:#fff}
+.mbars{display:flex;gap:8px;align-items:flex-end;height:96px;margin-top:14px}.mbars div{flex:1;display:grid;justify-items:center;gap:4px;align-content:end}.mbars i{width:100%;max-width:26px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#f7a8c8,#f06fa3);min-height:3px}.mbars span{font-size:11px;opacity:.7}
+.pigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.pig{display:grid;justify-items:center;text-align:center;gap:2px;padding:12px;border-radius:18px;background:rgba(255,255,255,.35)}.pig svg{width:80px;color:#f06fa3}.pig small{opacity:.7}
+.decos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.deco{display:grid;gap:3px;text-align:left;padding:14px;border-radius:18px;border:1.5px dashed var(--edge);background:rgba(255,255,255,.4);font:inherit;color:inherit;cursor:pointer}.deco:disabled{opacity:.55;cursor:default}.deco.own{border-style:solid;border-color:#5fd39a;opacity:1}.deco small{font-size:12px;opacity:.75}
+.moods{display:flex;gap:6px;justify-content:space-between}.mood{flex:1;display:grid;justify-items:center;gap:2px;background:none;border:0;font:inherit;font-size:11px;color:inherit;cursor:pointer;padding:6px 0;border-radius:14px}.mood svg{width:38px;height:38px;fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round}.mood svg circle:not(:first-child){fill:var(--c);stroke:none}.mood.on{background:color-mix(in srgb,var(--c) 18%,transparent)}.mood.on svg circle:first-child{fill:color-mix(in srgb,var(--c) 25%,transparent)}
+.doa{border:1px solid var(--edge);border-radius:14px;padding:10px 12px;margin-top:8px}.doa summary{font-weight:700;cursor:pointer}.doa p{white-space:normal;line-height:1.7;margin:8px 0}
+.dls{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.dl{position:relative;display:grid;gap:2px;padding:14px;border-radius:18px;background:rgba(255,255,255,.4);border:1px solid var(--edge)}.dl b{font-size:24px}.dl small{opacity:.7;font-size:12px}.dl.near b{color:#ef6f6f}.dl.past{opacity:.5}.dl .x{position:absolute;right:6px;top:6px}
+.life{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.lifec{display:grid;gap:2px;text-decoration:none;color:inherit;text-align:left;font:inherit;cursor:pointer}.lifec small{font-size:12px;font-weight:700;opacity:.7}.lifec b{font-size:24px;font-weight:800}.lifec span{font-size:12px;opacity:.7}.busyc.on{outline:2px solid #ffcf6e}
+.busyb.on{background:linear-gradient(90deg,rgba(255,207,110,.35),rgba(240,111,163,.2))}
 </style>
 </head>
 <body class="wait">
@@ -295,13 +305,14 @@ const short = k => { const d = parse(k); return d.getDate()+' '+BLN[d.getMonth()
 
 const H = (id,name,aspect,branch,type,target,unit,days) => ({id,name,aspect,branch,type,target,unit,days:days||ALL});
 const DEFAULT = {
-  name: 'Nadia', goals: [], inbox: [], seen: ['h_airputih','h_baca','h_sedekahsubuh'],
+  name: 'Nadia', goals: [], inbox: [], seen: ['h_airputih','h_baca','h_sedekahsubuh','h_doa','h_mulai10','h_makan','h_tiktok','h_catatuang','h_keluarga','h_kamar','h_laundry'],
   aspects: [
     {id:'ibadah',name:'Ibadah',color:'#3fb3a6',branches:[{id:'sholat',name:'Sholat wajib'},{id:'sunnah',name:'Ibadah sunnah'},{id:'quran',name:"Al-Qur'an"},{id:'dzikir',name:'Dzikir & doa'}]},
     {id:'akademik',name:'Akademik',color:'#6e8ff0',branches:[{id:'kuliah',name:'Kuliah & blok'},{id:'research',name:'Research'},{id:'english',name:'Bahasa Inggris'}]},
     {id:'diri',name:'Diri & kesehatan',color:'#f0679c',branches:[{id:'tubuh',name:'Tubuh'},{id:'pikiran',name:'Pikiran & hati'}]},
     {id:'skincare',name:'Skincare',color:'#d77fe0',branches:[{id:'sk_pagi',name:'Rutinitas pagi'},{id:'sk_malam',name:'Rutinitas malam'},{id:'sk_mingguan',name:'Perawatan mingguan'}]},
-    {id:'olahraga',name:'Olahraga',color:'#f4a25c',branches:[{id:'or_kardio',name:'Kardio'},{id:'or_kekuatan',name:'Kekuatan'},{id:'or_lentur',name:'Peregangan'}]}
+    {id:'olahraga',name:'Olahraga',color:'#f4a25c',branches:[{id:'or_kardio',name:'Kardio'},{id:'or_kekuatan',name:'Kekuatan'},{id:'or_lentur',name:'Peregangan'}]},
+    {id:'hidup',name:'Orang, uang & rumah',color:'#5bb6e8',branches:[{id:'orang',name:'Orang tersayang'},{id:'uang',name:'Uang'},{id:'rumah',name:'Kamar & rumah'}]}
   ],
   habits: [
     H('h_sholat5','Sholat 5 waktu','ibadah','sholat','count',5,'waktu'),
@@ -313,19 +324,23 @@ const DEFAULT = {
     H('h_tilawah','Tilawah','ibadah','quran','count',4,'halaman'),
     H('h_murajaah','Murajaah hafalan','ibadah','quran','check',1,''),
     { ...H('h_sedekahsubuh','Sedekah subuh (bonus, nggak ada hutang)','ibadah','dzikir','check',1,''), bonus: true },
-    H('h_dzpagi','Dzikir pagi','ibadah','dzikir','check',1,''),
-    H('h_dzpetang','Dzikir petang','ibadah','dzikir','check',1,''),
+    H('h_dzpagi',"Dzikir pagi (Al-Ma'tsurat)",'ibadah','dzikir','check',1,''),
+    H('h_dzpetang',"Dzikir petang (Al-Ma'tsurat)",'ibadah','dzikir','check',1,''),
+    H('h_doa','Baca doa-doaku','ibadah','dzikir','check',1,''),
     H('h_sedekah','Sedekah Jumat','ibadah','dzikir','check',1,'',[5]),
-    { ...H('h_step','Step belajar Neuro hari ini (4-Step)','akademik','kuliah','check',1,'',[1,2,3,4,5,6]), link: 'https://nadzahh123.github.io/RUANG-BELAJAR/#neuro' },
-    H('h_soal','Latihan soal','akademik','kuliah','count',20,'soal',[1,2,3,4,5,6]),
-    H('h_rangkuman','Baca ulang rangkuman','akademik','kuliah','check',1,'',[1,2,3,4,5,6]),
+    { ...H('h_step','Step belajar Neuro hari ini (4-Step)','akademik','kuliah','check',1,'',[1,2,3,4,5,6]), hard: true, link: 'https://nadzahh123.github.io/RUANG-BELAJAR/#neuro' },
+    { ...H('h_mulai10','Mulai belajar 10 menit aja','akademik','kuliah','min',10,'menit'), hard: true },
+    { ...H('h_soal','Latihan soal','akademik','kuliah','count',20,'soal',[1,2,3,4,5,6]), hard: true },
+    { ...H('h_rangkuman','Review / baca ulang rangkuman','akademik','kuliah','check',1,'',[1,2,3,4,5,6]), hard: true },
     H('h_paper','Baca paper / jurnal','akademik','research','count',1,'paper',[1,3,5]),
     H('h_tulis','Nulis / olah data research','akademik','research','min',30,'menit',[2,4,6]),
-    { ...H('h_ielts','Program IELTS hari ini','akademik','english','check',1,''), link: 'https://nadzahh123.github.io/RUANG-BELAJAR/#ielts' },
+    { ...H('h_ielts','Program IELTS hari ini','akademik','english','check',1,''), hard: true, link: 'https://nadzahh123.github.io/RUANG-BELAJAR/#ielts' },
     H('h_tidur','Tidur minimal 7 jam','diri','tubuh','check',1,''),
     H('h_air','Minum air','diri','tubuh','count',8,'gelas'),
     H('h_airputih','Full air putih (no minuman selain air putih)','diri','tubuh','check',1,''),
+    H('h_makan','Makan bergizi (sayur, buah, protein)','diri','tubuh','count',3,'porsi'),
     H('h_refleksi','Refleksi singkat','diri','pikiran','check',1,''),
+    H('h_tiktok','TikTok maksimal 30 menit','diri','pikiran','check',1,''),
     H('h_baca','Baca buku / artikel','diri','pikiran','min',10,'menit'),
     H('h_skpagi','Skincare pagi (cuci muka, moisturizer)','skincare','sk_pagi','check',1,''),
     H('h_sunscreen','Sunscreen','skincare','sk_pagi','count',2,'kali'),
@@ -333,16 +348,28 @@ const DEFAULT = {
     H('h_eksfol','Eksfoliasi / masker','skincare','sk_mingguan','check',1,'',[3,6]),
     H('h_gerak','Jalan kaki / kardio','olahraga','or_kardio','min',30,'menit',[1,3,5,0]),
     H('h_kekuatan','Latihan kekuatan','olahraga','or_kekuatan','min',20,'menit',[2,4,6]),
-    H('h_stretch','Stretching','olahraga','or_lentur','min',10,'menit')
-  ]
+    H('h_stretch','Stretching','olahraga','or_lentur','min',10,'menit'),
+    H('h_keluarga','Kabarin keluarga','hidup','orang','check',1,'',[0,3]),
+    H('h_catatuang','Catat pengeluaran hari ini','hidup','uang','check',1,''),
+    H('h_kamar','Beres kamar 10 menit','hidup','rumah','check',1,'',[0,3,6]),
+    H('h_laundry','Laundry / cuci baju','hidup','rumah','check',1,'',[6])
+  ],
+  deadlines: [{ id:'d_uabneuro', t:'UAB Neuro', date:'2027-01-22' }]
 };
 
 const NEWH = () => DEFAULT.habits.filter(h => DEFAULT.seen.includes(h.id));
 function migrate(){
   if (!cfg) return false; let ch = false; cfg.seen = cfg.seen || [];
+  if (!cfg.seen.includes('life1') && !cfg.aspects.some(a => a.id === 'hidup')) { cfg.aspects.push(clone(DEFAULT.aspects.find(a => a.id === 'hidup'))); ch = true; }
   for (const h of NEWH()) { if (cfg.seen.includes(h.id)) continue; cfg.seen.push(h.id); ch = true;
     if (!cfg.habits.some(x => x.id === h.id)) { const at = cfg.habits.findIndex(x => x.aspect === h.aspect && x.branch === h.branch); const nh = { ...clone(h), start: today() }; if (cfg.aspects.some(a => a.id === h.aspect)) { if (at >= 0) cfg.habits.splice(at + 1, 0, nh); else cfg.habits.push(nh); } } }
   if (!cfg.seen.includes('links1')) { cfg.seen.push('links1'); ch = true; for (const id of ['h_ielts','h_step']) { const d = DEFAULT.habits.find(x => x.id === id), x = cfg.habits.find(y => y.id === id); if (d && x && !x.link) { x.link = d.link; if (id === 'h_step' && x.name === 'Step belajar hari ini (4-Step)') x.name = d.name; } } }
+  if (!cfg.seen.includes('life1')) { cfg.seen.push('life1'); ch = true;
+    const hd = DEFAULT.aspects.find(a => a.id === 'hidup'); if (!cfg.aspects.some(a => a.id === 'hidup')) cfg.aspects.push(clone(hd));
+    for (const h of cfg.habits) { const d = DEFAULT.habits.find(x => x.id === h.id); if (d?.hard) h.hard = true; }
+    for (const [id, old] of [['h_dzpagi','Dzikir pagi'],['h_dzpetang','Dzikir petang'],['h_rangkuman','Baca ulang rangkuman']]) { const x = cfg.habits.find(y => y.id === id); if (x && x.name === old) x.name = DEFAULT.habits.find(y => y.id === id).name; }
+    if (!cfg.deadlines) cfg.deadlines = clone(DEFAULT.deadlines);
+  }
   return ch;
 }
 const I = (name,aspect,branch,type,target,unit,days) => ({name,aspect,branch,type,target,unit,days:days||ALL});
@@ -357,12 +384,16 @@ const ICONS = {
   beranda:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   'hari-ini':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   habit:'<path d="M12 21s-7-4.4-9.2-9A5 5 0 0 1 12 6a5 5 0 0 1 9.2 6C19 16.6 12 21 12 21z"/>',
+  dompet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2"/>',
+  wortel:'<path d="M14 10L5 21l11-9"/><path d="M14 10c1-3 3-5 6-6M15 11c2 0 4-1 6-3M13 9c0-2 1-4 3-6"/>',
+  menu:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
   tahunku:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   target:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   seimbang:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18M12 7a5 5 0 0 1 0 10"/>',
   atur:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'
 };
-const VIEWS = [['beranda','Beranda'],['hari-ini','Hari ini'],['habit','Habit'],['tahunku','Tahunku'],['target','Target besar'],['seimbang','Seimbang?'],['atur','Atur']];
+const VIEWS = [['beranda','Beranda'],['hari-ini','Hari ini'],['dompet','Dompet'],['wortel','Wortel'],['habit','Habit'],['tahunku','Tahunku'],['target','Impian & target'],['seimbang','Seimbang?'],['atur','Atur']];
+const MNAV = ['beranda','hari-ini','dompet','wortel','menu'];
 
 let cfg = null, cfgSaved = false, days = {}, db = null, mode = 'loading';
 let view = 'beranda', cur = today(), edit = null, gedit = null, armed = null, armT = 0, pendingRender = false;
@@ -389,7 +420,7 @@ const D = k => (days[k] = days[k] || { v:{}, note:'', todo:[] });
 function saveDay(k){
   mirror();
   if (!cfgSaved) saveCfg();
-  if (db) queue(k, () => { const x = days[k] || {}; return db.doc('days/'+k).set({ d:k, v:{...(x.v||{})}, note:x.note||'', todo:clone(x.todo||[]), energy: x.energy ?? null, focus: x.focus || 0, reads: clone(x.reads||[]), sedekah: clone(x.sedekah||[]) }); });
+  if (db) queue(k, () => { const x = days[k] || {}; const o = clone(x); if (o.energy === undefined) o.energy = null; return db.doc('days/'+k).set({ ...o, d:k }); });
 }
 
 // ---------- logic ----------
@@ -406,7 +437,9 @@ function firstDay(){
   for (const k in days) if (k < f && (Object.values(days[k].v || {}).some(x => x > 0) || (days[k].todo || []).length)) f = k;
   return f;
 }
-function score(k, list){ const s = list.filter(h => sched(h,k) && !h.bonus); if (!s.length) return null; return s.reduce((a,h) => a + pct(h,k), 0) / s.length; }
+const CORE = ['h_sholat5','h_airputih','h_mulai10'];
+const isBusy = k => !!days[k]?.busy;
+function score(k, list){ const s = list.filter(h => sched(h,k) && !h.bonus && (!isBusy(k) || CORE.includes(h.id))); if (!s.length) return null; return s.reduce((a,h) => a + pct(h,k), 0) / s.length; }
 function avg(list, from, to){
   let t = 0, n = 0; const f = firstDay(); if (from < f) from = f;
   for (let k = from; k <= to; k = add(k,1)) { const s = score(k, list); if (s !== null) { t += s; n++; } }
@@ -443,6 +476,36 @@ function totals(){
   }
   return { ticks, todos, focus, good, sums };
 }
+
+// ---------- wortel & dompet ----------
+const rp = n => 'Rp' + Math.round(+n || 0).toLocaleString('id-ID');
+const carrotOf = h => h.hard ? 3 : 1;
+function carrotsEarned(){
+  let n = 0; const all = C().habits;
+  for (const k in days) { const x = days[k];
+    for (const h of all) if (sched(h,k) || h.bonus) { if (done(h,k)) n += carrotOf(h); }
+    n += (x.reads || []).length + (x.sedekah || []).length;
+    if ((score(k, all) ?? 0) >= GOOD) n += 5;
+    if ((score(k, all) ?? 0) >= 1) n += 5;
+  }
+  return n;
+}
+const shop = () => { const c = C(); return c.shop || { spent: 0, owned: [], rewards: [], log: [] }; };
+const carrots = () => carrotsEarned() - (shop().spent || 0);
+const DECOS = [
+  ['pita','Pita pink buat kelinci',15],['syal','Syal rajut kelinci',20],['balon','Balon-balon warna',25],['bunga','Kotak bunga di jendela',30],
+  ['kafe','Kafe kecil + payung',45],['perahu','Perahu di sungai',50],['udara','Balon udara',60],['kucing','Teman kucing',70],['kembang','Kembang api malam',90],['menara','Menara lampu berkilau',120]
+];
+const CATS = [['makan','Makan','#f4a25c'],['jajan','Jajan','#f0679c'],['transport','Transport','#5bb6e8'],['kuliah','Kuliah','#6e8ff0'],['skincare','Skincare','#d77fe0'],['lain','Lainnya','#a0a0c0']];
+const catOf = id => CATS.find(c => c[0] === id) || CATS[5];
+const money = () => { const c = C(); return c.money || { week: 0, savings: [] }; };
+const spendOf = k => (days[k]?.spend || []).reduce((a,z) => a + (+z.amt || 0), 0);
+const incOf = k => (days[k]?.inc || []).reduce((a,z) => a + (+z.amt || 0), 0);
+const weekStart = k => add(k, -((parse(k).getDay()+6)%7));
+function sumRange(f, from, to){ let n = 0; for (let k = from; k <= to; k = add(k,1)) n += f(k); return n; }
+const deadlines = () => (C().deadlines || []).filter(d => d.date >= today()).sort((a,b) => a.date.localeCompare(b.date));
+const dleft = d => Math.round((parse(d) - parse(today()))/864e5);
+const MOODS = [['berat','#8e84f0'],['biasa','#5bb6e8'],['oke','#3fb3a6'],['senang','#f4a25c'],['bahagia','#f0679c']];
 
 // ---------- pieces ----------
 const tickSvg = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -599,8 +662,14 @@ function vHome(){
    <div class="wchips">${worldChips(t)}</div>
    <div class="wlist"><p class="hint" style="margin:6px 0 2px">${doneT} dari ${onT.length} habit. Tiap centang mengubah duniamu.</p>${left.slice(0,4).map(h => `<div class="row" style="--c:${colOf(h.aspect)}"><div class="nm"><b>${esc(h.name)}</b><small>${esc(aspOf(h.aspect)?.name || '')}</small>${linkH(h)}</div>${control(h,t)}</div>`).join('')}${left.length > 4 ? `<a class="hint" href="#hari-ini">+${left.length-4} habit lagi</a>` : ''}</div></section>
    <section class="g s12"><div class="gh"><h3>Hari-hariku</h3><small>tiap hari jadi satu pemandangan</small></div><div class="gal">${Array.from({length:7}, (_,i) => add(t, i-6)).map(k => `<div>${scene(k, true)}${k === t ? 'Hari ini' : short(k)} · ${P(score(k, all))}</div>`).join('')}</div></section>`;
+  const dl = deadlines().slice(0,3), wsk = weekStart(t), mw = money().week, wkS = sumRange(spendOf, wsk, t);
+  const lifeRow = `<div class="s12 life">
+    <a class="g lifec" href="#wortel"><small>Wortel</small><b>${carrots()}</b><span>${C().habits.filter(h => h.hard).length} habit berat dapat 3x</span></a>
+    <a class="g lifec" href="#dompet"><small>Keluar hari ini</small><b>${rp(spendOf(t))}</b><span>${mw ? 'sisa minggu ini ' + rp(mw - wkS) : 'atur budget mingguan'}</span></a>
+    ${dl.map(d => `<a class="g lifec" href="#target"><small>${esc(d.t)}</small><b>${dleft(d.date) === 0 ? 'Hari ini' : dleft(d.date) + ' hari'}</b><span>${short(d.date)}</span></a>`).join('')}
+    <button class="g lifec busyc ${isBusy(t) ? 'on' : ''}" data-act="busy"><small>Hari sibuk?</small><b>${isBusy(t) ? 'Nyala' : 'Mati'}</b><span>${isBusy(t) ? 'cukup 3 yang wajib' : 'ketuk kalau lagi padat'}</span></button></div>`;
   return hero(fmtDate(t), `${greet()}, <em class="s">${esc(cf.name || 'Nadia')}</em>`) + `
-  <div class="grid">${todayCard}
+  <div class="grid">${todayCard}${lifeRow}
    <section class="g s4"><div class="gh"><h3>Tahunku sejauh ini</h3><small>tiap centang mengisi</small></div>
     <div class="ring"><svg viewBox="0 0 300 300" role="img" aria-label="Lingkaran ${yl} hari">${dots}</svg><div class="mid"><div class="big">${P(yavg)}</div><div class="hint">${goodN} hari baik · hari ke-${doy}</div></div></div>
     <div class="legend">${legend}</div></section>
@@ -640,6 +709,7 @@ function vToday(){
   const fs = focusState();
   return hero(isT ? 'Satu-satu aja, nggak usah buru-buru' : 'Lihat atau isi hari sebelumnya', `${isT ? 'Hari ini,' : short(k)+','} <em class="s">pelan-pelan</em>`) + `
   <div class="topbar"><button class="btn icon" data-act="prev" aria-label="Hari sebelumnya">‹</button><b style="flex:1">${fmtDate(k)}</b><button class="btn icon" data-act="next" aria-label="Hari berikutnya" ${isT ? 'disabled' : ''}>›</button>${isT ? '' : '<button class="btn sm" data-act="now">Ke hari ini</button>'}</div>
+  <div class="banner busyb ${x.busy ? 'on' : ''}"><span style="flex:1">${x.busy ? '<b>Mode hari sibuk.</b> Cukup sholat 5 waktu, full air putih, dan belajar 10 menit. Sisanya bonus.' : 'Lagi padat? Nyalain mode hari sibuk, cukup 3 yang wajib.'}</span><button class="btn sm ${x.busy ? '' : 'pri'}" data-act="busy">${x.busy ? 'Matikan' : 'Hari sibuk'}</button></div>
   ${carry.length ? `<div class="banner"><span style="flex:1">${carry.length} target kemarin belum selesai.</span><button class="btn sm pri" data-act="carry">Pindahkan ke hari ini</button></div>` : ''}
   <div class="grid">
    <div class="s7" style="display:grid;gap:14px;align-content:start">
@@ -665,6 +735,11 @@ function vToday(){
     <section class="g"><div class="gh"><h3>Keluarin dari kepala</h3><small>${inbox().length} catatan</small></div>
      <form class="addrow" id="iform" style="margin-top:0"><input class="t" id="i-text" placeholder="Tulis apa aja yang kepikiran…" aria-label="Catatan cepat" autocomplete="off"><button class="btn" type="submit">Simpan</button></form>
      <div class="todo" style="margin-top:6px">${inbox().map(z => `<div class="td"><span class="t">${esc(z.t)}</span><button class="btn sm" data-act="iplan" data-id="${z.id}">Jadikan target</button><button class="x" data-act="idel" data-id="${z.id}" aria-label="Hapus">×</button></div>`).join('')}</div></section>
+    <section class="g"><div class="gh"><h3>Mood ${isT ? 'hari ini' : ''}</h3><small>1 ketuk</small></div><div class="moods">${MOODS.map(([l,c],i) => `<button class="mood ${x.mood === i+1 ? 'on' : ''}" data-act="mood" data-n="${i+1}" style="--c:${c}" aria-pressed="${x.mood === i+1}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="14" cy="17" r="2"/><circle cx="26" cy="17" r="2"/><path d="M12 ${27 - (i-2)} Q20 ${27 + (i-2)*2.2} 28 ${27 - (i-2)}"/></svg><span>${l}</span></button>`).join('')}</div>
+     <input class="t" id="syukur" value="${esc(x.syukur || '')}" placeholder="1 hal yang aku syukuri hari ini…" aria-label="Syukur" autocomplete="off" style="width:100%;margin-top:10px;min-height:42px;border:1px solid var(--edge);border-radius:12px;padding:0 12px;font-size:16px"></section>
+    <section class="g"><div class="gh"><h3>Doa-doaku</h3><small>${(C().doa || []).length} doa · cuma di HP ini</small></div>
+     ${(C().doa || []).map(d => `<details class="doa"><summary>${esc(d.t)}</summary><p>${esc(d.x).replace(/\n/g,'<br>')}</p><button class="btn sm warn" data-act="doadel" data-id="${d.id}">${armed === 'doa' + d.id ? 'Yakin hapus?' : 'Hapus'}</button></details>`).join('')}
+     <form id="doaform" style="display:grid;gap:8px;margin-top:8px"><input class="t" id="doa-t" placeholder="Judul (mis. Doa sebelum belajar)" aria-label="Judul doa" autocomplete="off" style="min-height:42px;border:1px solid var(--edge);border-radius:12px;padding:0 12px;font-size:16px"><textarea id="doa-x" placeholder="Tempel doamu di sini…" style="min-height:70px"></textarea><button class="btn" type="submit">Simpan doa</button></form></section>
     <section class="g energy"><div class="gh"><h3>Energi ${isT ? 'hari ini' : ''}</h3><small>geser</small></div><div style="display:flex;align-items:baseline;gap:10px"><span class="big" id="envv">${x.energy ?? '–'}</span><span class="mute" id="enl">${enLabel(x.energy)}</span></div><input type="range" min="0" max="100" value="${en}" id="energy" aria-label="Energi"></section>
     ${air ? `<section class="g"><div class="gh"><h3>Air minum</h3><small>${val(k,air.id)} dari ${tgt(air)} gelas</small></div><div class="glasses">${glasses}</div></section>` : ''}
     <section class="g"><label class="gh" for="note"><h3>Catatan hari ini</h3><small>tersimpan otomatis</small></label><textarea id="note" placeholder="Apa yang bikin hari ini lancar atau berat?">${esc(x.note || '')}</textarea></section>
@@ -748,10 +823,63 @@ function vGoals(){
     <div class="addrow" style="margin-top:14px"><button class="btn pri" data-act="gsave">Simpan</button><button class="btn" data-act="gcancel">Batal</button></div></section>` : '';
   const list = gl.map(g => { const p = Math.min(1,(+g.cur||0)/Math.max(1,+g.target||1)); const left = g.due ? Math.round((parse(g.due) - parse(today()))/864e5) : null; return `<div class="goal"><div class="top"><b>${esc(g.name)}</b><span class="pc">${P(p)}</span></div><div class="hint">${tagH(g.aspect)} ${esc(g.cur||0)} dari ${esc(g.target)} ${esc(g.unit||'')}${left !== null ? ` · ${left >= 0 ? left + ' hari lagi' : 'lewat ' + (-left) + ' hari'}` : ''}</div><div class="track"><i style="width:${p*100}%;background:${colOf(g.aspect)}"></i></div>
     <div class="ctl"><button class="btn sm" data-act="gminus" data-id="${g.id}" aria-label="Kurangi">−1</button><input type="number" inputmode="numeric" id="gc-${g.id}" data-id="${g.id}" value="${esc(g.cur||0)}" aria-label="Progres ${esc(g.name)}"><button class="btn sm" data-act="gplus" data-id="${g.id}" aria-label="Tambah">+1</button><span style="flex:1"></span><button class="btn sm" data-act="gedit" data-id="${g.id}">Ubah</button><button class="btn sm warn" data-act="gdel" data-id="${g.id}">${armed === 'g'+g.id ? 'Yakin hapus?' : 'Hapus'}</button></div></div>`; }).join('');
-  return hero('Yang lagi aku kejar', `Target <em class="s">besar</em>`) + `<div class="grid">${form}
-   <section class="g s8"><div class="gh"><h3>Semua target</h3><button class="btn sm pri" data-act="gnew">+ Target baru</button></div>${list || '<p class="hint">Belum ada. Contoh ide: Hafal juz 30 (37 surat), Submit paper (5 bab), Lulus UAB Neuro (28 KUL), Program IELTS (56 hari).</p>'}</section>
+  const dls = (C().deadlines || []).slice().sort((a,b) => a.date.localeCompare(b.date));
+  const dlCard = `<section class="g s12"><div class="gh"><h3>Deadline & hitung mundur</h3><small>ujian, tugas, acara</small></div><div class="dls">${dls.map(d => { const n = dleft(d.date); return `<div class="dl ${n < 0 ? 'past' : n <= 7 ? 'near' : ''}"><b>${n < 0 ? 'lewat' : n === 0 ? 'hari ini' : n + ' hari'}</b><span>${esc(d.t)}</span><small>${fmtDate(d.date)}</small><button class="x" data-act="ddel" data-id="${d.id}" aria-label="Hapus">×</button></div>`; }).join('') || '<p class="hint">Belum ada deadline.</p>'}</div>
+   <form id="dform" class="addrow"><input class="t" id="d-name" placeholder="Mis. UAB Neuro, deadline paper" aria-label="Nama deadline" autocomplete="off"><input id="d-date" type="date" aria-label="Tanggal"><button class="btn pri" type="submit">Tambah</button></form></section>`;
+  return hero('Impian 2027 & yang lagi aku kejar', `Impian & <em class="s">target</em>`) + `<div class="grid">${dlCard}${form}
+   <section class="g s8"><div class="gh"><h3>Semua target</h3><button class="btn sm pri" data-act="gnew">+ Target baru</button></div>${list || '<p class="hint">Maksimal 3 impian besar biar fokus. Contoh: Lulus UAB Neuro (28 KUL), Program IELTS (56 hari), Hafal juz 30 (37 surat), Target berat badan sehat (isi angkanya sendiri).</p>'}</section>
    <section class="g s4"><div class="gh"><h3>Ringkas</h3></div><div class="big">${gl.length ? P(gl.reduce((a,g) => a + Math.min(1,(+g.cur||0)/Math.max(1,+g.target||1)), 0)/gl.length) : '–'}</div><p class="hint">rata-rata progres semua target</p>
     ${C().aspects.map(a => { const n = gl.filter(g => g.aspect === a.id).length; return n ? `<div class="td"><span class="t">${esc(a.name)}</span><b>${n}</b></div>` : ''; }).join('')}</section></div>`;
+}
+function vMenu(){
+  const desc = { beranda:'Dunia kecilmu', 'hari-ini':'Centang habit, to-do, mood', dompet:'Jajan, budget, tabungan', wortel:'Hadiah & dekorasi', habit:'Tabel 14 hari', tahunku:'Kalender setahun', target:'Impian 2027 & deadline', seimbang:'Radar semua aspek', atur:'Ubah habit & aspek' };
+  return hero('Semua bagian hidupmu', `Semua <em class="s">menu</em>`, false) + `<div class="menu">${VIEWS.map(([id,l]) => `<a href="#${id}"><svg viewBox="0 0 24 24">${ICONS[id]}</svg><b>${l}</b><small>${desc[id] || ''}</small></a>`).join('')}</div>`;
+}
+function vMoney(){
+  const t = today(), m = money(), x = days[t] || {};
+  const ws = weekStart(t), wk = sumRange(spendOf, ws, t), ms = t.slice(0,8)+'01', mo = sumRange(spendOf, ms, t), minc = sumRange(incOf, ms, t);
+  const left = m.week ? m.week - wk : null;
+  const bycat = CATS.map(([id,l,c]) => { let n = 0; for (let k = ms; k <= t; k = add(k,1)) n += (days[k]?.spend || []).filter(z => z.cat === id).reduce((a,z) => a + (+z.amt||0), 0); return [l,c,n]; }).filter(z => z[2] > 0).sort((a,b) => b[2]-a[2]);
+  const mx = Math.max(1, ...bycat.map(z => z[2]));
+  const last7 = Array.from({length:7}, (_,i) => add(t, i-6)); const m7 = Math.max(1, ...last7.map(spendOf));
+  const sv = m.savings || [];
+  return hero('Uangmu, cuma kamu yang lihat', `Dompet <em class="s">hari ini</em>`) + `
+  <div class="grid">
+   <section class="g s7"><div class="gh"><h3>Hari ini keluar</h3><small>${(x.spend||[]).length} catatan</small></div><div class="big">${rp(spendOf(t))}</div>
+    <form id="mform" class="addrow"><input id="m-amt" type="number" inputmode="numeric" min="0" placeholder="Berapa? (mis. 15000)" aria-label="Nominal" style="flex:1 1 150px"><input class="t" id="m-note" placeholder="Buat apa? (opsional)" aria-label="Catatan" autocomplete="off"><button class="btn pri" type="submit">Catat</button>
+     <div class="cats" style="flex-basis:100%">${CATS.map(([id,l,c],i) => `<label class="cat"><input type="radio" name="m-cat" value="${id}" ${i === 1 ? 'checked' : ''}><span style="--c:${c}">${l}</span></label>`).join('')}</div></form>
+    ${(x.spend||[]).map(z => `<div class="td"><span class="tag" style="background:${hexA(catOf(z.cat)[2],.16)};color:${catOf(z.cat)[2]}">${catOf(z.cat)[1]}</span><span class="t">${esc(z.note || '')}</span><b>${rp(z.amt)}</b><button class="x" data-act="mdel" data-id="${z.id}" aria-label="Hapus">×</button></div>`).join('')}
+    <div class="mbars">${last7.map(k => `<div><i style="height:${spendOf(k)/m7*70}px"></i><span>${HR[parse(k).getDay()]}</span></div>`).join('')}</div></section>
+   <div class="s5" style="display:grid;gap:14px;align-content:start">
+    <section class="g"><div class="gh"><h3>Budget minggu ini</h3><small>Senin–Minggu</small></div>
+     ${m.week ? `<div class="big" style="color:${left < 0 ? '#ef6f6f' : 'inherit'}">${rp(Math.abs(left))}</div><p class="hint">${left < 0 ? 'lewat dari budget. Nggak apa, minggu depan mulai lagi.' : 'sisa dari ' + rp(m.week)}</p><div class="track"><i style="width:${Math.min(100, wk/m.week*100)}%;background:${left < 0 ? '#ef6f6f' : 'linear-gradient(90deg,#3fb3a6,#5bb6e8)'}"></i></div>` : '<p class="hint">Belum diatur. Isi budget jajan seminggu, nanti kelihatan sisanya.</p>'}
+     <div class="addrow"><input id="m-week" type="number" inputmode="numeric" min="0" placeholder="Budget seminggu" value="${m.week || ''}" aria-label="Budget seminggu" style="flex:1"><button class="btn" data-act="mweek">Simpan</button></div></section>
+    <section class="g"><div class="gh"><h3>Bulan ini</h3><small>${BLN[parse(t).getMonth()]}</small></div><div class="sum4" style="grid-template-columns:1fr 1fr"><div><b>${rp(mo)}</b><span>keluar</span></div><div><b>${rp(minc)}</b><span>masuk</span></div></div>
+     ${bycat.map(([l,c,n]) => `<div class="bar"><span>${l}</span><div class="track"><i style="width:${n/mx*100}%;background:${c}"></i></div><b style="font-size:12px">${Math.round(n/Math.max(1,mo)*100)}%</b></div>`).join('')}
+     <form id="iincform" class="addrow"><input id="inc-amt" type="number" inputmode="numeric" min="0" placeholder="Uang masuk / uang saku" aria-label="Uang masuk" style="flex:1"><button class="btn" type="submit">+ Masuk</button></form></section>
+   </div>
+   <section class="g s12"><div class="gh"><h3>Celengan nabung</h3><button class="btn sm pri" data-act="snew">+ Celengan</button></div>
+    ${sv.length ? `<div class="pigs">${sv.map(g => { const p = Math.min(1, (+g.cur||0)/Math.max(1,+g.target||1)); return `<div class="pig"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="pc${g.id}"><circle cx="50" cy="52" r="38"/></clipPath></defs><circle cx="50" cy="52" r="38" fill="rgba(255,255,255,.12)" stroke="currentColor" stroke-width="3"/><rect x="0" y="${(90 - p*76).toFixed(1)}" width="100" height="100" fill="#ffcf6e" clip-path="url(#pc${g.id})"/><rect x="40" y="8" width="20" height="5" rx="2.5" fill="currentColor"/></svg><b>${esc(g.name)}</b><small>${rp(g.cur)} / ${rp(g.target)}</small><div class="addrow" style="margin-top:6px"><input id="sv-${g.id}" type="number" inputmode="numeric" min="0" placeholder="+ nominal" aria-label="Tambah tabungan" style="width:100%"><button class="btn sm" data-act="sadd" data-id="${g.id}">Tabung</button><button class="x" data-act="sdelg" data-id="${g.id}" aria-label="Hapus">${armed === 'sv' + g.id ? '!' : '×'}</button></div></div>`; }).join('')}</div>` : '<p class="hint">Belum ada. Contoh: "Dana darurat", "Tiket ke Eropa", "Laptop". Isi target nominalnya sendiri.</p>'}
+    ${gedit === 'sv' ? `<div class="addrow"><input id="sv-name" class="t" placeholder="Nama celengan" aria-label="Nama celengan"><input id="sv-target" type="number" inputmode="numeric" min="1" placeholder="Target (Rp)" aria-label="Target"><button class="btn pri" data-act="ssave">Simpan</button><button class="btn" data-act="gcancel">Batal</button></div>` : ''}
+    <p class="hint" style="margin:10px 0 0">Semua angka uang cuma tersimpan di HP ini.</p></section>
+  </div>`;
+}
+function vCarrot(){
+  const sh = shop(), n = carrots(), earned = carrotsEarned();
+  const hard = C().habits.filter(h => h.hard).map(h => h.name);
+  return hero('Tiap centang = wortel buat kelincimu', `Wortel <em class="s">${n}</em>`) + `
+  <div class="grid">
+   <section class="g s5"><div class="gh"><h3>Cara dapet wortel</h3><small>total ${earned} sejak mulai</small></div>
+    <div class="td"><span class="t">Tiap habit tercapai</span><b>+1</b></div>
+    <div class="td"><span class="t">Habit berat: ${esc(hard.slice(0,4).join(', '))}${hard.length > 4 ? '…' : ''}</span><b>+3</b></div>
+    <div class="td"><span class="t">Hari baik (60%)</span><b>+5</b></div><div class="td"><span class="t">Hari sempurna (100%)</span><b>+5 lagi</b></div>
+    <div class="td"><span class="t">Tiap bacaan / sedekah subuh</span><b>+1</b></div></section>
+   <section class="g s7"><div class="gh"><h3>Hadiah dari diriku sendiri</h3><small>kamu yang tentuin</small></div>
+    ${(sh.rewards || []).map(r => `<div class="td"><span class="t"><b>${esc(r.name)}</b></span><button class="btn sm ${n >= r.price ? 'pri' : ''}" data-act="redeem" data-id="${r.id}" ${n >= r.price ? '' : 'disabled'}>${armed === 'rw' + r.id ? 'Yakin tukar?' : r.price + ' wortel'}</button><button class="x" data-act="rwdel" data-id="${r.id}" aria-label="Hapus">×</button></div>`).join('') || '<p class="hint">Contoh: nonton 1 episode drakor (40), jajan favorit (60), beli skincare baru (300), me-time seharian (500).</p>'}
+    <form id="rwform" class="addrow"><input class="t" id="rw-name" placeholder="Hadiahnya apa?" aria-label="Hadiah" autocomplete="off"><input id="rw-price" type="number" inputmode="numeric" min="1" placeholder="Harga wortel" aria-label="Harga" style="width:130px"><button class="btn pri" type="submit">Tambah</button></form>
+    ${(sh.log || []).slice(-5).reverse().map(l => `<div class="hint">Ditukar: ${esc(l.name)} · ${short(l.d)}</div>`).join('')}</section>
+   <section class="g s12"><div class="gh"><h3>Dekorasi buat duniamu</h3><small>muncul di Beranda</small></div><div class="decos">${DECOS.map(([id,l,pr]) => { const own = (sh.owned || []).includes(id); return `<button class="deco ${own ? 'own' : ''}" data-act="buy" data-id="${id}" ${own || n < pr ? 'disabled' : ''}><b>${l}</b><small>${own ? 'sudah punya' : armed === 'dc' + id ? 'ketuk lagi untuk beli' : pr + ' wortel'}</small></button>`; }).join('')}</div></section>
+  </div>`;
 }
 function daysLabel(d){ d = d || ALL; if (d.length === 7) return 'tiap hari'; if (d.join() === '1,2,3,4,5,6') return 'Sen–Sab'; return d.map(i => HR[i]).join(', '); }
 const brOpts = (a, sel) => `<option value="">(tanpa cabang)</option>` + (a?.branches || []).map(b => `<option value="${esc(b.id)}" ${b.id === sel ? 'selected' : ''}>${esc(b.name)}</option>`).join('');
@@ -820,7 +948,7 @@ setInterval(tickFocus, 1000);
 // ---------- render ----------
 function chrome(){
   const nav = VIEWS.map(([id,l]) => `<a href="#${id}" class="${view === id ? 'on' : ''}"><svg viewBox="0 0 24 24">${ICONS[id]}</svg>${l}</a>`).join('');
-  $('#side').innerHTML = nav; $('#mnav').innerHTML = VIEWS.map(([id,l]) => `<a href="#${id}" class="${view === id ? 'on' : ''}"><svg viewBox="0 0 24 24">${ICONS[id]}</svg>${l.replace(' besar','').replace('?','')}</a>`).join('');
+  $('#side').innerHTML = nav; $('#mnav').innerHTML = MNAV.map(id => { const l = id === 'menu' ? 'Lainnya' : VIEWS.find(v => v[0] === id)[1]; const on = view === id || (id === 'menu' && !MNAV.includes(view)); return `<a href="#${id}" class="${on ? 'on' : ''}"><svg viewBox="0 0 24 24">${ICONS[id]}</svg>${l}</a>`; }).join('');
   const t = today();
   $('#cDate').textContent = fmtDate(t).replace(/ \d{4}$/, '');
   $('#cDay').textContent = `Hari ke-${dayOfYear()} dari ${yearLen()}`;
@@ -834,11 +962,11 @@ function render(){
   if (act && act.closest('#app') && /INPUT|TEXTAREA|SELECT/.test(act.tagName) && !['f-asp','energy'].includes(act.id) && act.type !== 'checkbox') { pendingRender = true; return; }
   pendingRender = false;
   chrome();
-  const V = { beranda: vHome, 'hari-ini': vToday, habit: vHabit, tahunku: vYear, target: vGoals, seimbang: vBalance, atur: vSet };
+  const V = { dompet: vMoney, wortel: vCarrot, menu: vMenu, beranda: vHome, 'hari-ini': vToday, habit: vHabit, tahunku: vYear, target: vGoals, seimbang: vBalance, atur: vSet };
   $('#app').innerHTML = (V[view] || vHome)();
   tickFocus();
 }
-function route(){ const h = location.hash.slice(1); view = VIEWS.some(v => v[0] === h) ? h : 'beranda'; edit = null; gedit = null; render(); scrollTo(0,0); }
+function route(){ const h = location.hash.slice(1); view = VIEWS.some(v => v[0] === h) || h === 'menu' ? h : 'beranda'; edit = null; gedit = null; render(); scrollTo(0,0); }
 
 // ---------- interactions ----------
 let popId = null;
@@ -872,6 +1000,11 @@ $('#app').addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'tform') { const tx = $('#t-text'); const v = tx.value, as = $('#t-asp').value, tm = $('#t-time').value; tx.value = ''; document.activeElement?.blur(); if (addTodo(cur, v, as, tm)) render(); }
   if (e.target.id === 'rform') { const title = $('#r-title').value.trim(); if (!title) { toast('Isi judulnya dulu'); return; } const x = D(cur); x.reads = [...(x.reads || []), { id: uid(), type: $('#r-type').value, title, note: $('#r-note').value.trim() }]; const hb = C().habits.find(h => h.id === 'h_baca'); if (hb && val(cur, hb.id) < tgt(hb)) x.v = { ...x.v, h_baca: tgt(hb) }; saveDay(cur); document.activeElement?.blur(); render(); toast('Masuk ke rak bacaan'); return; }
+  if (e.target.id === 'mform') { const amt = Math.round(+$('#m-amt').value || 0); if (amt <= 0) { toast('Isi nominalnya dulu'); return; } const t = today(), x = D(t); x.spend = [...(x.spend || []), { id: uid(), amt, cat: (document.querySelector('input[name=m-cat]:checked') || {}).value || 'lain', note: $('#m-note').value.trim() }]; if (C().habits.some(h => h.id === 'h_catatuang')) x.v = { ...x.v, h_catatuang: 1 }; saveDay(t); document.activeElement?.blur(); render(); toast('Tercatat'); return; }
+  if (e.target.id === 'iincform') { const amt = Math.round(+$('#inc-amt').value || 0); if (amt <= 0) return; const t = today(), x = D(t); x.inc = [...(x.inc || []), { id: uid(), amt }]; saveDay(t); document.activeElement?.blur(); render(); toast('Uang masuk dicatat'); return; }
+  if (e.target.id === 'rwform') { const name = $('#rw-name').value.trim(), price = Math.round(+$('#rw-price').value || 0); if (!name || price <= 0) { toast('Isi hadiah dan harganya'); return; } const c = ensure(); c.shop = shop(); c.shop.rewards = [...(c.shop.rewards || []), { id: uid(), name, price }]; saveCfg(); document.activeElement?.blur(); render(); return; }
+  if (e.target.id === 'dform') { const name = $('#d-name').value.trim(), date = $('#d-date').value; if (!name || !date) { toast('Isi nama dan tanggalnya'); return; } const c = ensure(); c.deadlines = [...(c.deadlines || []), { id: uid(), t: name, date }]; saveCfg(); document.activeElement?.blur(); render(); return; }
+  if (e.target.id === 'doaform') { const title = $('#doa-t').value.trim(), text = $('#doa-x').value.trim(); if (!text) { toast('Tempel doanya dulu'); return; } const c = ensure(); c.doa = [...(c.doa || []), { id: uid(), t: title || 'Doa', x: text }]; saveCfg(); document.activeElement?.blur(); render(); toast('Doa disimpan di HP ini'); return; }
   if (e.target.id === 'iform') { const v = $('#i-text').value.trim(); if (!v) return; ensure().inbox.unshift({ id: uid(), t: v }); $('#i-text').value = ''; document.activeElement?.blur(); saveCfg(); render(); }
 });
 $('#app').addEventListener('click', e => {
@@ -931,10 +1064,23 @@ $('#app').addEventListener('click', e => {
     if (armed !== 'imp') { const keep = raw; arm('imp'); setTimeout(() => { const t = $('#imp'); if (t) t.value = keep; }, 0); return; }
     armed = null;
     if (o.cfg && Array.isArray(o.cfg.aspects) && Array.isArray(o.cfg.habits)) { cfg = clone(o.cfg); cfgSaved = true; ensure(); }
-    let n = 0; for (const [k, x] of Object.entries(o.days || {})) { if (/^\d{4}-\d{2}-\d{2}$/.test(k) && x && typeof x === 'object') { days[k] = { v: { ...(x.v || {}) }, note: String(x.note || ''), todo: Array.isArray(x.todo) ? clone(x.todo) : [], energy: x.energy ?? undefined, focus: +x.focus || 0, reads: Array.isArray(x.reads) ? clone(x.reads) : [], sedekah: Array.isArray(x.sedekah) ? clone(x.sedekah) : [] }; n++; } }
+    let n = 0; for (const [k, x] of Object.entries(o.days || {})) { if (/^\d{4}-\d{2}-\d{2}$/.test(k) && x && typeof x === 'object') { days[k] = { ...clone(x), v: { ...(x.v || {}) }, note: String(x.note || ''), todo: Array.isArray(x.todo) ? clone(x.todo) : [] }; n++; } }
     mirror(); document.activeElement?.blur(); render(); toast(`Data dipulihkan (${n} hari)`);
   }
   else if (a === 'idea') { const grp = IDEAS.find(g => g[0] === b.dataset.a), x = grp && grp[2][+b.dataset.i]; if (!x) return; const c = ensure(); const as = c.aspects.find(z => z.id === x.aspect); if (!as) return; const br = as.branches.some(z => z.id === x.branch) ? x.branch : ''; c.habits.push({ id: 'h_' + uid(), start: today(), ...clone(x), branch: br }); saveCfg(); render(); toast('Ditambah: ' + x.name); }
+  else if (a === 'busy') { const x = D(cur); x.busy = !x.busy; saveDay(cur); render(); toast(x.busy ? 'Mode hari sibuk: cukup 3 yang wajib' : 'Kembali ke hari biasa'); }
+  else if (a === 'mood') { const x = D(cur); x.mood = x.mood === +b.dataset.n ? undefined : +b.dataset.n; saveDay(cur); render(); }
+  else if (a === 'mdel') { const x = D(today()); x.spend = (x.spend || []).filter(z => z.id !== id); saveDay(today()); render(); }
+  else if (a === 'mweek') { const c = ensure(); c.money = money(); c.money.week = Math.max(0, Math.round(+$('#m-week').value || 0)); saveCfg(); document.activeElement?.blur(); render(); toast('Budget disimpan'); }
+  else if (a === 'snew') { gedit = 'sv'; render(); $('#sv-name')?.focus(); }
+  else if (a === 'ssave') { const name = $('#sv-name').value.trim(), target = Math.round(+$('#sv-target').value || 0); if (!name || target <= 0) { toast('Isi nama dan target'); return; } const c = ensure(); c.money = money(); c.money.savings = [...(c.money.savings || []), { id: uid(), name, target, cur: 0 }]; gedit = null; saveCfg(); document.activeElement?.blur(); render(); }
+  else if (a === 'sadd') { const v = Math.round(+$('#sv-' + id).value || 0); if (!v) return; const c = ensure(); c.money = money(); const g = c.money.savings.find(z => z.id === id); g.cur = Math.max(0, (+g.cur || 0) + v); saveCfg(); document.activeElement?.blur(); render(); if (g.cur >= g.target) { burst(['#ffcf6e','#f06fa3','#fff']); toast('Celengan penuh! Alhamdulillah'); } else toast('Ditabung'); }
+  else if (a === 'sdelg') { if (armed !== 'sv' + id) return arm('sv' + id); const c = ensure(); c.money = money(); c.money.savings = c.money.savings.filter(z => z.id !== id); armed = null; saveCfg(); render(); }
+  else if (a === 'redeem') { const c = ensure(); c.shop = shop(); const r = c.shop.rewards.find(z => z.id === id); if (!r || carrots() < r.price) return; if (armed !== 'rw' + id) return arm('rw' + id); armed = null; c.shop.spent = (c.shop.spent || 0) + r.price; c.shop.log = [...(c.shop.log || []), { name: r.name, price: r.price, d: today() }]; saveCfg(); render(); burst(['#ff9a4d','#5fd39a','#fff']); toast('Selamat menikmati hadiahmu!'); }
+  else if (a === 'rwdel') { const c = ensure(); c.shop = shop(); c.shop.rewards = c.shop.rewards.filter(z => z.id !== id); saveCfg(); render(); }
+  else if (a === 'buy') { const d = DECOS.find(z => z[0] === id); const c = ensure(); c.shop = shop(); if (!d || carrots() < d[2] || (c.shop.owned || []).includes(id)) return; if (armed !== 'dc' + id) return arm('dc' + id); armed = null; c.shop.spent = (c.shop.spent || 0) + d[2]; c.shop.owned = [...(c.shop.owned || []), id]; saveCfg(); render(); burst(['#ffcf6e','#f06fa3','#7ee0d2']); toast(d[1] + ' sekarang ada di duniamu'); }
+  else if (a === 'ddel') { const c = ensure(); c.deadlines = (c.deadlines || []).filter(z => z.id !== id); saveCfg(); render(); }
+  else if (a === 'doadel') { if (armed !== 'doa' + id) return arm('doa' + id); const c = ensure(); c.doa = (c.doa || []).filter(z => z.id !== id); armed = null; saveCfg(); render(); }
   else if (a === 'rdel') { const x = D(cur); x.reads = (x.reads || []).filter(z => z.id !== id); saveDay(cur); render(); }
   else if (a === 'sedekah') { const x = D(cur), amt = Math.max(0, +($('#s-amt')?.value || 0)); x.sedekah = [...(x.sedekah || []), { id: uid(), kind: b.dataset.kind, amt: b.dataset.kind === 'uang' && amt ? amt : 0 }]; if (C().habits.some(h => h.id === 'h_sedekahsubuh')) x.v = { ...x.v, h_sedekahsubuh: 1 }; saveDay(cur); render(); burst([KINDS[b.dataset.kind][1], '#fff', '#f6a9c8']); toast('Satu bubble masuk toples'); }
   else if (a === 'sdel') { const x = D(cur); x.sedekah = (x.sedekah || []).filter(z => z.id !== id); if (!x.sedekah.length) x.v = { ...x.v, h_sedekahsubuh: 0 }; saveDay(cur); render(); }
@@ -948,6 +1094,7 @@ $('#app').addEventListener('change', e => {
   if (t.id.startsWith('in-')) { setVal(t.dataset.id, Math.max(0, Math.round(+t.value || 0))); return; }
   if (t.id.startsWith('gc-')) { const g = ensure().goals.find(x => x.id === t.dataset.id); g.cur = Math.max(0, +t.value || 0); saveCfg(); t.blur(); render(); return; }
   if (t.id === 'energy') { D(cur).energy = +t.value; saveDay(cur); return; }
+  if (t.id === 'syukur') { D(cur).syukur = t.value.trim(); saveDay(cur); return; }
   if (t.id === 'cfg-name') { const n = t.value.trim(); if (n) { ensure().name = n; saveCfg(); } return; }
   if (t.id.startsWith('a-name-')) { const n = t.value.trim(); if (!n) return; ensure().aspects.find(x => x.id === t.dataset.aid).name = n; saveCfg(); return; }
   if (t.id.startsWith('b-') && t.dataset.bid) { const n = t.value.trim(); if (!n) return; ensure().aspects.find(x => x.id === t.dataset.aid).branches.find(x => x.id === t.dataset.bid).name = n; saveCfg(); return; }
